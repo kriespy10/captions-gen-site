@@ -1,13 +1,13 @@
 {
-  "version": "1.1.14",
+  "version": "1.1.15",
   "panels": {
-    "premiere": "1.1.14",
-    "aftereffects": "1.1.14"
+    "premiere": "1.1.15",
+    "aftereffects": "1.1.15"
   },
-  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.14.exe",
-  "sha256": "d143789978972abe95cf82f175ed036391a199f975cee3f945dc68fbdea7f195",
-  "size": 35002568,
-  "notes": "Transcription ran over 50% faster across Base, Small and Turbo in our four-clip Windows test. Reusing the speech model used about 25% to 45% less CPU time, depending on the model. Switch from Plain to Karaoke Pill and keep your edited words. One Undo restores the previous style for every caption you switched.",
-  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.14/CaptionsGen-Setup-1.1.14.exe",
-  "date": "2026-11-18"
+  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.15.exe",
+  "sha256": "edbbe3f8881602d845f9be0157b4c2403b27f81ffd3e2f7b0fb1057dcadf2ade",
+  "size": 35060982,
+  "notes": "Once you’ve transcribed a clip, select it again and choose Place captions to use its saved word timings. Captions Gen keeps those timings on your PC for 90 days after their last use.",
+  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.15/CaptionsGen-Setup-1.1.15.exe",
+  "date": "2026-11-30"
 }

@@ -4,6 +4,14 @@
 
 NEWS = [
   {
+    "slug": "captions-gen-1-1-15",
+    "date": "2026-11-30",
+    "version": "1.1.15",
+    "title": "Captions Gen 1.1.15 reuses saved transcripts on Windows",
+    "desc": "Once you’ve transcribed a clip, select it again and choose Place captions to use its saved word timings. Captions Gen keeps those timings on your PC for 90 days after their last use.",
+    "body": "<h2>Caption the same footage again</h2>\n<p>Already transcribed a clip? Select it in Premiere. When the saved transcript covers your selection, the panel offers <strong>Place captions</strong>. Choose a preset and click once. Captions Gen reuses the word timings for the selected audio and places captions on the timeline.</p>\n<h2>Keep the words, change the look</h2>\n<p>For a karaoke pill, you can now give the highlighted word its own text color. For example, keep the other words white, set the pill to green and make the word inside it grey.</p>\n<h2>Where the transcript goes</h2>\n<p>The word timings stay on your computer for 90 days after their last use. To remove them sooner, open <strong>Settings &gt; Clear transcription cache</strong>. Captions you’ve already placed and edited stay in your project.</p>\n<h2>Get 1.1.15 on Windows</h2>\n<p>In the Premiere Pro or After Effects panel, open <strong>Settings &gt; Check for updates</strong> and choose <strong>Download update</strong>. When the installer asks, save your work and close both Adobe apps. If this is your first install, <a href=\"https://api.captionsgen.com/api/download/windows\">download the Windows setup</a> and choose which apps to install it for.</p>"
+  },
+  {
     "slug": "captions-gen-1-1-14",
     "date": "2026-11-18",
     "modified": "2026-11-25",

@@ -1,13 +1,13 @@
 {
   "whatsNew": {
-    "version": "1.1.14",
-    "title": "Faster multi-clip captions, one Undo per style switch",
-    "text": "Transcription ran over 50% faster across Base, Small and Turbo in our four-clip Windows test. Reusing the speech model used about 25% to 45% less CPU time, depending on the model. Switch from Plain to Karaoke Pill and keep your edited words. One Undo restores the previous style for every caption you switched.",
-    "url": "https://captionsgen.com/news/captions-gen-1-1-14.html"
+    "version": "1.1.15",
+    "title": "Place captions again using a saved transcript",
+    "text": "Once you’ve transcribed a clip, select it again and choose Place captions to use its saved word timings. Captions Gen keeps those timings on your PC for 90 days after their last use.",
+    "url": "https://captionsgen.com/news/captions-gen-1-1-15.html"
   },
   "promos": [],
   "panels": {
-    "premiere": "1.1.14",
-    "aftereffects": "1.1.14"
+    "premiere": "1.1.15",
+    "aftereffects": "1.1.15"
   }
 }
