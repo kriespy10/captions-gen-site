@@ -9,7 +9,7 @@ from genlanding import UPDATED as AFTER_EFFECTS_UPDATED
 SITE = "https://captionsgen.com"
 FREE = PRODUCT["download_url"]
 DATE = "2026-08-26"
-SITE_UPDATED = "2026-11-30"
+SITE_UPDATED = "2026-12-02"
 GUIDE_INDEX_UPDATED = "2026-11-25"
 PRODUCT_PAGE_UPDATED = "2026-11-25"
 # Every guide includes the shared requirements box below. Its factual correction
