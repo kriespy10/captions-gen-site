@@ -80,8 +80,8 @@ Let's set up the first shot.</code></pre>
 
 P["change-caption-font-premiere-pro"] = dict(
 modified='2026-11-09',
-title="How to Change the Caption Font in Premiere Pro",
-desc="Change native caption fonts in Premiere Properties, update a whole track with Track Styles, and diagnose missing fonts, substitutions and graphics controls.",
+title='How to Change Caption Font in Premiere Pro (All at Once)',
+desc='Select a caption, open Window > Properties and pick a font. Use a Track Style to change every caption at once, and fix missing or substituted fonts.',
 h1="How to change the caption font in Premiere Pro",
 rel=["best-fonts-for-captions","premiere-pro-caption-presets","how-to-add-captions-in-premiere-pro"],
 body="""
@@ -187,8 +187,8 @@ body="""
 
 P["premiere-pro-captions-to-graphics"] = dict(
 modified='2026-11-09',
-title="Convert Captions to Graphics in Premiere Pro: Step by Step",
-desc="Use Upgrade Caption to Graphic, keep a subtitle copy for SRT, and animate the resulting graphics. An illustrated Premiere Pro workflow with export checks.",
+title='How to Convert Captions to Graphics in Premiere Pro',
+desc='Select captions and choose Graphics and Titles > Upgrade Caption to Graphic. What changes, what to do if it is unavailable, and how to keep an SRT copy.',
 h1="Convert captions to graphics in Premiere Pro",
 rel=["animated-captions-premiere-pro","word-by-word-captions-premiere-pro","how-to-add-captions-in-premiere-pro"],
 body="""
@@ -279,8 +279,8 @@ body="""
 
 P["premiere-pro-captions-language"] = dict(
 modified='2026-11-09',
-title="Premiere Pro Captions Language: Set, Change and Auto-Detect",
-desc="Choose the spoken language in Premiere, download its transcription pack, fix wrong-language captions and distinguish local recognition from cloud translation.",
+title='How to Change Caption Language in Premiere Pro',
+desc='Set the spoken language before transcribing, install its language pack, and fix captions that came out in the wrong language. Translation is covered too.',
 h1="Setting the caption language in Premiere Pro",
 rel=["auto-captions-premiere-pro","premiere-pro-speech-to-text-not-working","how-to-add-captions-in-premiere-pro"],
 body="""
@@ -661,8 +661,8 @@ body="""
 
 P["premiere-pro-speech-to-text-not-working"] = dict(
 modified='2026-11-09',
-title="Premiere Pro Speech to Text Not Working? 7 Things to Check",
-desc="Check Premiere transcription context, language packs, dialogue source, progress and version-specific issues before replacing captions or clearing media cache.",
+title='Premiere Pro Transcription Not Working? 7 Fixes to Try',
+desc='Premiere Pro not transcribing your audio? Check the transcript type, language pack, the audio being analysed and your version, then run a short test.',
 h1="Premiere Pro speech to text not working",
 rel=["auto-captions-premiere-pro","premiere-pro-captions-language","premiere-pro-captions-not-showing"],
 body="""
