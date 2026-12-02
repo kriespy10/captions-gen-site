@@ -178,8 +178,8 @@ rel=['word-by-word-captions-premiere-pro', 'premiere-pro-captions-to-graphics', 
 )
 
 POSTS['premiere-pro-captions-not-showing'] = dict(
-title='Premiere Pro Captions Not Showing? Preview and Export Fixes',
-desc='Find why Premiere Pro captions are missing: separate transcript, track visibility, text appearance and export problems, with checks for graphics and subtitle files.',
+title='Premiere Pro Captions Not Showing? 5 Fixes (Preview & Export)',
+desc="Turn on the caption track's eye icon, create captions from the transcript (a transcript alone shows nothing), then check timing, export settings and your file.",
 h1='Premiere Pro captions not showing: preview and export fixes',
 modified='2026-11-09',
 body="""
