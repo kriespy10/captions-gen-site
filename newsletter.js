@@ -30,7 +30,7 @@
           body: JSON.stringify({
             email: email.value.trim(),
             source: 'website',
-            v: '1.1.15',
+            v: '1.1.16',
             consent: 'website-2026-11'
           })
         });

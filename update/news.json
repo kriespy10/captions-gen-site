@@ -1,13 +1,13 @@
 {
   "whatsNew": {
-    "version": "1.1.15",
-    "title": "Place captions again using a saved transcript",
-    "text": "Once you’ve transcribed a clip, select it again and choose Place captions to use its saved word timings. Captions Gen keeps those timings on your PC for 90 days after their last use.",
-    "url": "https://captionsgen.com/news/captions-gen-1-1-15.html"
+    "version": "1.1.16",
+    "title": "Clearer messages when Generate can’t start",
+    "text": "The Premiere Pro panel now tells you why Generate can’t start, for example when you selected captions instead of footage or picked a nested sequence. Captions already on the timeline are skipped when you select them together with your footage. If an update can’t finish the Adobe panel, the installer now says so.",
+    "url": "https://captionsgen.com/news/captions-gen-1-1-16.html"
   },
   "promos": [],
   "panels": {
-    "premiere": "1.1.15",
-    "aftereffects": "1.1.15"
+    "premiere": "1.1.16",
+    "aftereffects": "1.1.16"
   }
 }

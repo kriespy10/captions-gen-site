@@ -4,6 +4,14 @@
 
 NEWS = [
   {
+    "slug": "captions-gen-1-1-16",
+    "date": "2026-12-02",
+    "version": "1.1.16",
+    "title": "Captions Gen 1.1.16 explains why Generate can’t start",
+    "desc": "The Premiere Pro panel now tells you why Generate can’t start, for example when you selected captions instead of footage or picked a nested sequence. Captions already on the timeline are skipped when you select them together with your footage. If an update can’t finish the Adobe panel, the installer now says so.",
+    "body": "<h2>Clearer reasons when Generate can’t start</h2>\n<p>When Generate has nothing to listen to, the Premiere Pro panel now says why. If you selected captions instead of footage, it asks you to select the video or audio clip with the speech. If the selection is a nested sequence, a graphic or an adjustment layer, it explains that these have no media file to listen to and suggests opening the nested sequence and captioning the clips inside it.</p>\n<h2>Captions in your selection are skipped</h2>\n<p>You can drag a selection over footage and captions that are already on the timeline. Captions Gen skips its own captions and captions the footage. New captions still land on the track above your footage.</p>\n<h2>A clearer message when the end of the sequence is occupied</h2>\n<p>Captions Gen places each caption for a moment about two seconds after the end of your sequence before moving it into position. If a clip sits in that spot, the panel now names the track and the time, and tells you to move or delete that clip.</p>\n<h2>Updates that can’t finish now tell you</h2>\n<p>If an update started from the panel updates the engine but can’t update the Adobe panel, the installer now shows a message with the reason and how to retry. The update card in the panel also explains when the engine is current but the panel is still on an older version.</p>\n<h2>More detail in bug reports</h2>\n<p>When Premiere doesn’t confirm a caption it was asked to place, the log sent with <strong>Settings &gt; Report a bug</strong> now includes what Premiere returned and how many clips are on the caption track. Clip names are not included. That helps us find placement problems faster.</p>\n<h2>Get 1.1.16 on Windows</h2>\n<p>In the Premiere Pro or After Effects panel, open <strong>Settings &gt; Check for updates</strong> and choose <strong>Download update</strong>. When the installer asks, save your work and close both Adobe apps. If this is your first install, <a href=\"https://api.captionsgen.com/api/download/windows\">download the Windows setup</a> and choose which apps to install it for.</p>"
+  },
+  {
     "slug": "captions-gen-1-1-15",
     "date": "2026-11-30",
     "version": "1.1.15",
