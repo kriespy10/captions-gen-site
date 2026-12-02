@@ -178,7 +178,7 @@ rel=['word-by-word-captions-premiere-pro', 'premiere-pro-captions-to-graphics', 
 )
 
 POSTS['premiere-pro-captions-not-showing'] = dict(
-title='Premiere Pro Captions Not Showing? 5 Quick Fixes',
+title='Premiere Pro Captions Not Showing? 5 Fixes (Preview & Export)',
 desc="Turn on the caption track's eye icon, create captions from the transcript (a transcript alone shows nothing), then check timing, export settings and your file.",
 h1='Premiere Pro captions not showing: preview and export fixes',
 modified='2026-11-09',
