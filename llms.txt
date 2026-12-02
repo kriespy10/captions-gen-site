@@ -1,11 +1,11 @@
 # Captions Gen
 
-> Captions Gen is a currently free animated captions plugin for Adobe Premiere Pro and After Effects on Windows. It transcribes audio locally on the CPU with Faster Whisper, then places editable Motion Graphics clips in Premiere or native caption layers in After Effects.
+> Captions Gen is a free animated captions plugin for Adobe Premiere Pro and After Effects on Windows. It transcribes audio locally on the CPU with Faster Whisper, then places editable Motion Graphics clips in Premiere or native caption layers in After Effects.
 
 Official website: https://captionsgen.com/. Product facts checked 2026-11-30.
 
 ## Current facts
-- Pricing: Currently free, with no watermark, no time limit and no subscription. Paid features are planned for the future. Adobe Premiere Pro and After Effects are separate paid applications.
+- Pricing: Free, with no watermark, no time limit and no subscription. Paid features are planned for the future. Adobe Premiere Pro and After Effects are separate paid applications.
 - Download: Download one Windows setup directly. No email address is required; newsletter signup is optional. Choose Premiere Pro, After Effects, or both during setup. No payment card is required. No account or license key is needed to use the current free plugin.
 - Compatibility: Premiere Pro 25.6 or newer on supported 64-bit Windows 10 or 11. After Effects has been tested with After Effects 2026 on Windows 11; earlier After Effects versions are not certified for this release. Creative Cloud Desktop and Adobe installation permissions are required. Install either panel or both with the same Windows setup. Premiere versions before 25.6 are not supported. This public release does not include a Mac installer.
 - Processing: Audio and video are not uploaded for transcription. The engine downloads missing speech models and caches them for later use. Model downloads, update checks and legacy license checks use the internet.

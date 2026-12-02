@@ -18,7 +18,7 @@ UPDATED = "2026-11-30"
 TITLE = "Free After Effects Caption Plugin | Captions Gen"
 DESCRIPTION = (
     "Create editable animated captions in After Effects on Windows. "
-    "Captions Gen is currently free, with local transcription, no watermark and no time cap."
+    "Captions Gen is free, with local transcription, no watermark and no time cap."
 )
 
 
@@ -149,7 +149,7 @@ def after_effects_page():
     <div class="hero-copy">
       <p class="eyebrow">After Effects <span aria-hidden="true">/</span> Windows</p>
       <h1 id="page-title">Animated <span>captions</span> for After Effects.</h1>
-      <p class="lede">Captions Gen is a currently free After Effects caption plugin. Transcribe speech locally on your CPU and create editable animated caption layers in your composition.</p>
+      <p class="lede">Captions Gen is a free After Effects caption plugin. Transcribe speech locally on your CPU and create editable animated caption layers in your composition.</p>
       <p class="free-line"><span>No watermark</span><span>No transcription time cap</span></p>
       <div class="hero-actions"><a class="button" href="{checkout}" target="_blank" rel="noopener">Download free <small>Windows setup {escape(p['version'])}</small></a><a class="text-link" href="/blog/how-to-add-captions-in-after-effects.html">Read the full setup guide <span aria-hidden="true">↗</span></a></div>
       <p class="download-note">Direct download. No email or payment card required. After Effects is a separate paid Adobe application.</p>

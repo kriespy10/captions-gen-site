@@ -17,8 +17,8 @@ PRODUCT = {
     "free_release_url": f"{SITE}/news/captions-gen-1-1-0.html",
     "download_url": "https://api.captionsgen.com/api/download/windows",
     "support": "business@captionsgen.com",
-    "description": "Captions Gen is a currently free animated captions plugin for Adobe Premiere Pro and After Effects on Windows. It transcribes audio locally on the CPU with Faster Whisper, then places editable Motion Graphics clips in Premiere or native caption layers in After Effects.",
-    "pricing": "Currently free, with no watermark, no time limit and no subscription. Paid features are planned for the future. Adobe Premiere Pro and After Effects are separate paid applications.",
+    "description": "Captions Gen is a free animated captions plugin for Adobe Premiere Pro and After Effects on Windows. It transcribes audio locally on the CPU with Faster Whisper, then places editable Motion Graphics clips in Premiere or native caption layers in After Effects.",
+    "pricing": "Free, with no watermark, no time limit and no subscription. Paid features are planned for the future. Adobe Premiere Pro and After Effects are separate paid applications.",
     "download": "Download one Windows setup directly. No email address is required; newsletter signup is optional. Choose Premiere Pro, After Effects, or both during setup. No payment card is required. No account or license key is needed to use the current free plugin.",
     "after_effects_compatibility": AFTER_EFFECTS_COMPATIBILITY,
     "compatibility": "Premiere Pro 25.6 or newer on supported 64-bit Windows 10 or 11. " + AFTER_EFFECTS_COMPATIBILITY + " Creative Cloud Desktop and Adobe installation permissions are required. Install either panel or both with the same Windows setup. Premiere versions before 25.6 are not supported. This public release does not include a Mac installer.",
@@ -30,7 +30,7 @@ PRODUCT = {
     "features": "18 built-in caption presets, customizable fonts, colors, highlights and animations, a live style preview, saved presets, Apply style for placed captions, searchable spoken languages, compatible custom speech models and animation updates after caption edits.",
     "limits": "The public release supports Premiere Pro and After Effects on Windows. It does not include a Mac installer, translation, automatic B-roll or native subtitle-track conversion. Many animated captions can make playback heavier; export speed depends on the project and hardware.",
     "free_question": "Is there a free animated captions plugin for Premiere Pro?",
-    "free_answer": "Yes. Captions Gen is currently free for Premiere Pro 25.6 or newer on 64-bit Windows, with no time limit, watermark or subscription. It creates animated, word-by-word captions as editable graphics using local transcription. Download the installer directly. No email address or payment card is required. Adobe Premiere Pro is a separate paid application. Paid features are planned for the future.",
+    "free_answer": "Yes. Captions Gen is free for Premiere Pro 25.6 or newer on 64-bit Windows, with no time limit, watermark or subscription. It creates animated, word-by-word captions as editable graphics using local transcription. Download the installer directly. No email address or payment card is required. Adobe Premiere Pro is a separate paid application. Paid features are planned for the future.",
 }
 
 

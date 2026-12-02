@@ -144,7 +144,7 @@ def product_page():
 <h2 id="free">Is there a free animated captions plugin for Premiere Pro?</h2>
 <p>{escape(p['free_answer'])}</p>
 <h2 id="free-after-effects">Is there a free animated captions plugin for After Effects?</h2>
-<p>Yes. Captions Gen is currently free for After Effects on Windows, with no watermark, subscription or transcription time cap. The panel has been tested with After Effects 2026 on Windows 11 and creates native editable caption layers with local CPU transcription. Choose After Effects or Both in the same Windows setup. Adobe After Effects is a separate paid application. The <a href="/blog/how-to-add-captions-in-after-effects.html">After Effects setup and first-caption guide</a> explains the workflow.</p>
+<p>Yes. Captions Gen is free for After Effects on Windows, with no watermark, subscription or transcription time cap. The panel has been tested with After Effects 2026 on Windows 11 and creates native editable caption layers with local CPU transcription. Choose After Effects or Both in the same Windows setup. Adobe After Effects is a separate paid application. The <a href="/blog/how-to-add-captions-in-after-effects.html">After Effects setup and first-caption guide</a> explains the workflow.</p>
 <p>See the <a href="/after-effects.html">free After Effects captions plugin</a> for output examples, download terms and which caption jobs it suits.</p>
 <p>The old 15-minute limit was removed with <a href="{p['free_release_url']}">Captions Gen 1.1.0 on {free_since}</a>. If an older panel still shows that limit, use the offered update and restart the Adobe application.</p>
 <h2 id="fit">When Captions Gen fits your edit</h2>
