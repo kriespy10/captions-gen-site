@@ -63,7 +63,7 @@ faq=[
 ("Can Premiere Pro make Hormozi captions without a plugin?",
  "Yes, with manual graphics work. Premiere can transcribe and create native captions, including a Single Word layout in current versions. To move a yellow highlight across a multi-word line, upgrade captions to graphics and time the color changes yourself."),
 ("Is there a free Hormozi captions preset for Premiere Pro?",
- "Yes. Captions Gen is currently free for Premiere Pro 25.6 or newer on supported 64-bit Windows. Bold Impact gives heavy caps with a yellow spoken word; Punch gives a taller version. The installer downloads directly, with no email requirement, payment card, watermark or time limit."),
+ "Yes. Captions Gen is free for Premiere Pro 25.6 or newer on supported 64-bit Windows. Bold Impact gives heavy caps with a yellow spoken word; Punch gives a taller version. The installer downloads directly, with no email requirement, payment card, watermark or time limit."),
 ("Can I change the yellow to green?",
  "Yes. In Captions Gen, open the Customize tab and pick a different highlight color. Save it as your own preset so every video uses it."),
 ("Can I still edit the captions after generating them?",
@@ -73,7 +73,7 @@ faq=[
 ],
 body="""
 <p>To recreate Hormozi style captions in Premiere Pro, use heavy white caps, a dark outline and a yellow highlight that follows the spoken word. Keep the phrases short enough to read at phone size.</p>
-<p>You can build the highlight by hand with graphics, or start from Captions Gen's currently free Bold Impact preset on Windows. The settings below are a starting point for the look, not a claim about every caption in Alex Hormozi's videos.</p>
+<p>You can build the highlight by hand with graphics, or start from Captions Gen's free Bold Impact preset on Windows. The settings below are a starting point for the look, not a claim about every caption in Alex Hormozi's videos.</p>
 """ + tldr(
 "Font: Montserrat Black or ExtraBold, all caps.",
 "Style: white text, thick black outline, a soft shadow.",
@@ -140,7 +140,7 @@ body="""
 </ol>
 """ + note("Steps 5 and 6 need manual timing. Changing the words or the cut may mean revisiting those segments and keyframes.") + """
 <h2 id="plugin">Method 2: free with Captions Gen</h2>
-<p><a href="https://captionsgen.com/">Captions Gen</a> transcribes locally on the CPU and builds editable Motion Graphics clips with the preset's timing, highlight and animation. It's currently free. Review the transcript and word timing before exporting.</p>
+<p><a href="https://captionsgen.com/">Captions Gen</a> transcribes locally on the CPU and builds editable Motion Graphics clips with the preset's timing, highlight and animation. It's free. Review the transcript and word timing before exporting.</p>
 """ + INSTALL + """
 <p>Then make the captions:</p>
 <ol start="4">
@@ -199,7 +199,7 @@ faq=[
 ("How do I make words bounce in Premiere Pro?",
  "For a manual bounce, use a separate graphic for each word and keyframe Scale from about 80% to 110%, then 100%. Adjust the keyframe spacing to the frame rate and speech. Captions Gen's Beast Comic preset applies its own bounce animation automatically."),
 ("Is there a free MrBeast captions preset for Premiere Pro?",
- "Yes. Captions Gen is currently free for Premiere Pro 25.6 or newer on supported 64-bit Windows. Beast Comic has a green spoken-word highlight and bounce; Gamer uses Luckiest Guy with a cyan highlight. The direct installer download needs no email address or payment card."),
+ "Yes. Captions Gen is free for Premiere Pro 25.6 or newer on supported 64-bit Windows. Beast Comic has a green spoken-word highlight and bounce; Gamer uses Luckiest Guy with a cyan highlight. The direct installer download needs no email address or payment card."),
 ("Should I use MrBeast style captions on long YouTube videos?",
  "Use them for the big moments, like the hook, numbers and reveals. For a whole long video, a calmer style such as Podcast or Subtitle Box is easier to watch."),
 ("Does it work on Mac?",
@@ -209,7 +209,7 @@ faq=[
 ],
 body="""
 <p>For a MrBeast style caption look in Premiere Pro, start with a bold comic font, a thick outline and short phrases. A bright spoken-word highlight and a quick bounce give the text more movement.</p>
-<p>The settings below are a recipe you can adjust, rather than an exact match for every MrBeast video. Build it with graphic keyframes or try Captions Gen's currently free Beast Comic preset on Windows.</p>
+<p>The settings below are a recipe you can adjust, rather than an exact match for every MrBeast video. Build it with graphic keyframes or try Captions Gen's free Beast Comic preset on Windows.</p>
 """ + tldr(
 "Font: a comic font like Bangers or Luckiest Guy, all caps.",
 "Style: a very thick black outline and a dark, short shadow.",
@@ -273,7 +273,7 @@ body="""
 </ol>
 """ + note("A Scale keyframe affects the selected graphic. Animate separate word graphics when you want individual words to bounce. Review the full line again after changing the cut.") + """
 <h2 id="plugin">Method 2: free with Captions Gen</h2>
-<p><a href="https://captionsgen.com/">Captions Gen</a> transcribes locally on the CPU and applies the preset's timing, color and bounce to editable Motion Graphics clips. It's currently free, without a watermark or time limit. Review the words and their timing after generation.</p>
+<p><a href="https://captionsgen.com/">Captions Gen</a> transcribes locally on the CPU and applies the preset's timing, color and bounce to editable Motion Graphics clips. It's free, without a watermark or time limit. Review the words and their timing after generation.</p>
 """ + INSTALL + """
 <p>Then make the captions:</p>
 <ol start="4">
@@ -318,7 +318,7 @@ h1="Free caption templates for Premiere Pro",
 rel=["premiere-pro-caption-presets","hormozi-style-captions-premiere-pro","mrbeast-style-captions-premiere-pro","free-caption-plugin-premiere-pro"],
 faq=[
 ("Are there free caption templates for Premiere Pro?",
- "Yes. Premiere includes Track Styles for native captions. A free MOGRT can supply a graphic design, though it doesn't transcribe speech by itself. Captions Gen is currently free with 18 built-in presets for animated caption graphics on Windows; the Adobe app is separate and paid."),
+ "Yes. Premiere includes Track Styles for native captions. A free MOGRT can supply a graphic design, though it doesn't transcribe speech by itself. Captions Gen is free with 18 built-in presets for animated caption graphics on Windows; the Adobe app is separate and paid."),
 ("What is the difference between a MOGRT and a caption preset?",
  "A MOGRT is a Motion Graphics Template that can expose editable text and design controls; it doesn't generate a transcript by itself. In Captions Gen, a preset combines design, grouping and animation settings for captions generated from speech."),
 ("How do I save my own caption template in Premiere Pro?",
@@ -332,7 +332,7 @@ faq=[
 ],
 body="""
 <p>A free caption template can mean three different things in Premiere Pro: a MOGRT graphic, a native caption Track Style, or a speech-driven plugin preset. Before downloading one, decide whether you need reusable design, selectable subtitle text, or animated word-by-word graphics.</p>
-<p>This guide separates graphic templates, native caption styles and speech-driven plugin presets. It also covers the 18 currently free animated presets in Captions Gen for Premiere Pro on Windows.</p>
+<p>This guide separates graphic templates, native caption styles and speech-driven plugin presets. It also covers the 18 free animated presets in Captions Gen for Premiere Pro on Windows.</p>
 """ + tldr(
 "MOGRT text templates: reusable graphics; text and timing need another workflow.",
 "Premiere Track Styles: included with Premiere, for the appearance of native captions; speech transcription is a separate step.",
@@ -456,14 +456,14 @@ P3["autocut-alternative-captions"] = dict(
 published="2026-10-22", modified="2026-11-09",
 image="/img/styles/Bold-Impact.png",
 title="Free AutoCut Alternative for Captions in Premiere Pro (2026)",
-desc="Compare AutoCut's paid caption workflow with currently free Captions Gen for Premiere Pro on Windows: animated graphics, local transcription and honest limits.",
+desc="Compare AutoCut's paid caption workflow with free Captions Gen for Premiere Pro on Windows: animated graphics, local transcription and honest limits.",
 h1="A free AutoCut alternative for captions",
 rel=["submagic-alternative-premiere-pro","best-caption-plugin-premiere-pro","free-caption-plugin-premiere-pro","animated-captions-premiere-pro"],
 faq=[
 ("Is AutoCut free?",
  "AutoCut advertises a 14-day free trial without a credit card. Continued AutoCaptions use needs its paid AI Plan; Basic excludes captions. Check the current quote and billing period. Official vendor pages reviewed 9 November 2026."),
 ("What is a free AutoCut alternative for captions?",
- "For Premiere Pro 25.6 or newer on supported 64-bit Windows, Captions Gen is currently free without a time limit or watermark. It creates animated Motion Graphics clips using local CPU transcription. It doesn't cut silences or switch podcast cameras."),
+ "For Premiere Pro 25.6 or newer on supported 64-bit Windows, Captions Gen is free without a time limit or watermark. It creates animated Motion Graphics clips using local CPU transcription. It doesn't cut silences or switch podcast cameras."),
 ("Is there a free AutoCut alternative for DaVinci Resolve or Mac?",
  "Captions Gen's public installer is for Premiere Pro and After Effects on Windows. It doesn't include DaVinci Resolve support or a Mac installer. For ordinary subtitles on Mac, check the native caption tools in the editor you already use."),
 ("Can I use AutoCut and Captions Gen together?",
@@ -472,7 +472,7 @@ faq=[
  "Captions Gen doesn't upload audio or video for transcription. It uses local CPU models; downloading missing models and checking for updates still need an internet connection."),
 ],
 body="""
-<p>If you use AutoCut mainly for animated captions, Captions Gen offers a currently free alternative in Premiere Pro on Windows. It creates editable Motion Graphics clips with local CPU transcription, without a watermark or transcription time limit.</p>
+<p>If you use AutoCut mainly for animated captions, Captions Gen offers a free alternative in Premiere Pro on Windows. It creates editable Motion Graphics clips with local CPU transcription, without a watermark or transcription time limit.</p>
 <p>AutoCut may still be the better fit if you use its silence cuts, camera switching or other editing tools. This comparison separates those jobs from caption design and explains what to test before switching.</p>
 """ + tldr(
 "AutoCaptions is a paid AutoCut feature after its 14-day trial; check the current AI Plan price before buying.",
@@ -501,13 +501,13 @@ body="""
 <h2 id="cost">What AutoCut captions cost</h2>
 <p>AutoCut's <strong>Basic</strong> plan excludes AutoCaptions. Captions are in the <strong>AI Plan</strong>, alongside the wider editing features. The pricing page advertises a 14-day trial with no credit card.</p>
 <p>On 9 November 2026, the fetched yearly quote showed the AI Plan at <strong>US$14.90 per month equivalent, billed US$178.80 yearly</strong>. That is an annual commitment, not a monthly invoice. See <a href="https://www.autocut.com/en/pricing/">AutoCut's live quote</a> for current monthly billing, regional taxes and terms.</p>
-<p>Captions Gen is currently free, with no subscription. Its installer downloads directly, with no email address or payment card required. Premiere Pro and After Effects are separate paid Adobe applications, and paid Captions Gen features are planned for the future.</p>
+<p>Captions Gen is free, with no subscription. Its installer downloads directly, with no email address or payment card required. Premiere Pro and After Effects are separate paid Adobe applications, and paid Captions Gen features are planned for the future.</p>
 <h2 id="compare">AutoCut vs Captions Gen</h2>
 <div class="ptable-wrap">
 <table class="ptable">
 <thead><tr><th></th><th>AutoCut</th><th>Captions Gen</th></tr></thead>
 <tbody>
-<tr><td>Price for captions</td><td>Paid AI Plan; see current vendor quote</td><td>Currently free</td></tr>
+<tr><td>Price for captions</td><td>Paid AI Plan; see current vendor quote</td><td>Free</td></tr>
 <tr><td>Free option</td><td>14-day trial, no card</td><td>Current free release has no time limit or watermark</td></tr>
 <tr><td>Animated word-by-word captions</td><td><span class="mark yes"><i>✓</i>Yes</span></td><td><span class="mark yes"><i>✓</i>Yes</span></td></tr>
 <tr><td>Caption design</td><td>Simple Mode; Advanced Mode beta for Premiere adds deeper design controls</td><td>18 built-ins, custom appearance and grouping, saved presets</td></tr>
@@ -566,14 +566,14 @@ P3["submagic-alternative-premiere-pro"] = dict(
 published="2026-10-22", modified="2026-11-09",
 image="/img/guides/web-app-round-trip.png",
 title="Free Submagic Alternative for Premiere Pro (No Watermark)",
-desc="Compare Submagic's web editor, credits and SRT handoff with currently free animated caption graphics inside Premiere Pro on Windows. See what remains editable.",
+desc="Compare Submagic's web editor, credits and SRT handoff with free animated caption graphics inside Premiere Pro on Windows. See what remains editable.",
 h1="A free Submagic alternative for Premiere Pro",
 rel=["autocut-alternative-captions","mrbeast-style-captions-premiere-pro","hormozi-style-captions-premiere-pro","free-caption-plugin-premiere-pro"],
 faq=[
 ("Is Submagic free?",
  "Submagic offers a trial for uploading and editing three short videos; its help page says no-watermark downloads require a subscription. Its official help lists monthly US-dollar plans from $19 per member. Credits, billing period and regional pricing affect the quote. Sources reviewed 9 November 2026."),
 ("Is there a free Submagic alternative without a watermark?",
- "Captions Gen is currently free without a watermark or transcription time limit for Premiere Pro 25.6 or newer on supported 64-bit Windows. The installer downloads directly, with no email address or payment card required. Adobe Premiere Pro is separate and paid."),
+ "Captions Gen is free without a watermark or transcription time limit for Premiere Pro 25.6 or newer on supported 64-bit Windows. The installer downloads directly, with no email address or payment card required. Adobe Premiere Pro is separate and paid."),
 ("Does Submagic work inside Premiere Pro?",
  "Submagic's editor runs in the browser rather than as a Premiere panel. You upload media and download the result. Submagic also advertises SRT export for text and timing; that file doesn't carry its animated graphic appearance."),
 ("Can I get Submagic-style captions in Premiere Pro?",
@@ -582,7 +582,7 @@ faq=[
  "Captions Gen doesn't upload audio or video for transcription. Faster Whisper runs locally on the CPU. Missing speech models download and are cached; update checks also use the internet."),
 ],
 body="""
-<p>For an alternative to Submagic inside Premiere Pro, Captions Gen creates animated caption graphics directly on your timeline. It's currently free on Windows and transcribes on the CPU without uploading your audio or video.</p>
+<p>For an alternative to Submagic inside Premiere Pro, Captions Gen creates animated caption graphics directly on your timeline. It's free on Windows and transcribes on the CPU without uploading your audio or video.</p>
 <p>Submagic is a browser editor with captioning and other editing tools. The useful choice is whether you want a web workflow with those extras or editable graphics in the Premiere project you already use.</p>
 """ + tldr(
 "Submagic runs in the browser, with paid plans, a shared credit balance and video-length limits.",
@@ -618,7 +618,7 @@ body="""
 <thead><tr><th></th><th>Submagic</th><th>Captions Gen</th></tr></thead>
 <tbody>
 <tr><td>Where it runs</td><td>Browser editor</td><td>Premiere panel; After Effects panel also available on Windows</td></tr>
-<tr><td>Price</td><td>Paid per member; credits and billing term apply</td><td>Currently free; paid features planned</td></tr>
+<tr><td>Price</td><td>Paid per member; credits and billing term apply</td><td>Free; paid features planned</td></tr>
 <tr><td>Free option</td><td>Trial for 3 short uploads; subscription for no-watermark downloads</td><td>No time limit or watermark in the current free release</td></tr>
 <tr><td>Video length</td><td>Up to 2, 5 or 30 minutes by plan</td><td>No transcription time cap; processing depends on hardware and audio</td></tr>
 <tr><td>Your footage</td><td>Uploaded for the web workflow</td><td>No audio or video upload for transcription</td></tr>
