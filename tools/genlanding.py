@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILENAME = "after-effects.html"
 URL = f"{SITE}/{FILENAME}"
 PUBLISHED = "2026-11-09"
-UPDATED = "2026-12-02"
+UPDATED = "2026-12-07"
 TITLE = "Free After Effects Caption Plugin | Captions Gen"
 DESCRIPTION = (
     "Create editable animated captions in After Effects on Windows. "

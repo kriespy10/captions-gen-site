@@ -4,6 +4,14 @@
 
 NEWS = [
   {
+    "slug": "captions-gen-1-1-17",
+    "date": "2026-12-07",
+    "version": "1.1.17",
+    "title": "Captions Gen 1.1.17: smooth playback in Premiere Pro",
+    "desc": "Captions can now be short video clips that Premiere plays as easily as your footage, even hundreds of them. Change words and timing in the Captions tab. Prefer editing text right on the timeline? Turn off Smooth playback in Settings anytime. Also new: vertical videos keep every line inside the frame, and Free up disk space clears captions from old sequences.",
+    "body": "<p>Captions Gen 1.1.17 is the biggest update yet. In Premiere Pro, captions can now be made as short video clips, so a timeline with hundreds of captions plays as smoothly as your footage. Your presets, styles and animations look the same.</p>\n<h2>Two ways to work</h2>\n<p><strong>Smooth playback.</strong> Each caption clip is a transparent video on the caption track. Premiere plays it like any other clip, so scrubbing and playback stay smooth on long edits. Change a word or its timing in the <strong>Captions</strong> tab and click <strong>Update captions</strong>: only the clips you changed are made again, usually in a second or two.</p>\n<p><strong>Editable in Premiere.</strong> Captions are Premiere graphics, as before. Change text and style right on the timeline in Premiere's own panels.</p>\n<p>When you open the panel after updating, it shows what's new and asks which one you want. New installs start with Smooth playback. Switch anytime in <strong>Settings</strong>. On a sequence that already has captions, the ⋯ menu has <strong>Make playback smooth</strong> and <strong>Make editable in Premiere</strong>.</p>\n<h2>Vertical videos fit the frame</h2>\n<p>In 9:16 and other tall sequences, Captions Gen now measures each line with your preset's font, size and spacing. When a line would run past the edge, it uses fewer words per caption instead of shrinking the text. Wide sequences group words the same way as before.</p>\n<h2>Free up disk space</h2>\n<p>Smooth playback keeps its caption clips on your computer. <strong>Free up disk space</strong> in the ⋯ menu now also clears clips from sequences that were deleted or not opened in 30 days. Removed files stay in a holding folder for 30 days and come back if you open that project again.</p>\n<h2>Download or update</h2>\n<p><a href=\"https://api.captionsgen.com/api/download/windows\">Download the Windows setup</a> or open <strong>Settings &gt; Check for updates</strong> in Captions Gen. Save your work and close the Adobe apps when the installer asks.</p>\n<h2>After Effects</h2>\n<p>Captions with two lines now centre each line, whatever your Paragraph panel is set to. If you select a layer that has no audio, such as a video-only render, the panel now says so. Select the layer with the voice to generate captions.</p>"
+  },
+  {
     "slug": "captions-gen-1-1-16",
     "date": "2026-12-02",
     "version": "1.1.16",
