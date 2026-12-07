@@ -1,9 +1,9 @@
 {
   "whatsNew": {
-    "version": "1.1.16",
-    "title": "Clearer messages when Generate can’t start",
-    "text": "The Premiere Pro panel now tells you why Generate can’t start, for example when you selected captions instead of footage or picked a nested sequence. Captions already on the timeline are skipped when you select them together with your footage. If an update can’t finish the Adobe panel, the installer now says so.",
-    "url": "https://captionsgen.com/news/captions-gen-1-1-16.html"
+    "version": "1.1.17",
+    "title": "Smooth playback is here",
+    "text": "Captions can now be short video clips that Premiere plays as easily as your footage, even hundreds of them. Change words and timing in the Captions tab. Prefer editing text right on the timeline? Turn off Smooth playback in Settings anytime. Also new: vertical videos keep every line inside the frame, and Free up disk space clears captions from old sequences.",
+    "url": "https://captionsgen.com/news/captions-gen-1-1-17.html"
   },
   "promos": [
     {
@@ -15,7 +15,7 @@
     }
   ],
   "panels": {
-    "premiere": "1.1.16",
-    "aftereffects": "1.1.16"
+    "premiere": "1.1.17",
+    "aftereffects": "1.1.17"
   }
 }
