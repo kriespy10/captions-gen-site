@@ -452,7 +452,7 @@ body=quick(
 
 # ---------------------------------------------------------------- AutoCut
 P3["autocut-alternative-captions"] = dict(
-published="2026-10-22", modified="2026-11-09",
+published="2026-10-22", modified='2026-12-08',
 image="/img/styles/Bold-Impact.png",
 title="Free AutoCut Alternative for Captions in Premiere Pro (2026)",
 desc="Compare AutoCut's paid caption workflow with free Captions Gen for Premiere Pro on Windows: animated graphics, local transcription and honest limits.",
@@ -471,9 +471,8 @@ faq=[
  "Captions Gen doesn't upload audio or video for transcription. It uses local CPU models; downloading missing models and checking for updates still need an internet connection."),
 ],
 body="""
-<p>If you use AutoCut mainly for animated captions, Captions Gen offers a free alternative in Premiere Pro on Windows. It creates editable Motion Graphics clips with local CPU transcription, without a watermark or transcription time limit.</p>
-<p>AutoCut may still be the better fit if you use its silence cuts, camera switching or other editing tools. This comparison separates those jobs from caption design and explains what to test before switching.</p>
-""" + tldr(
+""" + quick(
+"If you use AutoCut mainly for animated captions, <a href=\"https://captionsgen.com/\">Captions Gen</a> is a free alternative inside Premiere Pro on Windows: no watermark, no time limit, and transcription on your own computer. If you also use AutoCut's silence cuts or camera switching, keep AutoCut. Captions Gen does captions only.",
 "AutoCaptions is a paid AutoCut feature after its 14-day trial; check the current AI Plan price before buying.",
 "<a href=\"https://captionsgen.com/\">Captions Gen</a> makes animated, word-by-word captions in Premiere Pro for free. No time limit, no watermark.",
 "AutoCut does a lot more: silence cutting, zooms, B-roll. Captions Gen is captions only.",
@@ -518,7 +517,7 @@ body="""
 </table>
 </div>
 <div class="ptable-legend"><span>On a phone, swipe the table sideways.</span></div>
-<p>The <a href="/news/captions-gen-1-1-9.html">Captions Gen 1.1.9 Windows setup</a> also offers After Effects or Both. The After Effects panel has been tested with After Effects 2026 on Windows 11; earlier versions aren't certified for this release. Both panels share the engine and Models folder. The steps below are for Premiere Pro.</p>
+<p>The Captions Gen Windows setup also offers After Effects or Both. The After Effects panel has been tested with After Effects 2026 on Windows 11; earlier versions aren't certified for this release. Both panels share the engine and Models folder. The steps below are for Premiere Pro.</p>
 <p class="sources">Official sources reviewed 9 November 2026: <a href="https://www.autocut.com/en/pricing/">AutoCut plans and trial</a>, <a href="https://www.autocut.com/en/autocaptions/">AutoCaptions features and supported editors</a>, and <a href="https://www.autocut.com/en/updates/">the 17 September Advanced Mode beta announcement</a>. Feature descriptions are vendor-documented, not measured accuracy or speed results.</p>
 
 <h2 id="autocut-better">When AutoCut is the better pick</h2>
@@ -562,7 +561,7 @@ body="""
 
 # ---------------------------------------------------------------- Submagic
 P3["submagic-alternative-premiere-pro"] = dict(
-published="2026-10-22", modified="2026-11-09",
+published="2026-10-22", modified='2026-12-08',
 image="/img/guides/web-app-round-trip.png",
 title="Free Submagic Alternative for Premiere Pro (No Watermark)",
 desc="Compare Submagic's web editor, credits and SRT handoff with free animated caption graphics inside Premiere Pro on Windows. See what remains editable.",
@@ -581,9 +580,8 @@ faq=[
  "Captions Gen doesn't upload audio or video for transcription. Faster Whisper runs locally on the CPU. Missing speech models download and are cached; update checks also use the internet."),
 ],
 body="""
-<p>For an alternative to Submagic inside Premiere Pro, Captions Gen creates animated caption graphics directly on your timeline. It's free on Windows and transcribes on the CPU without uploading your audio or video.</p>
-<p>Submagic is a browser editor with captioning and other editing tools. The useful choice is whether you want a web workflow with those extras or editable graphics in the Premiere project you already use.</p>
-""" + tldr(
+""" + quick(
+"Want Submagic-style captions without uploading your video to a website? <a href=\"https://captionsgen.com/\">Captions Gen</a> makes animated captions right inside Premiere Pro, free on Windows, without uploading your audio or video. Submagic is the better pick if you want its extras (B-roll, emojis, sound effects) and don't mind a browser workflow.",
 "Submagic runs in the browser, with paid plans, a shared credit balance and video-length limits.",
 "Its trial lets you upload and edit three short videos; no-watermark downloads require a subscription.",
 "<a href=\"https://captionsgen.com/\">Captions Gen</a> adds animated caption graphics inside Premiere Pro for free, with no watermark or transcription time cap.",
@@ -668,8 +666,8 @@ body="""
 """ + PANEL + """
 <p>Try a short duplicate sequence before replacing an existing workflow. Generate from the original speech clip rather than a downloaded video that already contains visible captions, or you can end up with two caption layers in the picture.</p>
 <p>For an appearance change, choose a preset and use <strong>Apply style</strong>. Changing grouping can require transcription again. If the underlying cut changes, recheck or regenerate the affected section.</p>
-""" + tip("Correct text in the caption editor or Premiere's Properties, then use Update animation when offered. Review the new highlights against the voice; a corrected or added word can receive estimated timing.") + """
-<p>The <a href="/news/captions-gen-1-1-9.html">1.1.9 setup</a> also offers an After Effects panel, tested with After Effects 2026 on Windows 11. It creates native editable caption layers; use <a href="edit-captions-in-after-effects.html">the After Effects editing guide</a> for its controls. There is no public Mac installer or translation feature.</p>
+""" + tip("Fix words in the panel's Captions tab and click Update captions. Play the line back: a corrected or added word can get estimated timing.") + """
+<p>The same setup also offers an After Effects panel, tested with After Effects 2026 on Windows 11. It creates native editable caption layers; use <a href="edit-captions-in-after-effects.html">the After Effects editing guide</a> for its controls. There is no public Mac installer or translation feature.</p>
 """)
 
 P3["faster-captions-slower-pcs"] = {
