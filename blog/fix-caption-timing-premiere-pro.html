@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Fix caption timing in Premiere Pro", "description": "Fix early, late or drifting Premiere captions with cue-point checks, offset corrections and section repairs. Review highlights after changing words.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-11-09", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/fix-caption-timing-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-caption-offset-drift.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Fix caption timing in Premiere Pro", "item": "https://captionsgen.com/blog/fix-caption-timing-premiere-pro.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Fix caption timing in Premiere Pro", "description": "Fix early, late or drifting Premiere captions with cue-point checks, offset corrections and section repairs. Review highlights after changing words.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/fix-caption-timing-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-caption-offset-drift.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Fix caption timing in Premiere Pro", "item": "https://captionsgen.com/blog/fix-caption-timing-premiere-pro.html"}]}]</script>
 <style>
   :root { --bg:#070708; --card:#151517; --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.14);
     --text:#f4f4f5; --muted:#8e8e93; --muted2:#b5b5ba; --blue:#0a84ff; --blue2:#3395ff; --yellow:#ffeb3b;
@@ -281,46 +281,46 @@
   </div>
 </div></nav>
 <main id="guide-content" tabindex="-1"><article><div class="col has-toc">
-<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#timing-pattern">Identify the pattern</a></li><li><a href="#constant-offset">Move a constant offset together</a></li><li><a href="#drifting-captions">Investigate drift before stretching anything</a></li><li><a href="#after-edit">Correct a changed section</a></li><li><a href="#boundaries">Fix boundaries, overlaps and reading time</a></li><li><a href="#graphic-word-timing">Fix timing inside animated captions</a></li><li><a href="#timing-export">Check the delivered file too</a></li></ol></aside></div>
+<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#timing-pattern">First: find the pattern</a></li><li><a href="#constant-offset">Captions all early or late by the same amount</a></li><li><a href="#drifting-captions">Captions drift further out of sync</a></li><li><a href="#after-edit">Out of sync after a cut</a></li><li><a href="#boundaries">Overlaps, gaps and captions that flash by</a></li><li><a href="#graphic-word-timing">Timing in animated captions</a></li><li><a href="#timing-export">Check the exported file too</a></li></ol></aside></div>
 <script>(function(){function f(){var l=[].slice.call(document.querySelectorAll('.toc-side a')),i=0;
 l.forEach(function(a,k){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<140)i=k});
 l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
 addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();</script>
 <p class="breadcrumbs"><a href="https://captionsgen.com/">Home</a> / <a href="https://captionsgen.com/blog/">Caption guides</a><span class="here"> / Fix caption timing in Premiere Pro</span></p>
 <h1>Fix caption timing in Premiere Pro</h1>
-<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-11-09">9 November 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
+<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-12-08">8 December 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
 <p class="app-guide"><strong>Premiere Pro guide.</strong> Using After Effects? <a href="how-to-add-captions-in-after-effects.html">Install its panel and create your first captions</a>.</p>
+<div class="quick"><p class="t">Quick answer</p><p class="a">Check one clear word at the start, the middle and the end. <strong>Same delay everywhere?</strong> Select all captions and drag them together. <strong>Gets worse over time?</strong> The captions were made for a different edit, so fix them section by section or make new ones.</p><ul><li>Captions early or late after one cut? Only fix the part after that cut.</li><li>Overlapping captions? Drag the end of one so it stops before the next starts.</li></ul></div>
+<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#timing-pattern">First: find the pattern</a></li><li><a href="#constant-offset">Captions all early or late by the same amount</a></li><li><a href="#drifting-captions">Captions drift further out of sync</a></li><li><a href="#after-edit">Out of sync after a cut</a></li><li><a href="#boundaries">Overlaps, gaps and captions that flash by</a></li><li><a href="#graphic-word-timing">Timing in animated captions</a></li><li><a href="#timing-export">Check the exported file too</a></li></ol></details>
+<h2 id="timing-pattern">First: find the pattern</h2>
+<p>Pick three clear words in your final edit: one near the start, one in the middle, one near the end. For each, see how far off the caption is.</p>
+<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-caption-offset-drift.svg"><img src="/img/guides/native-caption-offset-drift.svg" width="960" height="1000" loading="lazy" alt="Equal timing error suggests an offset; increasing error suggests drift; a sudden change points to an edited section"/></a><figcaption>Same delay = offset. Growing delay = drift. Sudden jump = an edit.</figcaption></figure>
 
-<p><strong>Compare a caption with the speech near the beginning, middle and end before moving the whole track.</strong> A constant offset can be shifted together. Growing drift or an error after a cut needs a different correction. For animated graphics, also distinguish the caption clip's timing from the highlight timing inside it.</p>
-<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#timing-pattern">Identify the pattern</a></li><li><a href="#constant-offset">Move a constant offset together</a></li><li><a href="#drifting-captions">Investigate drift before stretching anything</a></li><li><a href="#after-edit">Correct a changed section</a></li><li><a href="#boundaries">Fix boundaries, overlaps and reading time</a></li><li><a href="#graphic-word-timing">Fix timing inside animated captions</a></li><li><a href="#timing-export">Check the delivered file too</a></li></ol></details>
-<h2 id="timing-pattern">Identify the pattern</h2>
-<p>Choose three clear spoken words in the actual final edit. Note whether captions are equally early or late at each point, progressively further away, or correct until a particular edit. Use the sequence audio, not memory of an earlier export.</p>
-<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-caption-offset-drift.svg"><img src="/img/guides/native-caption-offset-drift.svg" width="960" height="1000" loading="lazy" alt="Equal timing error suggests an offset; increasing error suggests drift; a sudden change points to an edited section"/></a><figcaption>Timing illustration with hypothetical patterns. It does not diagnose a particular file automatically. <a href="/img/guides/native-caption-offset-drift.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="constant-offset">Move a constant offset together</h2>
-<ol>
-<li>Save a project copy and identify the affected native caption track.</li>
-<li>Select the caption clips that share the offset. Keep unrelated tracks and correctly timed sections out of the selection.</li>
-<li>Move the selected clips earlier or later so a clear word matches the audio. Zoom in enough to inspect the boundary.</li>
-<li>Check the beginning, middle and end again. Confirm that the shift did not move an opening cue before the usable sequence range.</li>
-</ol>
-<p>An imported file may start against a different reference point. For example, captions prepared against a video with an opening countdown can be offset from a sequence without it. Confirm the reference version before compensating.</p>
-<h2 id="drifting-captions">Investigate drift before stretching anything</h2>
-<p>If the opening matches but the ending does not, compare the exact cut, source duration, speed changes and timecode conversion. SRT stores timestamps; it has no intrinsic frame-rate setting you can simply toggle to repair every drifting file.</p>
-<p>A continuous speed change and a removed section produce different error patterns. Repair or regenerate timing for the matching edit rather than dragging one edge until a single endpoint looks right. Retest several cue points after the correction.</p>
-<h2 id="after-edit">Correct a changed section</h2>
-<p>If timing changes after a specific cut, inspect the first affected caption and the edit at that point. A later audio trim without matching caption changes can leave everything after it shifted. Move or rebuild only the affected region when earlier captions are still correct.</p>
-<p>Finish the main speech edit before making a final caption pass. If another edit is necessary afterwards, include captions in the review rather than assuming a ripple operation preserved every intended relationship.</p>
-<h2 id="boundaries">Fix boundaries, overlaps and reading time</h2>
-<p>For a native caption clip, move its start or end to the intended speech or reading boundary. Check adjacent clips so the correction does not create a gap or overlapping time range. Also inspect whether two caption tracks are enabled when you expected one.</p>
-<p>Split a long passage at a sensible phrase boundary, or combine wording where the chosen caption workflow supports that edit. Judge reading time against the amount of text. A fixed phrase-duration rule does not suit native Single Word captions.</p>
-<h2 id="graphic-word-timing">Fix timing inside animated captions</h2>
-<p>A graphic can start at the correct moment while its active-word highlight is wrong. Moving the entire graphic shifts every internal word; it does not fix one misplaced highlight. First check the clip boundary, then compare the word changes with the voice.</p>
-<p>In Captions Gen 1.1.9, use Update animation where offered after editing caption words. Existing timing can be retained and added words can be aligned to source audio where possible. If timing is estimated, listen and review rather than treating it as measured alignment. Apply style changes appearance, not the meaning of an edited transcript.</p>
-<p>After Effects users edit caption layers through a different panel surface. Follow its <a href="how-to-add-captions-in-after-effects.html">caption workflow</a> instead of treating native Premiere subtitle clips and composition layers as the same items.</p>
-<h2 id="timing-export">Check the delivered file too</h2>
-<p>Export a short corrected section and compare its audio and captions. For a sidecar, load the matching subtitle file explicitly. If preview timing is correct but delivery differs, inspect the selected sequence, range and file pair before retiming the project again.</p>
-<p>Keep captions and the final video version together. The <a href="import-srt-premiere-pro.html">SRT guide</a> covers mismatched files, while <a href="premiere-pro-captions-not-exporting.html">export troubleshooting</a> separates sidecars from visible graphics.</p>
-<p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/import-caption-file-from-third-party-service.html">imported-caption workflow</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html">Single Word captions</a>, and <a href="/product.html">Captions Gen animation-update behavior</a>. Offset/drift checks are editorial diagnosis steps, not measured benchmarks.</p>
+<h2 id="constant-offset">Captions all early or late by the same amount</h2>
+<ol class="steps"><li>Save a copy of the project.</li><li>Select the caption clips that are off. Leave correct ones out.</li><li>Drag them earlier or later until a clear word lines up with the voice. Zoom in on the timeline to see it better.</li><li>Check the start, middle and end again.</li></ol>
+<p>Common cause: the SRT was made for a version with a countdown or intro at the start.</p>
+
+<h2 id="drifting-captions">Captions drift further out of sync</h2>
+<p>Right at the start but late at the end? The captions were made for a different cut, or the clip speed changed. Dragging one end until it looks right won't help. Make new captions for the current edit, or fix them part by part, and check several spots afterwards.</p>
+
+<h2 id="after-edit">Out of sync after a cut</h2>
+<p>Find the first caption that's wrong and look at the edit just before it. Probably you trimmed the audio but not the captions. Move or redo only that part. Tip: finish the edit before you do your final caption pass.</p>
+
+<h2 id="boundaries">Overlaps, gaps and captions that flash by</h2>
+<ul>
+<li>Drag a caption's start or end to where the speech starts or stops.</li>
+<li>Make sure the fix doesn't overlap the next caption.</li>
+<li>Seeing double text? You may have two caption tracks turned on.</li>
+<li>A caption with lots of words and little time? Split it at a natural pause so people can read it.</li>
+</ul>
+
+<h2 id="graphic-word-timing">Timing in animated captions</h2>
+<p>With animated captions, the caption can start on time while the <strong>word highlight</strong> inside is off. Moving the whole caption shifts every word, so check the start first, then watch the highlight with the voice.</p>
+<p>In <a href="/product.html">Captions Gen</a>, open the <strong>Captions</strong> tab. It lists every caption with its times. Put the playhead where a caption should start or end and click <strong>Start here</strong> or <strong>End here</strong>. Then click <strong>Update captions</strong>. Always play it back afterwards. In After Effects, the steps are in the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
+
+<h2 id="timing-export">Check the exported file too</h2>
+<p>Export a short piece and watch it. Fine in Premiere but off in the export? Check you exported the right sequence and, for an SRT, that you opened the matching file. See <a href="import-srt-premiere-pro.html">SRT files</a> and <a href="premiere-pro-captions-not-exporting.html">captions not exporting</a>.</p>
+<p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/import-caption-file-from-third-party-service.html">imported-caption workflow</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html">Single Word captions</a>, and <a href="/product.html">Captions Gen features</a>.</p>
 
 
 <div class="box closing">

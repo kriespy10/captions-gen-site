@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Import and export SRT files in Premiere Pro", "description": "Import SRT into Premiere, fix offsets and encoding, then export a matching subtitle file. Learn what transfers and why fonts or animation may not.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-11-09", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/import-srt-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-srt-roundtrip.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Import and export SRT files in Premiere Pro", "item": "https://captionsgen.com/blog/import-srt-premiere-pro.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Import and export SRT files in Premiere Pro", "description": "Import SRT into Premiere, fix offsets and encoding, then export a matching subtitle file. Learn what transfers and why fonts or animation may not.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/import-srt-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-srt-roundtrip.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Import and export SRT files in Premiere Pro", "item": "https://captionsgen.com/blog/import-srt-premiere-pro.html"}]}]</script>
 <style>
   :root { --bg:#070708; --card:#151517; --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.14);
     --text:#f4f4f5; --muted:#8e8e93; --muted2:#b5b5ba; --blue:#0a84ff; --blue2:#3395ff; --yellow:#ffeb3b;
@@ -281,45 +281,44 @@
   </div>
 </div></nav>
 <main id="guide-content" tabindex="-1"><article><div class="col has-toc">
-<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#srt-contains">Know what the SRT contains</a></li><li><a href="#import-srt">Import and inspect the track</a></li><li><a href="#srt-timing">Diagnose constant offset versus drift</a></li><li><a href="#srt-text">Fix text and encoding problems</a></li><li><a href="#srt-style">Style the imported subtitles</a></li><li><a href="#export-srt">Export and test the sidecar</a></li><li><a href="#srt-plugin-limit">SRT and Captions Gen</a></li></ol></aside></div>
+<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#srt-contains">What's inside an SRT file</a></li><li><a href="#import-srt">How to import an SRT file</a></li><li><a href="#srt-timing">Subtitles out of sync?</a></li><li><a href="#srt-text">Strange characters (é, ü, 中)?</a></li><li><a href="#srt-style">Change how imported subtitles look</a></li><li><a href="#export-srt">How to export an SRT file</a></li><li><a href="#srt-plugin-limit">SRT and Captions Gen</a></li></ol></aside></div>
 <script>(function(){function f(){var l=[].slice.call(document.querySelectorAll('.toc-side a')),i=0;
 l.forEach(function(a,k){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<140)i=k});
 l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
 addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();</script>
 <p class="breadcrumbs"><a href="https://captionsgen.com/">Home</a> / <a href="https://captionsgen.com/blog/">Caption guides</a><span class="here"> / Import and export SRT files in Premiere Pro</span></p>
 <h1>Import and export SRT files in Premiere Pro</h1>
-<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-11-09">9 November 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
+<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-12-08">8 December 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
 <p class="app-guide"><strong>Premiere Pro guide.</strong> Using After Effects? <a href="how-to-add-captions-in-after-effects.html">Install its panel and create your first captions</a>.</p>
+<div class="quick"><p class="t">Quick answer</p><p class="a">To import an SRT file in Premiere Pro, choose <kbd>File &gt; Import</kbd>, pick the <code>.srt</code>, then drag it from the Project panel onto your timeline. Premiere turns it into a caption track. To export an SRT, open Export &gt; <strong>Captions</strong> and choose <strong>Create Sidecar File</strong> with format SRT.</p><ul><li>An SRT holds only text and times. Fonts and animation don't come along.</li><li>Timing off? Check if it's the same delay everywhere or <a href="#srt-timing">gets worse over time</a>.</li></ul></div>
+<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#srt-contains">What's inside an SRT file</a></li><li><a href="#import-srt">How to import an SRT file</a></li><li><a href="#srt-timing">Subtitles out of sync?</a></li><li><a href="#srt-text">Strange characters (é, ü, 中)?</a></li><li><a href="#srt-style">Change how imported subtitles look</a></li><li><a href="#export-srt">How to export an SRT file</a></li><li><a href="#srt-plugin-limit">SRT and Captions Gen</a></li></ol></details>
+<h2 id="srt-contains">What's inside an SRT file</h2>
+<p>Numbered lines, a start and end time for each, and the words. That's it. It's great for translators and for YouTube subtitles. It does <strong>not</strong> carry your font, colors, animation or plugin designs.</p>
+<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-srt-roundtrip.svg"><img src="/img/guides/native-srt-roundtrip.svg" width="960" height="1000" loading="lazy" alt="SRT text and timestamps become a native Premiere caption track, then a reviewed sidecar for the matching video"/></a><figcaption>The SRT file and the final edit must match.</figcaption></figure>
 
-<p><strong>Import an SRT with File &gt; Import, then drag the imported item from the Project panel into your sequence.</strong> Premiere creates a native caption track. To deliver SRT, choose the supported sidecar option in Export &gt; Captions and check the intended track and output path.</p>
-<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#srt-contains">Know what the SRT contains</a></li><li><a href="#import-srt">Import and inspect the track</a></li><li><a href="#srt-timing">Diagnose constant offset versus drift</a></li><li><a href="#srt-text">Fix text and encoding problems</a></li><li><a href="#srt-style">Style the imported subtitles</a></li><li><a href="#export-srt">Export and test the sidecar</a></li><li><a href="#srt-plugin-limit">SRT and Captions Gen</a></li></ol></details>
-<h2 id="srt-contains">Know what the SRT contains</h2>
-<p>SRT carries numbered subtitle entries with start/end timestamps and text. It is useful for translation handoffs and selectable subtitles. It does not transfer a complete Motion Graphics design, moving pill, bounce animation or a plugin preset.</p>
-<p>Basic SRT uses time values rather than an intrinsic video frame-rate setting. A different edit, a source speed change or an incorrect time conversion can still make its timings wrong. Keep the reference video used to create the file.</p>
-<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-srt-roundtrip.svg"><img src="/img/guides/native-srt-roundtrip.svg" width="960" height="1000" loading="lazy" alt="SRT text and timestamps become a native Premiere caption track, then a reviewed sidecar for the matching video"/></a><figcaption>File-workflow illustration. The subtitle file and final edit must match. <a href="/img/guides/native-srt-roundtrip.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="import-srt">Import and inspect the track</h2>
-<ol>
-<li>Save the project and open the intended final sequence.</li>
-<li>Import the .srt. If it came from email or a downloaded archive, first confirm that you have the actual subtitle file rather than a shortcut or document preview.</li>
-<li>Drag the subtitle item from the Project panel into the sequence to create the caption track.</li>
-<li>Enable the intended caption track and inspect its first entry against the source audio.</li>
-<li>Check a middle passage and the ending before making a global timing correction.</li>
-</ol>
-<p>Adobe also supports several other caption formats. Use its current list for a specific file type; do not assume that WebVTT, a plain transcript or a word-processing file imports as SRT. Renaming the extension does not convert the content.</p>
-<h2 id="srt-timing">Diagnose constant offset versus drift</h2>
-<p>If the same words are two seconds late at the beginning, middle and end, a constant shift is a useful candidate. Move the affected captions together and check all three points again.</p>
-<p>If the opening matches but the ending becomes progressively late, a global move will not solve the file. Compare the reference cut, start timecode and any speed changes. If the error appears only after a removed shot, repair that section or obtain subtitles for the current edit. The <a href="fix-caption-timing-premiere-pro.html">timing guide</a> covers those patterns.</p>
-<h2 id="srt-text">Fix text and encoding problems</h2>
-<p>For YouTube, use plain UTF-8 SRT. Check accented characters, punctuation, speaker labels and non-Latin text after import and after upload. A file that looks right in one editor may have been saved with a different encoding.</p>
-<p>Inspect suspicious entries in a plain-text editor or subtitle editor: timestamps should be valid, each end should follow its start, and entries need the expected separators. Save a copy before editing a supplied translation. For a short original example, see <a href="how-to-add-subtitles-in-premiere-pro.html">preparing subtitle text manually</a>.</p>
-<h2 id="srt-style">Style the imported subtitles</h2>
-<p>Select a native caption, open Properties and create or apply a <a href="premiere-pro-caption-presets.html">Track Style</a>. Review wrapping after a font change. Styling in Premiere can help a burned-in picture version, but a receiving SRT player can use its own appearance.</p>
-<p>For example, YouTube's documented basic SRT support does not recognize style markup. Do not promise that sending an SRT will reproduce a client's precise font or animation.</p>
-<h2 id="export-srt">Export and test the sidecar</h2>
-<p>In Export, expand Captions, choose Create Sidecar File and select SRT where supported. Confirm the caption track, destination and filename. If several languages exist, export and label the correct one for each delivery rather than relying on a default selection.</p>
-<p>Open the actual resulting file with the matching video or upload it through the destination's subtitle controls. Check several cue points, then retain both video and subtitle versions together. If the MP4 itself must display the words, make a separate <a href="burn-in-captions-premiere-pro.html">burned-in version</a>.</p>
+<h2 id="import-srt">How to import an SRT file</h2>
+<ol class="steps"><li>Open the final sequence. Save your project first.</li><li>Choose <kbd>File &gt; Import</kbd> and select the <code>.srt</code>. Got it by email or in a zip? Unzip it first and make sure it's the real file.</li><li>Drag the SRT from the Project panel onto the timeline. A caption track appears.</li><li>Turn the track on and check the first line, a line in the middle and the last line against the voice.</li></ol>
+<p>Premiere also reads some other subtitle formats. Renaming a file to <code>.srt</code> doesn't convert it, though.</p>
+
+<h2 id="srt-timing">Subtitles out of sync?</h2>
+<ul>
+<li><strong>Same delay everywhere</strong> (say, 2 seconds late at the start, middle and end): select all captions and move them together.</li>
+<li><strong>Fine at the start, worse at the end:</strong> the SRT was made for a different version of the video. Moving everything won't fix it.</li>
+<li><strong>Wrong only after a certain cut:</strong> fix that part, or get a new SRT for the current edit.</li>
+</ul>
+<p>Step by step: <a href="fix-caption-timing-premiere-pro.html">fix caption timing</a>.</p>
+
+<h2 id="srt-text">Strange characters (é, ü, 中)?</h2>
+<p>The file was saved in the wrong text encoding. Open it in a plain text editor and save it as <strong>UTF-8</strong>, then import again. Also check the timestamps look right and each subtitle has a blank line after it. Keep a copy of the original first.</p>
+
+<h2 id="srt-style">Change how imported subtitles look</h2>
+<p>Select a caption, open <kbd>Window &gt; Properties</kbd> and save the look as a <a href="premiere-pro-caption-presets.html">Track Style</a>. This styling shows up in a burned-in video. In an SRT file it doesn't: YouTube and other players use their own look.</p>
+
+<h2 id="export-srt">How to export an SRT file</h2>
+<ol class="steps"><li>Open Export and expand <strong>Captions</strong>.</li><li>Choose <strong>Create Sidecar File</strong> and pick <strong>SRT</strong>.</li><li>Check which caption track is selected, especially with several languages.</li><li>Export, then open the new SRT with the video (or upload it to YouTube) and check a few lines.</li></ol><p class="tip"><b>Tip:</b> Need the words visible in the MP4 itself? Export a second, <a href="burn-in-captions-premiere-pro.html">burned-in version</a>.</p>
+
 <h2 id="srt-plugin-limit">SRT and Captions Gen</h2>
-<p>The current Captions Gen release creates animated graphics from speech; it does not import an SRT or convert native subtitle tracks. Its Premiere graphics and After Effects caption layers render into the picture. Keep a separate native track when the job also needs an editable subtitle sidecar.</p>
+<p>Captions Gen makes animated captions straight from the audio. It doesn't import SRT files or turn subtitle tracks into animations. If your client needs an SRT too, keep a normal Premiere caption track next to the animated one.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/import-caption-file-from-third-party-service.html">SRT import steps</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/supported-file-formats-for-captions.html">supported formats</a>, <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-caption-tracks.html">sidecar export</a>, and <a href="https://support.google.com/youtube/answer/2734698?hl=en">YouTube's UTF-8/basic SRT requirements</a>.</p>
 
 

@@ -38,20 +38,31 @@ body="""
 """)
 
 P["how-to-add-subtitles-in-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="How to Add Subtitles in Premiere Pro From SRT or Text",
 desc="Add subtitles to Premiere Pro from an existing SRT or manually prepared text, check their timing, apply a style and export the matching video and subtitle file.",
 h1="How to add subtitles in Premiere Pro",
 rel=["how-to-add-captions-in-premiere-pro","import-srt-premiere-pro","change-caption-font-premiere-pro"],
-body="""
-<p><strong>If you already have subtitles, import the SRT with File &gt; Import, then drag it from the Project panel into your sequence.</strong> Premiere creates a native caption track. This is the useful route for a translator's file, manually written subtitles or a reviewed transcript that already has timecodes.</p>
-<p>If you have only speech audio, start with <a href="how-to-add-captions-in-premiere-pro.html">the full transcription-to-captions guide</a>. The steps below focus on bringing prepared subtitles into an edit and delivering them correctly, rather than transcribing the same video again.</p>
-<h2 id="prepare-file">Check the subtitle file before import</h2>
-<p>Confirm that the file belongs to the exact edit you are using. A translator may have worked from a different opening, an earlier cut or an export with a countdown. Keep that reference video until timing has been checked.</p>
-<p>SRT contains numbered entries, start and end timestamps, and subtitle text. It does not carry your animated design. Use plain UTF-8 text when preparing an SRT for YouTube; changing a document's extension to .srt does not give it the required structure.</p>
-<figure class="caption-example"><img src="/img/guides/native-subtitle-import.svg" width="960" height="1000" loading="lazy" alt="Prepared subtitle text and timecodes go into an SRT, then a Premiere caption track, then video and subtitle delivery"/><figcaption>Workflow illustration for subtitles you already have. <a href="/img/guides/native-subtitle-import.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="manual-subtitles">Prepare a short SRT manually if needed</h2>
-<p>For a short, carefully timed passage, you can write an SRT in a plain-text editor. This original example illustrates the structure; replace its sample wording and timings with your own.</p>
+body=quick(
+    "There are two ways to add subtitles in Premiere Pro. <strong>No subtitles yet?</strong> Let Premiere transcribe the speech and click <strong>Create captions</strong>. <strong>Already have an SRT file?</strong> Choose <kbd>File &gt; Import</kbd> and drag it onto your timeline. Either way you get a subtitle track you can style and export.",
+    "Starting from audio only? Follow <a href=\"how-to-add-captions-in-premiere-pro.html\">how to add captions</a>. It's the same steps.",
+    "Got a file from a translator? This guide is for you: <a href=\"#import-subtitles\">import it</a>, check the timing, export.",
+) + """
+<h2 id="prepare-file">Before you import: check the file</h2>
+<p>An SRT is a plain text file with numbered lines, start and end times, and the words. Make sure it was made for <strong>this exact edit</strong>. A translator who worked on an older cut, or a version with a countdown at the start, will give you timings that don't line up.</p>
+<p>Renaming a Word document to <code>.srt</code> doesn't make it an SRT. It has to have the right structure inside.</p>
+<figure class="caption-example"><img src="/img/guides/native-subtitle-import.svg" width="960" height="1000" loading="lazy" alt="Prepared subtitle text and timecodes go into an SRT, then a Premiere caption track, then video and subtitle delivery"/><figcaption>From a subtitle file to a caption track to the final video.</figcaption></figure>
+
+<h2 id="import-subtitles">How to add subtitles from an SRT</h2>
+""" + steps(
+    "Open the sequence and choose <kbd>File &gt; Import</kbd>. Pick the <code>.srt</code> file.",
+    "Find it in the Project panel and <strong>drag it onto your timeline</strong>. Premiere makes a subtitle track.",
+    "Turn on the track's eye icon. Play the start, the middle and the end, and check the words match the voice.",
+    "All subtitles late or early by the same amount? Select them all and move them together. Getting worse over time? See <a href=\"fix-caption-timing-premiere-pro.html\">fix caption timing</a>.",
+) + """
+
+<h2 id="manual-subtitles">Write a short SRT yourself</h2>
+<p>For a few lines, you can type an SRT in any plain text editor. It looks like this:</p>
 <pre><code>1
 00:00:01,000 --&gt; 00:00:03,200
 Welcome to the workshop.
@@ -59,23 +70,27 @@ Welcome to the workshop.
 2
 00:00:03,400 --&gt; 00:00:05,800
 Let's set up the first shot.</code></pre>
-<p>Keep a blank line between entries and make each end later than its start. Listen to the speech while marking the times. For a long programme, a subtitle editor or transcription workflow is more practical than typing every timestamp manually. Review names, meaningful sounds and speaker changes according to the job's brief.</p>
-<h2 id="import-subtitles">Import and place the subtitles</h2>
-<ol>
-<li>Save the Premiere project, open the matching sequence and import the .srt using File &gt; Import.</li>
-<li>Find the subtitle item in the Project panel and drag it into the sequence. Premiere creates a caption track from it.</li>
-<li>Enable the intended caption track and move the playhead over a subtitle. Check the opening, a middle passage and the ending against the reference audio.</li>
-<li>If every subtitle is shifted by the same amount, move the selected captions together. If the error grows or changes after a cut, use the <a href="fix-caption-timing-premiere-pro.html">offset and drift checks</a> instead of applying one global shift.</li>
-</ol>
-<h2 id="style-subtitles">Style the native caption track</h2>
-<p>Select a caption and open Window &gt; Properties. Set its font and appearance, then save and apply a <a href="premiere-pro-caption-presets.html">Track Style</a>. Check longer subtitles for wrapping and clipping. A new font can change line breaks even when the words and timecodes are unchanged.</p>
-<p>For another subtitle language, keep the tracks identifiable and preview the intended one. Translation is an editorial step, not a font choice. Premiere offers Translate captions in current versions, using cloud translation services; a supplied translator's reviewed SRT can be imported directly.</p>
-<h2 id="export-subtitles">Deliver the picture and subtitle file</h2>
-<p>Open Export and expand Captions. Burn Captions Into Video when the recipient wants fixed visible text. Choose a supported sidecar such as SRT when they need a separate subtitle file. Check the selected track and destination path, then load the actual exported subtitle file with the matching video.</p>
-<p>A sidecar is not automatically displayed by every player. Upload it separately when the destination requires that, and check accented characters and timing after upload. Use the dedicated <a href="import-srt-premiere-pro.html">SRT import/export guide</a> for file problems.</p>
-<h2 id="subtitle-problems">If something looks wrong</h2>
-<p>If no caption track appears, verify that the file is a supported caption format rather than a plain transcript or word-processing document. If the track exists but no text is visible, check track output, clip timing and <a href="premiere-pro-captions-not-showing.html">caption visibility</a>. If the export loses the font, confirm whether you delivered a sidecar that the receiving player styles itself.</p>
-<p>Animated Captions Gen graphics are a separate output. The current plugin does not import a native subtitle track or turn an SRT into animated graphics. Keep the native subtitles when the delivery requires them.</p>
+<p>Leave a blank line between subtitles and save as UTF-8. For anything longer than a minute, let Premiere transcribe instead. Typing every time by hand takes forever.</p>
+
+<h2 id="style-subtitles">Make the subtitles look good</h2>
+<p>Select a subtitle and open <kbd>Window &gt; Properties</kbd>. Pick the font, size and background, then save it as a <a href="premiere-pro-caption-presets.html">Track Style</a> so every line matches. Check a long line afterwards: a new font can change where lines break.</p>
+<p>Need a second language? Current Premiere has <strong>Translate captions</strong> (it uses Adobe's cloud). Or import the translator's SRT as its own track. See <a href="premiere-pro-captions-language.html">caption language</a>.</p>
+
+<h2 id="export-subtitles">Export the video with subtitles</h2>
+<p>Open Export and expand <strong>Captions</strong>:</p>
+<ul>
+<li><strong>Burn Captions Into Video:</strong> the words become part of the picture. Best for social media.</li>
+<li><strong>Create Sidecar File (SRT):</strong> a separate subtitle file viewers can turn on or off. Upload it next to the video on YouTube.</li>
+</ul>
+<p>More on this in <a href="import-srt-premiere-pro.html">import and export SRT files</a>.</p>
+
+<h2 id="subtitle-problems">Something looks wrong?</h2>
+<ul>
+<li><strong>No subtitle track appears:</strong> the file probably isn't a real SRT. Open it in a text editor and check.</li>
+<li><strong>Track is there, but no text:</strong> see <a href="premiere-pro-captions-not-showing.html">captions not showing</a>.</li>
+<li><strong>Font is gone after export:</strong> an SRT file doesn't carry fonts. The player picks its own look. Burn the subtitles in if the look matters.</li>
+</ul>
+<p>Want animated, word-by-word subtitles instead? <a href="/product.html">Captions Gen</a> makes them from the audio. It doesn't import SRT files, so keep the normal subtitle track if your client also needs one.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/import-caption-file-from-third-party-service.html">caption-file import</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/supported-file-formats-for-captions.html">supported formats</a>, <a href="https://support.google.com/youtube/answer/2734698?hl=en">basic SRT structure and UTF-8 support</a>, and <a href="/product.html">plugin output limits</a>.</p>
 """)
 
@@ -338,39 +353,54 @@ body=quick(
 """)
 
 P["premiere-pro-captions-language"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title='How to Change Caption Language in Premiere Pro',
 desc='Set the spoken language before transcribing, install its language pack, and fix captions that came out in the wrong language. Translation is covered too.',
 h1="Setting the caption language in Premiere Pro",
 rel=["auto-captions-premiere-pro","premiere-pro-speech-to-text-not-working","how-to-add-captions-in-premiere-pro"],
-body="""
-<p><strong>Choose the language actually spoken in the audio before transcription.</strong> In Premiere, check Media Analysis &amp; Transcription preferences and the language used for the transcript. If you need subtitles in another language, transcribe and review the speech first, then use a separate translation workflow.</p>
-<h2 id="language-or-translation">Decide whether you need recognition or translation</h2>
-<p>An English recording with French subtitles involves two jobs. Recognition finds the English words and timing. Translation changes their language. Choosing French as the spoken language for the English audio does not replace that second job and can make recognition worse.</p>
-<figure class="caption-example"><img src="/img/guides/native-caption-language.svg" width="960" height="1000" loading="lazy" alt="Identify the spoken language, create and review its transcript, then translate a separate caption track if needed"/><figcaption>Workflow illustration. Spoken language and subtitle language can be different. <a href="/img/guides/native-caption-language.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="set-language">Set the spoken language in Premiere</h2>
-<ol>
-<li>Open Window &gt; Text and check whether you are working with the intended source clip or sequence transcript.</li>
-<li>Review Media Analysis &amp; Transcription preferences. Enable language auto-detection for detection, or disable it when you need to choose a known spoken language manually.</li>
-<li>In the transcript creation options, select the appropriate language and dialogue source. For a sequence static transcript, Adobe also provides an In-to-Out transcription option for a short test.</li>
-<li>Transcribe the sample and check actual words, not just the presence of a completed transcript. Correct the setting before processing the rest.</li>
-</ol>
-<p>With auto-detection enabled, Adobe describes Default language as a locale/fallback setting when detection cannot determine the language. That is different from forcing every imported clip to use that language.</p>
-<h2 id="language-pack">Install the required language pack</h2>
-<p>In Text &gt; Transcript &gt; Create transcript, open Language and use the download icon for a missing pack. Adobe includes English with Premiere; additional packs can be installed as needed. Wait until the download is complete, then retry the sample.</p>
-<p>Premiere's Speech to Text uses its downloaded language packs for local transcription. A missing pack and poor recognition from noisy speech are separate problems. For a download or stalled transcript, use the <a href="premiere-pro-speech-to-text-not-working.html">transcription troubleshooting guide</a>.</p>
-<h2 id="wrong-language">If a transcript used the wrong language</h2>
-<p>Save a project copy before replacing text that someone has already corrected. Identify the affected source or sequence, correct the spoken-language setting, then create a new transcript as appropriate. Create a new caption track from the checked result and compare it with the existing track before discarding edits.</p>
-<p>Check proper names and numbers manually. A correctly chosen language does not guarantee correct spelling, punctuation or speaker identification. If imported subtitles are in the wrong language, obtain the correct file or translate the captions; changing a font will not translate them.</p>
-<h2 id="mixed-language">If two languages appear in one edit</h2>
-<p>Test separate passages with their known languages. A multilingual model does not guarantee that brief code-switching is recognized correctly. For a clean language change between sections, transcribing those sections separately can make review easier. Keep resulting tracks and versions clearly named.</p>
-<p>Use the <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/languages-supported-by-speech-to-text.html">current Adobe language list</a> rather than assuming that every language supported by another model is available in Premiere's engine.</p>
-<h2 id="translate-captions">Translate a reviewed caption track</h2>
-<p>Current Premiere versions provide Translate captions from the Captions tab. Choose the target language and review the new track. Adobe states that this uses cloud services and third-party translation models. Check client requirements before sending caption text to that workflow.</p>
-<p>Check the new translation for meaning, reading length, names and timing. Preview the intended language track rather than accidentally enabling two translations over each other. Deliver each required subtitle language with its matching file and label.</p>
-<h2 id="captions-gen-language">Language selection in Captions Gen</h2>
-<p>Captions Gen 1.1.9 has a searchable spoken-language selector, Auto-detect and compatible custom speech models. Both Adobe panels use its shared local CPU engine and Models folder. Its language coverage depends on the selected model; the public plugin does not translate speech.</p>
-<p>The resulting animated graphics are separate from Premiere's native caption tracks. Check <a href="/product.html">current product limits</a> before changing workflow. For its composition panel, use the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
+body=quick(
+    "Pick the language people <strong>speak</strong> in the video before you transcribe. Turn off auto-detect in <strong>Preferences &gt; Media Analysis &amp; Transcription</strong> if Premiere guesses wrong, choose the language in the transcription options, and install its language pack if it shows a download icon.",
+    "Want subtitles in <strong>another</strong> language? Transcribe in the spoken language first, then use <a href=\"#translate-captions\">Translate captions</a>.",
+    "Already transcribed in the wrong language? Fix the setting and <a href=\"#wrong-language\">transcribe again</a>.",
+) + """
+<h2 id="language-or-translation">Spoken language vs. subtitle language</h2>
+<p>English video with French subtitles is two jobs. First Premiere has to hear the English. Then the text gets translated. Setting the language to French for English audio doesn't translate anything. It just gives you a bad transcript.</p>
+<figure class="caption-example"><img src="/img/guides/native-caption-language.svg" width="960" height="1000" loading="lazy" alt="Identify the spoken language, create and review its transcript, then translate a separate caption track if needed"/><figcaption>Transcribe in the spoken language, then translate.</figcaption></figure>
+
+<h2 id="set-language">How to change the caption language</h2>
+""" + steps(
+    "Open <kbd>Window &gt; Text</kbd>.",
+    "Go to <strong>Preferences &gt; Media Analysis &amp; Transcription</strong>. Turn off auto-detect if you want to choose the language yourself.",
+    "Start a transcript and pick the spoken language and the audio track with the voice.",
+    "Test on a short part first: set In and Out points and choose <strong>In to Out</strong>. Read the words. If they're right, do the whole video.",
+) + more("What does Default language do?", """<p>With auto-detect on, Default language is only the fallback when Premiere can't tell which language it hears. It doesn't force every clip into that language.</p>""") + """
+
+<h2 id="language-pack">Install the language pack</h2>
+<p>English comes with Premiere. Other languages need a free download:</p>
+""" + steps(
+    "In <strong>Text &gt; Transcript &gt; Create transcript</strong>, open <strong>Language</strong>.",
+    "Click the download icon next to your language and wait until it's done.",
+    "Transcribe again.",
+) + """
+<p>Still not working? See <a href="premiere-pro-speech-to-text-not-working.html">transcription not working</a>.</p>
+
+<h2 id="wrong-language">Captions came out in the wrong language</h2>
+<p>Save a copy of the project first, especially if someone already corrected the text. Fix the language setting, make a new transcript and new captions, and compare them with the old track before you delete it. Names and numbers still need a manual check.</p>
+<p>Imported subtitles in the wrong language? Get the right file or translate them. Changing the font won't help.</p>
+
+<h2 id="mixed-language">Two languages in one video</h2>
+<p>Transcribe each part separately with its own language. Short switches between languages in one sentence often go wrong, so read those parts carefully. Check <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/languages-supported-by-speech-to-text.html">Adobe's list of supported languages</a> first.</p>
+
+<h2 id="translate-captions">Translate captions to another language</h2>
+""" + steps(
+    "Fix the captions in the original language first.",
+    "In the Captions tab, choose <strong>Translate captions</strong> and pick the target language.",
+    "Read the new track: meaning, names, line length and timing.",
+    "Show only one language track at a time when you preview and export.",
+) + note("Translate captions uses Adobe's cloud and outside translation services. Check your client is OK with that.") + """
+
+<h2 id="captions-gen-language">Languages in Captions Gen</h2>
+<p><a href="/product.html">Captions Gen</a> has a searchable language list and Auto-detect. It transcribes on your own computer. Which languages work depends on the speech model you pick. It doesn't translate. Using After Effects? See the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/get-started/preferences-and-settings/transcription-preferences.html">transcription preferences</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/download-language-packs-from-within-premiere.html">language-pack downloads</a>, and <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/translate-captions.html">cloud caption translation</a>.</p>
 """)
 
@@ -415,40 +445,51 @@ body="""
 """)
 
 P["closed-captions-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="Closed Captions in Premiere Pro: 608, 708 and Broadcast",
 desc="Prepare CEA-608 or CEA-708 captions in Premiere Pro from a delivery brief, choose compatible sidecar or embedded output and verify the exported stream.",
 h1="Closed captions in Premiere Pro",
 rel=["subtitles-vs-captions-premiere-pro","premiere-pro-captions-not-exporting","how-to-add-captions-in-premiere-pro"],
-body="""
-<p><strong>For closed-caption delivery in Premiere Pro, choose the recipient's required caption format and export method.</strong> CEA-608, CEA-708, an SRT sidecar and visible burned-in text are not interchangeable specifications. Ask for the required format, channel or service, and output container before creating the delivery track.</p>
+body=quick(
+    "For closed captions in Premiere Pro, first ask the TV station or client which format they need: <strong>CEA-608</strong>, <strong>CEA-708</strong>, an SRT file, or captions burned into the picture. These are not the same. Then pick that format in <strong>Create captions</strong> and the matching option in <strong>Export &gt; Captions</strong>.",
+    "<strong>608</strong> is the older TV caption standard. <strong>708</strong> is the digital one. Your spec sheet decides which.",
+    "For YouTube or social media you don't need 608/708. Use <a href=\"how-to-add-captions-in-premiere-pro.html\">normal captions</a>.",
+) + """
 <h2 id="delivery-brief">Get the delivery details first</h2>
-<p>Record the exact picture version, frame rate, start timecode, caption language and required file type. Confirm whether the recipient wants an embedded caption stream, a separate caption file, a visible-text review copy or several of these.</p>
-<p>CEA-608 is an older caption standard and CEA-708 provides digital caption services. That distinction does not tell you which one a particular broadcaster accepts. Follow the supplied specification rather than choosing whichever export option appears first.</p>
-<figure class="caption-example"><img src="/img/guides/native-closed-caption-delivery.svg" width="960" height="1000" loading="lazy" alt="A broadcast delivery brief determines caption format, stream and container, followed by a supported export and receiver-side verification"/><figcaption>Delivery illustration. The recipient's specification controls the settings; this is not an approval or compliance certificate. <a href="/img/guides/native-closed-caption-delivery.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="create-closed-track">Create and review the caption track</h2>
-<ol>
-<li>Open the final matching sequence and save a working copy.</li>
-<li>Create a reviewed transcript or import the supplied compatible caption file. Correct names and other transcription errors before making the delivery version.</li>
-<li>In Create captions, choose the specified Format and relevant stream options. Check the settings against the brief before creating the track.</li>
-<li>Review text, timing, speaker identification and meaningful sound descriptions required by the programme. Automatic recognition of speech alone does not complete that editorial work.</li>
-<li>Check that the intended caption track is active. Keep alternate language or review tracks identifiable.</li>
-</ol>
-<p>Format restrictions affect available styling and characters. Test the actual delivery format rather than designing a freely styled Subtitle track and assuming every property will survive conversion. The <a href="subtitles-vs-captions-premiere-pro.html">subtitle and caption-format guide</a> explains that distinction.</p>
-<h2 id="sidecar-format">Choose a supported sidecar</h2>
-<p>Adobe documents different supported tracks for different export extensions. SCC supports CEA-608 tracks. MCC supports CEA-608 and CEA-708. XML and STL have their own supported track combinations. Check the exact required extension and track, not just the existence of a sidecar file.</p>
-<p>If the requested option is missing, inspect both the caption-track format and export settings. Renaming an SRT file to SCC or MCC does not convert its contents. Return to the correct format or obtain the required file through an appropriate caption workflow.</p>
-<h2 id="embedded-stream">Choose supported embedded output</h2>
-<p>Embedded captions require a compatible caption format and container. Adobe lists MOV and specified MXF containers among its supported embedding/decoding formats. This does not mean every codec and preset in those containers meets every delivery specification.</p>
-<p>Open Export and inspect the available caption tracks and embedded options. Keep the specified channel/service selected and check other required picture and audio settings separately. Use a short sample to confirm the receiving workflow can read the stream.</p>
-<h2 id="verify-delivery">Verify the exported deliverable</h2>
-<p>Watch the actual exported video in a player that supports the delivered caption format, with captions enabled. Load sidecars explicitly when needed. Check the beginning, several speaker changes, pauses and the ending against the final edit.</p>
-<p>For a formal handoff, obtain the recipient's confirmation or required quality-control result. Seeing words in Premiere's Program Monitor only confirms the preview. It does not establish that the exported stream is present or accepted.</p>
-<h2 id="burn-in-review">Keep a visible-text review copy separate</h2>
-<p>Burn-in makes captions part of the picture and can help a reviewer see the wording. It cannot replace a required selectable stream or sidecar. Label a review copy clearly so it is not mistaken for the final embedded-caption master.</p>
-<p>If captions are missing from a file, use the <a href="premiere-pro-captions-not-exporting.html">export troubleshooting guide</a>. If timing is wrong in both preview and export, correct the caption track before generating another delivery.</p>
-<h2 id="graphics-limit">Animated graphics are another output</h2>
-<p>Captions Gen 1.1.9 creates animated Premiere graphics or After Effects layers. It does not generate a native broadcast caption stream or SRT sidecar. Keep the required native caption workflow alongside the animated version, and copy later wording corrections into each deliverable.</p>
+<p>Ask for, or write down:</p>
+<ul>
+<li>the exact video version and frame rate,</li>
+<li>the start timecode,</li>
+<li>the caption language,</li>
+<li>the format (608, 708, SCC, MCC…) and whether captions go <strong>inside</strong> the video file or in a <strong>separate file</strong>.</li>
+</ul>
+<figure class="caption-example"><img src="/img/guides/native-closed-caption-delivery.svg" width="960" height="1000" loading="lazy" alt="A broadcast delivery brief determines caption format, stream and container, followed by a supported export and receiver-side verification"/><figcaption>The client's spec sheet decides the settings. This guide is not a compliance check.</figcaption></figure>
+
+<h2 id="create-closed-track">How to make closed captions</h2>
+""" + steps(
+    "Open the final sequence and save a copy.",
+    "Transcribe it, or import the caption file you were given. Fix names and mistakes first.",
+    "In <strong>Create captions</strong>, set <strong>Format</strong> to what the spec asks for (for example CEA-608 or CEA-708).",
+    "Read through the captions: words, timing, who's speaking, and important sounds like [music] or [door slams].",
+    "Make sure only the right caption track is turned on.",
+) + """
+<p>608 and 708 allow fewer styles and characters than normal subtitles. Test the real format instead of designing a fancy look first. The difference is explained in <a href="subtitles-vs-captions-premiere-pro.html">subtitles vs. captions</a>.</p>
+
+<h2 id="sidecar-format">Captions in a separate file</h2>
+""" + more("Which file type holds which captions?", """<ul><li><strong>SCC</strong>: CEA-608.</li><li><strong>MCC</strong>: CEA-608 and CEA-708.</li><li><strong>XML</strong> and <strong>STL</strong>: their own combinations, see Adobe's list.</li></ul><p>Renaming an SRT to .scc or .mcc doesn't convert it.</p>""") + """
+<p>Option missing in Export? Check the caption track's format first. Premiere only offers the file types that match it.</p>
+
+<h2 id="embedded-stream">Captions inside the video file</h2>
+<p>Embedded captions only work in some video formats. Adobe lists MOV and certain MXF types. Open Export, check the caption options and the channel from your spec, and export a short test first. Not every preset in those formats meets every broadcaster's rules.</p>
+
+<h2 id="verify-delivery">Check the exported file</h2>
+<p>Play the exported video in a player that supports that caption type and turn captions on. Check the start, a few speaker changes and the end. Seeing captions in Premiere only proves the preview works. For a real delivery, get the recipient's confirmation or quality check.</p>
+
+<h2 id="burn-in-review">Burned-in review copies</h2>
+<p>A version with captions burned into the picture is handy for a reviewer, but it doesn't replace closed captions. Name it clearly ("REVIEW") so nobody sends it as the master. Captions missing? See <a href="premiere-pro-captions-not-exporting.html">captions not exporting</a>.</p>
+
+<h2 id="graphics-limit">Animated captions are separate</h2>
+<p><a href="/product.html">Captions Gen</a> makes animated captions on your video, not 608/708 caption streams or SRT files. If a broadcaster needs closed captions too, keep a normal Premiere caption track and copy any text fixes to both.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html">caption creation settings</a>, <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-caption-tracks.html">track-specific sidecar and embedded options</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/supported-file-formats-for-captions.html">supported containers</a>, and <a href="/product.html">Captions Gen output limits</a>.</p>
 """)
 
@@ -682,40 +723,53 @@ body="""
 """)
 
 P["import-srt-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="Import and Export SRT Subtitle Files in Premiere Pro",
 desc="Import SRT into Premiere, fix offsets and encoding, then export a matching subtitle file. Learn what transfers and why fonts or animation may not.",
 h1="Import and export SRT files in Premiere Pro",
 rel=["how-to-add-subtitles-in-premiere-pro","fix-caption-timing-premiere-pro","premiere-pro-captions-not-exporting"],
-body="""
-<p><strong>Import an SRT with File &gt; Import, then drag the imported item from the Project panel into your sequence.</strong> Premiere creates a native caption track. To deliver SRT, choose the supported sidecar option in Export &gt; Captions and check the intended track and output path.</p>
-<h2 id="srt-contains">Know what the SRT contains</h2>
-<p>SRT carries numbered subtitle entries with start/end timestamps and text. It is useful for translation handoffs and selectable subtitles. It does not transfer a complete Motion Graphics design, moving pill, bounce animation or a plugin preset.</p>
-<p>Basic SRT uses time values rather than an intrinsic video frame-rate setting. A different edit, a source speed change or an incorrect time conversion can still make its timings wrong. Keep the reference video used to create the file.</p>
-<figure class="caption-example"><img src="/img/guides/native-srt-roundtrip.svg" width="960" height="1000" loading="lazy" alt="SRT text and timestamps become a native Premiere caption track, then a reviewed sidecar for the matching video"/><figcaption>File-workflow illustration. The subtitle file and final edit must match. <a href="/img/guides/native-srt-roundtrip.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="import-srt">Import and inspect the track</h2>
-<ol>
-<li>Save the project and open the intended final sequence.</li>
-<li>Import the .srt. If it came from email or a downloaded archive, first confirm that you have the actual subtitle file rather than a shortcut or document preview.</li>
-<li>Drag the subtitle item from the Project panel into the sequence to create the caption track.</li>
-<li>Enable the intended caption track and inspect its first entry against the source audio.</li>
-<li>Check a middle passage and the ending before making a global timing correction.</li>
-</ol>
-<p>Adobe also supports several other caption formats. Use its current list for a specific file type; do not assume that WebVTT, a plain transcript or a word-processing file imports as SRT. Renaming the extension does not convert the content.</p>
-<h2 id="srt-timing">Diagnose constant offset versus drift</h2>
-<p>If the same words are two seconds late at the beginning, middle and end, a constant shift is a useful candidate. Move the affected captions together and check all three points again.</p>
-<p>If the opening matches but the ending becomes progressively late, a global move will not solve the file. Compare the reference cut, start timecode and any speed changes. If the error appears only after a removed shot, repair that section or obtain subtitles for the current edit. The <a href="fix-caption-timing-premiere-pro.html">timing guide</a> covers those patterns.</p>
-<h2 id="srt-text">Fix text and encoding problems</h2>
-<p>For YouTube, use plain UTF-8 SRT. Check accented characters, punctuation, speaker labels and non-Latin text after import and after upload. A file that looks right in one editor may have been saved with a different encoding.</p>
-<p>Inspect suspicious entries in a plain-text editor or subtitle editor: timestamps should be valid, each end should follow its start, and entries need the expected separators. Save a copy before editing a supplied translation. For a short original example, see <a href="how-to-add-subtitles-in-premiere-pro.html">preparing subtitle text manually</a>.</p>
-<h2 id="srt-style">Style the imported subtitles</h2>
-<p>Select a native caption, open Properties and create or apply a <a href="premiere-pro-caption-presets.html">Track Style</a>. Review wrapping after a font change. Styling in Premiere can help a burned-in picture version, but a receiving SRT player can use its own appearance.</p>
-<p>For example, YouTube's documented basic SRT support does not recognize style markup. Do not promise that sending an SRT will reproduce a client's precise font or animation.</p>
-<h2 id="export-srt">Export and test the sidecar</h2>
-<p>In Export, expand Captions, choose Create Sidecar File and select SRT where supported. Confirm the caption track, destination and filename. If several languages exist, export and label the correct one for each delivery rather than relying on a default selection.</p>
-<p>Open the actual resulting file with the matching video or upload it through the destination's subtitle controls. Check several cue points, then retain both video and subtitle versions together. If the MP4 itself must display the words, make a separate <a href="burn-in-captions-premiere-pro.html">burned-in version</a>.</p>
+body=quick(
+    "To import an SRT file in Premiere Pro, choose <kbd>File &gt; Import</kbd>, pick the <code>.srt</code>, then drag it from the Project panel onto your timeline. Premiere turns it into a caption track. To export an SRT, open Export &gt; <strong>Captions</strong> and choose <strong>Create Sidecar File</strong> with format SRT.",
+    "An SRT holds only text and times. Fonts and animation don't come along.",
+    "Timing off? Check if it's the same delay everywhere or <a href=\"#srt-timing\">gets worse over time</a>.",
+) + """
+<h2 id="srt-contains">What's inside an SRT file</h2>
+<p>Numbered lines, a start and end time for each, and the words. That's it. It's great for translators and for YouTube subtitles. It does <strong>not</strong> carry your font, colors, animation or plugin designs.</p>
+<figure class="caption-example"><img src="/img/guides/native-srt-roundtrip.svg" width="960" height="1000" loading="lazy" alt="SRT text and timestamps become a native Premiere caption track, then a reviewed sidecar for the matching video"/><figcaption>The SRT file and the final edit must match.</figcaption></figure>
+
+<h2 id="import-srt">How to import an SRT file</h2>
+""" + steps(
+    "Open the final sequence. Save your project first.",
+    "Choose <kbd>File &gt; Import</kbd> and select the <code>.srt</code>. Got it by email or in a zip? Unzip it first and make sure it's the real file.",
+    "Drag the SRT from the Project panel onto the timeline. A caption track appears.",
+    "Turn the track on and check the first line, a line in the middle and the last line against the voice.",
+) + """
+<p>Premiere also reads some other subtitle formats. Renaming a file to <code>.srt</code> doesn't convert it, though.</p>
+
+<h2 id="srt-timing">Subtitles out of sync?</h2>
+<ul>
+<li><strong>Same delay everywhere</strong> (say, 2 seconds late at the start, middle and end): select all captions and move them together.</li>
+<li><strong>Fine at the start, worse at the end:</strong> the SRT was made for a different version of the video. Moving everything won't fix it.</li>
+<li><strong>Wrong only after a certain cut:</strong> fix that part, or get a new SRT for the current edit.</li>
+</ul>
+<p>Step by step: <a href="fix-caption-timing-premiere-pro.html">fix caption timing</a>.</p>
+
+<h2 id="srt-text">Strange characters (é, ü, 中)?</h2>
+<p>The file was saved in the wrong text encoding. Open it in a plain text editor and save it as <strong>UTF-8</strong>, then import again. Also check the timestamps look right and each subtitle has a blank line after it. Keep a copy of the original first.</p>
+
+<h2 id="srt-style">Change how imported subtitles look</h2>
+<p>Select a caption, open <kbd>Window &gt; Properties</kbd> and save the look as a <a href="premiere-pro-caption-presets.html">Track Style</a>. This styling shows up in a burned-in video. In an SRT file it doesn't: YouTube and other players use their own look.</p>
+
+<h2 id="export-srt">How to export an SRT file</h2>
+""" + steps(
+    "Open Export and expand <strong>Captions</strong>.",
+    "Choose <strong>Create Sidecar File</strong> and pick <strong>SRT</strong>.",
+    "Check which caption track is selected, especially with several languages.",
+    "Export, then open the new SRT with the video (or upload it to YouTube) and check a few lines.",
+) + tip("Need the words visible in the MP4 itself? Export a second, <a href=\"burn-in-captions-premiere-pro.html\">burned-in version</a>.") + """
+
 <h2 id="srt-plugin-limit">SRT and Captions Gen</h2>
-<p>The current Captions Gen release creates animated graphics from speech; it does not import an SRT or convert native subtitle tracks. Its Premiere graphics and After Effects caption layers render into the picture. Keep a separate native track when the job also needs an editable subtitle sidecar.</p>
+<p>Captions Gen makes animated captions straight from the audio. It doesn't import SRT files or turn subtitle tracks into animations. If your client needs an SRT too, keep a normal Premiere caption track next to the animated one.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/import-caption-file-from-third-party-service.html">SRT import steps</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/supported-file-formats-for-captions.html">supported formats</a>, <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-caption-tracks.html">sidecar export</a>, and <a href="https://support.google.com/youtube/answer/2734698?hl=en">YouTube's UTF-8/basic SRT requirements</a>.</p>
 """)
 
@@ -781,41 +835,50 @@ body=quick(
 """)
 
 P["fix-caption-timing-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="Fix Caption Timing in Premiere Pro: Early, Late, Overlapping",
 desc="Fix early, late or drifting Premiere captions with cue-point checks, offset corrections and section repairs. Review highlights after changing words.",
 h1="Fix caption timing in Premiere Pro",
 rel=["premiere-pro-captions-not-showing","import-srt-premiere-pro","how-to-add-captions-in-premiere-pro"],
-body="""
-<p><strong>Compare a caption with the speech near the beginning, middle and end before moving the whole track.</strong> A constant offset can be shifted together. Growing drift or an error after a cut needs a different correction. For animated graphics, also distinguish the caption clip's timing from the highlight timing inside it.</p>
-<h2 id="timing-pattern">Identify the pattern</h2>
-<p>Choose three clear spoken words in the actual final edit. Note whether captions are equally early or late at each point, progressively further away, or correct until a particular edit. Use the sequence audio, not memory of an earlier export.</p>
-<figure class="caption-example"><img src="/img/guides/native-caption-offset-drift.svg" width="960" height="1000" loading="lazy" alt="Equal timing error suggests an offset; increasing error suggests drift; a sudden change points to an edited section"/><figcaption>Timing illustration with hypothetical patterns. It does not diagnose a particular file automatically. <a href="/img/guides/native-caption-offset-drift.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="constant-offset">Move a constant offset together</h2>
-<ol>
-<li>Save a project copy and identify the affected native caption track.</li>
-<li>Select the caption clips that share the offset. Keep unrelated tracks and correctly timed sections out of the selection.</li>
-<li>Move the selected clips earlier or later so a clear word matches the audio. Zoom in enough to inspect the boundary.</li>
-<li>Check the beginning, middle and end again. Confirm that the shift did not move an opening cue before the usable sequence range.</li>
-</ol>
-<p>An imported file may start against a different reference point. For example, captions prepared against a video with an opening countdown can be offset from a sequence without it. Confirm the reference version before compensating.</p>
-<h2 id="drifting-captions">Investigate drift before stretching anything</h2>
-<p>If the opening matches but the ending does not, compare the exact cut, source duration, speed changes and timecode conversion. SRT stores timestamps; it has no intrinsic frame-rate setting you can simply toggle to repair every drifting file.</p>
-<p>A continuous speed change and a removed section produce different error patterns. Repair or regenerate timing for the matching edit rather than dragging one edge until a single endpoint looks right. Retest several cue points after the correction.</p>
-<h2 id="after-edit">Correct a changed section</h2>
-<p>If timing changes after a specific cut, inspect the first affected caption and the edit at that point. A later audio trim without matching caption changes can leave everything after it shifted. Move or rebuild only the affected region when earlier captions are still correct.</p>
-<p>Finish the main speech edit before making a final caption pass. If another edit is necessary afterwards, include captions in the review rather than assuming a ripple operation preserved every intended relationship.</p>
-<h2 id="boundaries">Fix boundaries, overlaps and reading time</h2>
-<p>For a native caption clip, move its start or end to the intended speech or reading boundary. Check adjacent clips so the correction does not create a gap or overlapping time range. Also inspect whether two caption tracks are enabled when you expected one.</p>
-<p>Split a long passage at a sensible phrase boundary, or combine wording where the chosen caption workflow supports that edit. Judge reading time against the amount of text. A fixed phrase-duration rule does not suit native Single Word captions.</p>
-<h2 id="graphic-word-timing">Fix timing inside animated captions</h2>
-<p>A graphic can start at the correct moment while its active-word highlight is wrong. Moving the entire graphic shifts every internal word; it does not fix one misplaced highlight. First check the clip boundary, then compare the word changes with the voice.</p>
-<p>In Captions Gen 1.1.9, use Update animation where offered after editing caption words. Existing timing can be retained and added words can be aligned to source audio where possible. If timing is estimated, listen and review rather than treating it as measured alignment. Apply style changes appearance, not the meaning of an edited transcript.</p>
-<p>After Effects users edit caption layers through a different panel surface. Follow its <a href="how-to-add-captions-in-after-effects.html">caption workflow</a> instead of treating native Premiere subtitle clips and composition layers as the same items.</p>
-<h2 id="timing-export">Check the delivered file too</h2>
-<p>Export a short corrected section and compare its audio and captions. For a sidecar, load the matching subtitle file explicitly. If preview timing is correct but delivery differs, inspect the selected sequence, range and file pair before retiming the project again.</p>
-<p>Keep captions and the final video version together. The <a href="import-srt-premiere-pro.html">SRT guide</a> covers mismatched files, while <a href="premiere-pro-captions-not-exporting.html">export troubleshooting</a> separates sidecars from visible graphics.</p>
-<p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/import-caption-file-from-third-party-service.html">imported-caption workflow</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html">Single Word captions</a>, and <a href="/product.html">Captions Gen animation-update behavior</a>. Offset/drift checks are editorial diagnosis steps, not measured benchmarks.</p>
+body=quick(
+    "Check one clear word at the start, the middle and the end. <strong>Same delay everywhere?</strong> Select all captions and drag them together. <strong>Gets worse over time?</strong> The captions were made for a different edit, so fix them section by section or make new ones.",
+    "Captions early or late after one cut? Only fix the part after that cut.",
+    "Overlapping captions? Drag the end of one so it stops before the next starts.",
+) + """
+<h2 id="timing-pattern">First: find the pattern</h2>
+<p>Pick three clear words in your final edit: one near the start, one in the middle, one near the end. For each, see how far off the caption is.</p>
+<figure class="caption-example"><img src="/img/guides/native-caption-offset-drift.svg" width="960" height="1000" loading="lazy" alt="Equal timing error suggests an offset; increasing error suggests drift; a sudden change points to an edited section"/><figcaption>Same delay = offset. Growing delay = drift. Sudden jump = an edit.</figcaption></figure>
+
+<h2 id="constant-offset">Captions all early or late by the same amount</h2>
+""" + steps(
+    "Save a copy of the project.",
+    "Select the caption clips that are off. Leave correct ones out.",
+    "Drag them earlier or later until a clear word lines up with the voice. Zoom in on the timeline to see it better.",
+    "Check the start, middle and end again.",
+) + """
+<p>Common cause: the SRT was made for a version with a countdown or intro at the start.</p>
+
+<h2 id="drifting-captions">Captions drift further out of sync</h2>
+<p>Right at the start but late at the end? The captions were made for a different cut, or the clip speed changed. Dragging one end until it looks right won't help. Make new captions for the current edit, or fix them part by part, and check several spots afterwards.</p>
+
+<h2 id="after-edit">Out of sync after a cut</h2>
+<p>Find the first caption that's wrong and look at the edit just before it. Probably you trimmed the audio but not the captions. Move or redo only that part. Tip: finish the edit before you do your final caption pass.</p>
+
+<h2 id="boundaries">Overlaps, gaps and captions that flash by</h2>
+<ul>
+<li>Drag a caption's start or end to where the speech starts or stops.</li>
+<li>Make sure the fix doesn't overlap the next caption.</li>
+<li>Seeing double text? You may have two caption tracks turned on.</li>
+<li>A caption with lots of words and little time? Split it at a natural pause so people can read it.</li>
+</ul>
+
+<h2 id="graphic-word-timing">Timing in animated captions</h2>
+<p>With animated captions, the caption can start on time while the <strong>word highlight</strong> inside is off. Moving the whole caption shifts every word, so check the start first, then watch the highlight with the voice.</p>
+<p>In <a href="/product.html">Captions Gen</a>, open the <strong>Captions</strong> tab. It lists every caption with its times. Put the playhead where a caption should start or end and click <strong>Start here</strong> or <strong>End here</strong>. Then click <strong>Update captions</strong>. Always play it back afterwards. In After Effects, the steps are in the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
+
+<h2 id="timing-export">Check the exported file too</h2>
+<p>Export a short piece and watch it. Fine in Premiere but off in the export? Check you exported the right sequence and, for an SRT, that you opened the matching file. See <a href="import-srt-premiere-pro.html">SRT files</a> and <a href="premiere-pro-captions-not-exporting.html">captions not exporting</a>.</p>
+<p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/import-caption-file-from-third-party-service.html">imported-caption workflow</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html">Single Word captions</a>, and <a href="/product.html">Captions Gen features</a>.</p>
 """)
 
 P["capcut-vs-premiere-pro-captions"] = dict(
