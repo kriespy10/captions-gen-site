@@ -375,7 +375,7 @@ GUIDE_GROUPS = [
     ("Design and animate", "Choose readable fonts, reusable designs, word highlights and graphics workflows.", [
         "animated-captions-premiere-pro", "change-caption-font-premiere-pro", "premiere-pro-caption-presets", "premiere-pro-captions-to-graphics", "highlight-words-in-captions-premiere-pro", "word-by-word-captions-premiere-pro", "how-to-add-text-in-premiere-pro", "captions-for-tiktok-reels-shorts-premiere-pro", "best-fonts-for-captions", "hormozi-style-captions-premiere-pro", "mrbeast-style-captions-premiere-pro", "free-caption-templates-premiere-pro"]),
     ("Fix timing, preview and export", "Locate the stage that failed and check the delivered file.", [
-        "premiere-pro-captions-not-showing", "premiere-pro-captions-not-exporting", "premiere-pro-speech-to-text-not-working", "fix-caption-timing-premiere-pro", "burn-in-captions-premiere-pro"]),
+        "premiere-pro-captions-not-showing", "premiere-pro-captions-not-exporting", "premiere-pro-speech-to-text-not-working", "fix-caption-timing-premiere-pro", "smooth-caption-playback-premiere-pro", "burn-in-captions-premiere-pro"]),
     ("Compare tools and delivery formats", "Check the output, platform and costs before choosing a caption workflow.", [
         "subtitles-vs-captions-premiere-pro", "closed-captions-premiere-pro", "premiere-pro-captions-language", "best-caption-plugin-premiere-pro", "capcut-vs-premiere-pro-captions", "autocut-alternative-captions", "submagic-alternative-premiere-pro"]),
 ]
