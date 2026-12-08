@@ -184,14 +184,110 @@ WORKFLOW_CSS = """
   }
 """
 
+# Readability layer for guides (Dec 2026): brighter body text, a quick answer up
+# top, real table styling, stat cards, step cards, a collapsible phone TOC and
+# FAQ cards. Applied after WORKFLOW_CSS, guides only.
+READABLE_CSS = """
+  body.guide { --bg:#ffffff; --card:#f6f6f8; --card2:#eeeef1; --hair:rgba(0,0,0,.08); --hair2:rgba(0,0,0,.14);
+    --text:#111114; --ink:#2b2b31; --muted:#6e6e76; --muted2:#45454c; --blue:#0a66d8; --blue2:#0050b3;
+    --green:#16924a; --amber:#b86e00; --pick:#fff8d6; background:#fff; color:var(--text); }
+  body.guide nav { background:rgba(255,255,255,.86); border-bottom-color:var(--hair); }
+  body.guide nav .links a { color:var(--muted2); }
+  body.guide nav .links a.on, body.guide nav .links a:hover { color:var(--text); }
+  body.guide nav .links a.buy { color:#fff; }
+  body.guide .brand svg rect:first-child { fill:#111; }
+  body.guide ol li::marker { color:var(--text); }
+  body.guide .caption-example img { border-color:var(--hair2); background:#f2f2f4; }
+  body.guide .tip { background:#eefaf1; } body.guide .note { background:#fff6e8; }
+  body.guide .btn { background:var(--blue); color:#fff; font-size:17px; padding:13px 22px; }
+  body.guide .btn:hover { background:var(--blue2); color:#fff; }
+  body.guide .box { background:var(--card); border-color:var(--hair); }
+  body.guide .skip-link { background:var(--blue); color:#fff; }
+  body.guide footer { border-top-color:var(--hair); }
+  body.guide .toc-side a.on::before { background:var(--text); }
+  body.guide .swatch { border-color:rgba(0,0,0,.3); }
+  body.guide .ptable .tag { color:#7a5d00; border-color:#d9b400; background:#fff3b0; }
+  .closing { padding:26px 26px 18px; margin-top:56px; }
+  .closing .t { font-size:24px; letter-spacing:-.015em; margin:0 0 6px; }
+  .closing .lead { color:var(--ink); font-size:17px; margin:0 0 16px; }
+  .closing .btn { margin:0 0 18px; }
+  .closing .small { font-size:13px !important; line-height:1.55 !important; color:var(--muted) !important; margin:0 0 8px; }
+  article p, article li { color:var(--ink); font-size:17px; line-height:1.72; }
+  article .col { max-width:680px; }
+  article p, article li { max-width:65ch; }
+  article h1 { font-size:40px; line-height:1.12; letter-spacing:-.025em; margin-bottom:12px; }
+  article .breadcrumbs { font-size:12.5px; margin-bottom:14px; }
+  article .breadcrumbs a { color:var(--muted); }
+  article .meta { margin-bottom:18px; }
+  article .app-guide { border:0; padding:0; margin:0 0 22px; font-size:13.5px; color:var(--muted); }
+  article .app-guide strong { color:var(--muted2); }
+  article h2 { font-size:27px; line-height:1.25; margin:56px 0 14px; padding-top:28px; border-top:1px solid var(--hair); }
+  article h3 { font-size:19px; margin:30px 0 8px; }
+  article ul, article ol { padding-left:22px; }
+  article ul li::marker { color:var(--muted); }
+  .lede { font-size:19px !important; line-height:1.6 !important; color:var(--text) !important; }
+  .quick { background:#fffbe3; border:1px solid #f1df70; border-radius:18px; padding:20px 22px 10px; margin:6px 0 30px; }
+  .quick .t { display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#111; background:var(--yellow); border-radius:6px; padding:3px 8px; margin:0 0 12px; }
+  .quick .a { color:var(--text) !important; font-size:19px !important; line-height:1.55 !important; font-weight:600; margin:0 0 12px; }
+  .quick ul { margin:0 0 8px; padding-left:20px; }
+  .quick li { font-size:16px; margin-bottom:8px; }
+  .stats { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:24px 0 30px; }
+  .stat { background:var(--card); border:1px solid var(--hair2); border-radius:16px; padding:16px 16px 14px; }
+  .stat b { display:block; font-size:32px; line-height:1.1; letter-spacing:-.02em; color:var(--text); font-variant-numeric:tabular-nums; }
+  .stat b em { font-style:normal; color:var(--green); }
+  .stat span { display:block; color:var(--muted2); font-size:14px; line-height:1.4; margin-top:6px; }
+  .steps { list-style:none; counter-reset:step; padding:0 !important; margin:22px 0 28px; }
+  .steps > li { counter-increment:step; position:relative; background:var(--card); border:1px solid var(--hair); border-radius:14px; padding:14px 16px 14px 58px; margin-bottom:10px !important; }
+  .steps > li::before { content:counter(step); position:absolute; left:16px; top:14px; width:28px; height:28px; border-radius:50%; background:var(--text); color:#fff; font-weight:800; font-size:14px; display:grid; place-items:center; }
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:20px 0 26px; border:1px solid var(--hair2); border-radius:14px; background:var(--card); }
+  .table-wrap table { width:100%; border-collapse:collapse; font-size:15.5px; font-variant-numeric:tabular-nums; }
+  .table-wrap caption { caption-side:top; text-align:left; padding:14px 16px 4px; color:var(--text); font-weight:700; font-size:15px; }
+  .table-wrap th, .table-wrap td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--hair); vertical-align:top; line-height:1.45; }
+  .table-wrap thead th { color:var(--muted); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; background:var(--card2); }
+  .table-wrap tbody th { color:var(--text); font-weight:600; }
+  .table-wrap td { color:var(--ink); }
+  .table-wrap tr:last-child th, .table-wrap tr:last-child td { border-bottom:0; }
+  .table-wrap td.good { color:var(--green); font-weight:700; }
+  .more { border:1px solid var(--hair2); border-radius:14px; margin:22px 0; background:var(--card); }
+  .more > summary { cursor:pointer; padding:14px 18px; font-weight:700; color:var(--text); list-style:none; }
+  .more > summary::-webkit-details-marker { display:none; }
+  .more > summary::after { content:"+"; float:right; color:var(--muted); font-weight:800; }
+  .more[open] > summary::after { content:"\2212"; }
+  .more > div { padding:0 18px 8px; }
+  .more p, .more li { font-size:15.5px; }
+  details.toc-inline { padding:0; }
+  details.toc-inline > summary { cursor:pointer; padding:14px 20px; font-weight:700; color:var(--text); list-style:none; font-size:15px; }
+  details.toc-inline > summary::-webkit-details-marker { display:none; }
+  details.toc-inline > summary::after { content:"+"; float:right; color:var(--muted); font-weight:800; }
+  details.toc-inline[open] > summary::after { content:"\2212"; }
+  details.toc-inline ol { padding:0 20px 14px 42px; }
+  .faq .qa { background:var(--card); border:1px solid var(--hair); border-radius:14px; padding:4px 18px 6px; margin-bottom:10px; }
+  .faq .qa h3 { margin:14px 0 4px; font-size:17px; }
+  .faq .qa p { margin:0 0 10px; font-size:16px; }
+  article .caption-example figcaption { font-size:14px; }
+  @media (max-width:600px) {
+    article h1 { font-size:31px; }
+    article h2 { font-size:23px; margin-top:44px; padding-top:22px; }
+    article p, article li { font-size:17px; }
+    .stats { grid-template-columns:1fr; gap:8px; }
+    .stat { display:flex; align-items:baseline; gap:14px; padding:12px 14px; }
+    .stat b { font-size:26px; min-width:78px; }
+    article .breadcrumbs .here { display:none; }
+    article .app-guide { font-size:13px; }
+    .stat span { margin-top:0; }
+    .quick { padding:16px 16px 6px; }
+    .quick .a { font-size:18px !important; }
+    .table-wrap th, .table-wrap td { padding:10px 12px; font-size:15px; }
+  }
+"""
+
 CLOSING = f"""
-<div class="box">
-<p class="t">Try animated captions on your own edit</p>
-<p>{escape(PRODUCT['description'])}</p>
-<p>{escape(PRODUCT['pricing'])}</p>
-<p>Current release: <a href="{escape(PRODUCT['release_url'], quote=True)}">{escape(PRODUCT['version'])}</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Use Premiere Pro's native caption tracks when you need SRT, selectable subtitles or broadcast closed captions.</p>
-<a class="btn" href="__FREE__">Download free</a>
-<a class="btn ghost" href="https://captionsgen.com/#styles">See the caption styles</a>
+<div class="box closing">
+<p class="t">Try it on your own video</p>
+<p class="lead">Word-by-word animated captions inside Premiere Pro and After Effects. Free for Windows.</p>
+<a class="btn" href="__FREE__">Download Captions Gen free</a>
+<p class="small">{escape(PRODUCT['description'])} {escape(PRODUCT['pricing'])}</p>
+<p class="small">Current release: <a href="{escape(PRODUCT['release_url'], quote=True)}">{escape(PRODUCT['version'])}</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Use Premiere Pro's native caption tracks when you need SRT, selectable subtitles or broadcast closed captions.</p>
 </div>
 """
 
@@ -226,9 +322,9 @@ def prepare_article(body_html):
 
 
 def page(slug, title, desc, h1, body_html, related, modified=DATE, image=None, published=DATE, faq=None, app="Premiere Pro"):
-    page_css = CSS + WORKFLOW_CSS
+    page_css = CSS + WORKFLOW_CSS + READABLE_CSS
     if faq:
-        body_html += "\n<h2>Questions people ask</h2>\n" + "\n".join(f"<h3>{q}</h3>\n<p>{a}</p>" for q, a in faq)
+        body_html += "\n<h2>Questions people ask</h2>\n<div class=\"faq\">" + "\n".join(f"<div class=\"qa\"><h3>{q}</h3>\n<p>{a}</p></div>" for q, a in faq) + "</div>"
     body_html = prepare_article(body_html)
     first_image = re.search(r'<img\b[^>]*\bsrc="([^"]+)"[^>]*>', body_html)
     if image is None and first_image:
@@ -265,6 +361,10 @@ def page(slug, title, desc, h1, body_html, related, modified=DATE, image=None, p
         # Same list as a sticky sidebar on wide screens; the inline copy shows on smaller ones.
         side = m.group(0).replace('class="toc toc-inline"', 'class="toc toc-side"', 1)
         toc_rail = f'<div class="toc-rail">{side}</div>\n<script>{TOC_JS}</script>'
+    # Inline TOC (phones and tablets) folds away so the answer comes first.
+    body_html = re.sub(r'<aside class="toc toc-inline" aria-label="On this page"><p class="t">On this page</p>(<ol>.*?</ol>)</aside>',
+                       r'<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary>\1</details>', body_html, count=1, flags=re.S)
+    body_html = re.sub(r'(<table>.*?</table>)', r'<div class="table-wrap">\1</div>', body_html, flags=re.S)
     schemas = [article, breadcrumb]
     if faq:
         # The same visible question/answer pairs were included before building the TOC.
@@ -305,7 +405,7 @@ def page(slug, title, desc, h1, body_html, related, modified=DATE, image=None, p
 <script type="application/ld+json">{schema}</script>
 <style>{page_css}</style>
 </head>
-<body>
+<body class="guide">
 <a class="skip-link" href="#guide-content">Skip to guide</a>
 <nav><div class="wrap">
   <a class="brand" href="https://captionsgen.com/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#000"/><rect x="11" y="27" width="13" height="10" rx="3" fill="#fff"/><rect x="27" y="25" width="14" height="14" rx="4" fill="#ffeb3b"/><rect x="44" y="27" width="9" height="10" rx="3" fill="#fff"/></svg>Captions Gen</a>
@@ -322,7 +422,7 @@ def page(slug, title, desc, h1, body_html, related, modified=DATE, image=None, p
 </div></nav>
 <main id="guide-content" tabindex="-1"><article><div class="col{' has-toc' if toc_rail else ''}">
 {toc_rail}
-<p class="breadcrumbs"><a href="{SITE}/">Home</a> / <a href="{SITE}/blog/">Caption guides</a> / {h1}</p>
+<p class="breadcrumbs"><a href="{SITE}/">Home</a> / <a href="{SITE}/blog/">Caption guides</a><span class="here"> / {h1}</span></p>
 <h1>{h1}</h1>
 <div class="meta">{dates} · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
 {app_guide}
