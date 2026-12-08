@@ -518,40 +518,58 @@ body=quick(
 """)
 
 P["how-to-add-text-in-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="How to Add Text in Premiere Pro (Titles and Lower Thirds)",
 desc="Add titles and lower thirds with the Premiere Pro Type tool, style them in Properties, animate a simple fade and fix missing or covered text.",
 h1="How to add text in Premiere Pro",
 rel=["how-to-add-captions-in-premiere-pro","best-fonts-for-captions","premiere-pro-captions-to-graphics"],
-body="""
-<p><strong>Select the Type tool, click in Premiere Pro's Program Monitor and type your title.</strong> The result is a graphic in the sequence. Select it to adjust text and appearance in Properties, then set its duration on the timeline. For speech subtitles or SRT delivery, use a native caption track instead.</p>
-<h2 id="title-or-caption">Choose a title, subtitle or animated speech graphic</h2>
-<p>A name label, lower third or chapter heading can be a text graphic without transcription. Dialogue that needs selectable subtitles belongs in a caption workflow. A designed, animated speech treatment can use graphics, but the delivered picture alone does not supply a subtitle file.</p>
-<p>Knowing which you need prevents a long edit full of manually typed titles when a <a href="how-to-add-captions-in-premiere-pro.html">transcript-to-caption workflow</a> would be more suitable.</p>
-<figure class="caption-example"><img src="/img/guides/native-title-workflow.svg" width="960" height="1000" loading="lazy" alt="Create title text in the Program Monitor, style the selected graphic, then set its timing and review the export"/><figcaption>Title workflow illustration. The graphic is a designed example, not an Adobe interface capture. <a href="/img/guides/native-title-workflow.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="create-title">Create the text graphic</h2>
-<ol>
-<li>Open the intended sequence and place the playhead near the title's start.</li>
-<li>Select the Type tool from the toolbar. With the standard keyboard layout, T is its shortcut; custom shortcuts can differ.</li>
-<li>Click in the Program Monitor and enter the wording. Check spelling before duplicating the title across several shots.</li>
-<li>Select the graphic on the timeline and inspect its start and end. Drag its edges to cover the required part of the edit.</li>
-<li>Preview the title with the underlying footage and audio, rather than judging only the text in isolation.</li>
-</ol>
-<p>Adobe's current instructions use the Properties panel. If an older tutorial sends you to Essential Graphics for editing text, look for the equivalent text and appearance controls in Properties in your installed version.</p>
+body=quick(
+    "To add text in Premiere Pro, pick the <strong>Type tool</strong> (press <kbd>T</kbd>), click in the Program Monitor and type. Premiere adds it to the timeline as a graphic. Change the font, size and color in <kbd>Window &gt; Properties</kbd>, and drag its edges on the timeline to set how long it shows.",
+    "Adding text for what people say? Use <a href=\"how-to-add-captions-in-premiere-pro.html\">captions</a> instead. Premiere writes and times them for you.",
+    "Text not showing? Check the playhead is on the graphic and nothing covers it. <a href=\"#text-problems\">More fixes</a>.",
+) + """
+<h2 id="title-or-caption">Title or caption?</h2>
+<ul>
+<li><strong>Titles, name labels (lower thirds), chapter headings:</strong> use the Type tool. That's this guide.</li>
+<li><strong>What people say:</strong> use <a href="how-to-add-captions-in-premiere-pro.html">captions</a>. Typing every line by hand takes forever.</li>
+<li><strong>Animated speech captions</strong> (word highlights): see <a href="animated-captions-premiere-pro.html">animated captions</a>.</li>
+</ul>
+<figure class="caption-example"><img src="/img/guides/native-title-workflow.svg" width="960" height="1000" loading="lazy" alt="Create title text in the Program Monitor, style the selected graphic, then set its timing and review the export"/><figcaption>Type it, style it, time it, check it.</figcaption></figure>
+
+<h2 id="create-title">How to add a title</h2>
+""" + steps(
+    "Put the playhead where the text should start.",
+    "Pick the <strong>Type tool</strong> in the toolbar (shortcut <kbd>T</kbd>).",
+    "Click in the Program Monitor and type. Check the spelling now, before you copy it around.",
+    "On the timeline, drag the graphic's edges to set how long it stays.",
+    "Play it with the footage and sound.",
+) + """
+<p>Older tutorials say Essential Graphics. In current Premiere, the same controls are in <strong>Properties</strong>.</p>
+
 <h2 id="style-title">Style a title or lower third</h2>
-<p>With the intended text layer selected, choose its font, weight, size and fill. Add a stroke or background when the footage makes the words hard to see. Check the longest name or line you expect to use, including accented characters.</p>
-<p>Use alignment controls for deliberate placement and leave room for the destination's player interface. A lower third should not cover an important face, demonstration or existing subtitle. For a vertical crop, review the graphic after reframing.</p>
-<p>To reuse a design, save an appropriate text style or duplicate a correctly prepared title and replace its wording. For native subtitles, the corresponding reuse mechanism is a <a href="premiere-pro-caption-presets.html">Track Style</a>; the two jobs should remain identifiable.</p>
-<h2 id="animate-title">Animate a simple fade</h2>
-<p>Start with a short title before building a complex animation. Select the graphic, open Effect Controls and locate the opacity property for the item or layer you intend to animate. Set the playhead at the desired start and enable its stopwatch.</p>
-<p>Set opacity to zero at the first keyframe, move forward and set it to full visibility. Preview the change, then add an exit later if needed. Check which level you animated: changing a whole graphic can affect every layer inside it. Use the relevant layer controls when only one part should move.</p>
-<p>For position or scale animation, use the same keyframe process and review the complete title at normal speed. Adobe also provides keyframe interpolation controls. A fast entrance should still leave enough time to read the words.</p>
-<h2 id="text-problems">If the text is missing or uneditable</h2>
-<p>Confirm that the playhead is inside the graphic's duration and its video track is enabled. Check for an opaque clip above it, off-frame placement, zero opacity or an unexpected animation keyframe.</p>
-<p>If typing creates another title, select the intended graphic and text layer before editing. If a font is substituted, install or activate the required family and weight, then check line breaks again. See the <a href="change-caption-font-premiere-pro.html">font troubleshooting guide</a> for related checks.</p>
-<h2 id="speech-text">For text that follows speech</h2>
-<p>Premiere's native Single Word layout can show a timed word at a time. For a moving highlight across a phrase, use timed graphics or a plugin such as Captions Gen. The current Windows plugin transcribes locally on the CPU and creates editable graphics; it does not convert those graphics into a native subtitle file.</p>
-<p>For a composition-based version, follow the <a href="how-to-add-captions-in-after-effects.html">After Effects caption guide</a>. For either app, render a short final-size sample and check the actual file before applying the design throughout the project.</p>
+<p>Select the text and pick the font, weight, size and color in Properties. Footage too busy? Add an outline or a background box. Test the longest name you'll use.</p>
+<p>Keep text off faces and away from where YouTube or TikTok put their buttons. Reuse a design by saving a text style, or copy a finished title and change the words.</p>
+
+<h2 id="animate-title">Make text fade in</h2>
+""" + steps(
+    "Select the graphic and open <strong>Effect Controls</strong>.",
+    "Put the playhead at the start, click the stopwatch next to <strong>Opacity</strong> and set it to 0%.",
+    "Move a few frames forward and set Opacity to 100%.",
+    "Play it back. Add a fade-out at the end the same way.",
+) + """
+<p>The same works for position and scale. Keep it quick, but leave enough time to read.</p>
+
+<h2 id="text-problems">Text not showing or can't edit it</h2>
+<ul>
+<li>Is the playhead inside the graphic, and is its video track on?</li>
+<li>Is another clip covering it on a track above?</li>
+<li>Is it outside the frame, or is Opacity at 0%?</li>
+<li>Typing makes a new title? Select the existing graphic and its text layer first.</li>
+<li>Font looks wrong? Install or turn on the font, then check line breaks. See <a href="change-caption-font-premiere-pro.html">change caption font</a>.</li>
+</ul>
+
+<h2 id="speech-text">Text that follows speech</h2>
+<p>Premiere's <a href="word-by-word-captions-premiere-pro.html">Single Word captions</a> show one word at a time. For a line where the spoken word lights up, use timed graphics or <a href="/product.html">Captions Gen</a>, a free Windows panel that makes them from the audio. Using After Effects? See the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/create-titles.html">Type tool title workflow</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-images-and-graphics/animate-layers-using-the-effect-controls-panel.html">Effect Controls animation</a>, and <a href="/product.html">Captions Gen product facts</a>.</p>
 """)
 
@@ -960,41 +978,52 @@ body="""
 """)
 
 P["best-fonts-for-captions"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="Best Fonts for Captions and Subtitles (With Sizes)",
 desc="Choose readable caption fonts for your footage and language. Compare size, weight, contrast and line breaks, then test the video at delivery size.",
 h1="Best fonts for captions and subtitles",
 rel=["change-caption-font-premiere-pro","captions-for-tiktok-reels-shorts-premiere-pro","premiere-pro-caption-presets"],
-body="""
-<p><strong>The best caption font is one you can read on the final video without fighting the footage.</strong> Start with a clear family, check its language characters, then compare weight, size, line breaks and background treatment in a short export. A font name alone does not determine readability.</p>
-<h2 id="font-shortlist">Start with a small, practical shortlist</h2>
-<p>Inter or Arial can be useful neutral starting points. Montserrat or Poppins can suit a heavier social-video treatment. Anton or Bebas Neue can provide condensed emphasis for short text. These are design suggestions to test, not a ranking backed by a reading-speed study.</p>
-<p>Compare the exact available weights and the actual script you need. A family that works for short English words may have different coverage or line length in another language. Check the font source and license before sharing it with a client or bundling it in a project handoff.</p>
-<figure class="caption-example"><img src="/img/guides/native-font-readability.svg" width="960" height="1000" loading="lazy" alt="Compare a font using the same caption, delivery size and bright or dark footage; inspect contrast and longest line"/><figcaption>Readability illustration. It demonstrates a comparison process, not exact specimens of the named font families. <a href="/img/guides/native-font-readability.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="font-test">Run a useful font test</h2>
-<ol>
-<li>Choose a short real passage containing a long line, numbers, a name and the characters used by the language.</li>
-<li>Keep the footage, wording, position and timing the same while comparing two candidate fonts.</li>
-<li>Check the lightest and busiest shots, not only a still frame chosen for the text.</li>
-<li>Export at the intended resolution and watch at the expected size. For phone delivery, inspect it on a phone.</li>
-<li>Choose the result that remains clear, then check the rest of the captions for unusual wrapping.</li>
-</ol>
-<p>This isolates the font decision better than comparing one family on clean footage with another on a bright, moving background. It also catches substitutions that the editing view may make easy to miss.</p>
-<h2 id="font-size">Choose size by visible height and line length</h2>
-<p>On a 1080 x 1920 edit, 55 to 75 pixels can be a starting experiment for a short social caption. It is not a universal recommendation or platform rule. Two fonts at the same numerical size can have different visible heights and widths.</p>
-<p>Try the longest caption and the narrowest part of your framing. If it becomes three cramped lines, shorten the grouping or use a different line break before making every caption tiny. Keep enough clearance for the destination's controls and surrounding visual information.</p>
-<h2 id="weight-contrast">Use weight and contrast deliberately</h2>
-<p>Very thin strokes or dense decorative forms can be difficult at small sizes. A heavier weight may help, but excessive outlines can close up letter shapes. Check the interior spaces in letters as well as the overall boldness.</p>
-<p>Try a dark stroke, a shadow or a background when the image changes behind the text. Keep only what improves separation. A design that works on a dark shot may disappear on a white shirt or a bright sky, so test those transitions.</p>
-<h2 id="case-language">Check case, punctuation and language</h2>
-<p>All caps can be a stylistic choice for brief emphasis; sentence case can be useful for longer passages. Compare them with the actual text rather than asserting that one case always reads faster.</p>
-<p>Check accents, apostrophes, currency symbols and any non-Latin script in the exported file. An apparently installed font can still fall back for missing characters. A subtitle file shown by a player may use the player's own font rather than the font selected in Premiere.</p>
-<h2 id="save-font-style">Apply the result in Premiere</h2>
-<p>For native captions, select a caption, open Properties and set the font and appearance. Save a <a href="premiere-pro-caption-presets.html">Track Style</a> to reuse the look. For a missing family or project-wide substitution, follow the <a href="change-caption-font-premiere-pro.html">font troubleshooting guide</a>.</p>
-<p>For animated graphics, review the active-word color and size as well as the base font. A word that grows can change the apparent spacing or cover nearby text. Captions Gen has saved design presets and Apply style for its generated batch, but its .cgpreset files do not include font files.</p>
-<h2 id="font-delivery">Keep delivery expectations clear</h2>
-<p>Burned-in captions and animated graphics retain their appearance as part of the video image. A basic SRT sidecar delivers text and timing, not the complete font design. Provide the right output and a short review sample when a client's requested appearance matters.</p>
-<p>Use the <a href="captions-for-tiktok-reels-shorts-premiere-pro.html">vertical-caption guide</a> for placement checks, or the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a> for composition layers.</p>
+body=quick(
+    "Good caption fonts are simple and bold enough to read on a phone. Try <strong>Inter</strong> or <strong>Arial</strong> for clean subtitles, <strong>Montserrat</strong> or <strong>Poppins</strong> for bold social-media captions, and <strong>Anton</strong> or <strong>Bebas Neue</strong> for short punchy words. All are free. Then test your pick on your real footage.",
+    "Size: on a vertical 1080 x 1920 video, start around 55 to 75 pixels.",
+    "Hard to read? Add an outline, a shadow or a box before you make the text bigger.",
+) + """
+<h2 id="font-shortlist">The shortlist</h2>
+<table>
+<thead><tr><th>Font</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td><strong>Inter</strong>, <strong>Arial</strong></td><td>Clean, calm subtitles. Long videos, interviews.</td></tr>
+<tr><td><strong>Montserrat</strong>, <strong>Poppins</strong></td><td>Bold captions for TikTok, Reels and Shorts.</td></tr>
+<tr><td><strong>Anton</strong>, <strong>Bebas Neue</strong></td><td>Tall and narrow. One to three punchy words.</td></tr>
+</tbody>
+</table>
+<p>These are starting points, not a scientific ranking. Check the font has the characters of your language (accents, other alphabets) and that its license lets you use it for clients.</p>
+<figure class="caption-example"><img src="/img/guides/native-font-readability.svg" width="960" height="1000" loading="lazy" alt="Compare a font using the same caption, delivery size and bright or dark footage; inspect contrast and longest line"/><figcaption>Compare fonts on the same caption and the same footage.</figcaption></figure>
+
+<h2 id="font-test">Test fonts the right way</h2>
+""" + steps(
+    "Pick a real piece of your video with a long line, a number and a name.",
+    "Keep everything the same except the font.",
+    "Check it over the brightest and busiest shots.",
+    "Export and watch at the real size. For phone videos, on a phone.",
+    "Keep the winner and scan the rest for odd line breaks.",
+) + """
+
+<h2 id="font-size">How big should captions be?</h2>
+<p>For a 1080 x 1920 vertical video, start at 55 to 75 pixels. Two fonts at the same size can look very different, so judge by eye. If the longest caption needs three lines, use fewer words per caption instead of shrinking the text.</p>
+
+<h2 id="weight-contrast">Bold, outline and shadow</h2>
+<p>Thin fonts disappear at small sizes. A bolder weight helps, but a too-thick outline fills in the letters. Add a dark outline, shadow or box when the background changes. Test on a bright shot, like a white shirt or the sky.</p>
+
+<h2 id="case-language">Caps or normal case?</h2>
+<p>ALL CAPS works for a few punchy words. Normal sentence case is easier for longer lines. Check accents, apostrophes and symbols in the export: a font can silently swap in another font for missing characters.</p>
+
+<h2 id="save-font-style">Use your font in Premiere</h2>
+<p>Select a caption, open <kbd>Window &gt; Properties</kbd> and set the font. Save it as a <a href="premiere-pro-caption-presets.html">Track Style</a> so every caption matches. Font missing? See <a href="change-caption-font-premiere-pro.html">change caption font</a>.</p>
+<p>In <a href="/product.html">Captions Gen</a>, pick the font in Customize and save it as your own preset. Shared preset files store the font's name, not the font itself.</p>
+
+<h2 id="font-delivery">Will the font survive export?</h2>
+<p>Burned-in captions and animated captions keep your font, because they're part of the picture. An SRT file doesn't: the player uses its own font. Placement tips for vertical videos: <a href="captions-for-tiktok-reels-shorts-premiere-pro.html">captions for TikTok, Reels and Shorts</a>.</p>
 <p class="sources">Checked 9 November 2026: <a href="https://fonts.google.com/specimen/Inter">Inter</a> and <a href="https://fonts.google.com/specimen/Montserrat">Montserrat</a> official family pages, Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/replace-fonts.html">font substitution controls</a>, and <a href="https://support.google.com/youtube/answer/2734698?hl=en">YouTube's basic SRT styling limits</a>. Font choices and sample sizes above are editorial starting points.</p>
 """)
 
