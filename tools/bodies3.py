@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # Guides added for the free release (October 2026). Imported by genblog.py.
 # Same fields as bodies2.py, plus "published" (datePublished), "image" and "faq".
+from guidekit import quick, stats, steps, more
 P3 = {}
 
 def fig(name, alt, cap):
@@ -310,7 +311,7 @@ body="""
 
 # ---------------------------------------------------------------- Templates
 P3["free-caption-templates-premiere-pro"] = dict(
-published="2026-10-22", modified="2026-11-09",
+published="2026-10-22", modified="2026-12-08",
 image="/img/guides/template-vs-preset.png",
 title="Free Caption Templates for Premiere Pro: 18 Animated Presets",
 desc="Free animated caption templates for Premiere Pro: karaoke highlights, pill boxes, comic and glow looks. How they differ from MOGRT text templates, and how to use them.",
@@ -330,14 +331,11 @@ faq=[
 ("Is there a watermark or time limit?",
  "The current free Captions Gen release has no watermark or transcription time limit. The direct installer download needs no email address or payment card. Paid features are planned for the future."),
 ],
-body="""
-<p>A free caption template can mean three different things in Premiere Pro: a MOGRT graphic, a native caption Track Style, or a speech-driven plugin preset. Before downloading one, decide whether you need reusable design, selectable subtitle text, or animated word-by-word graphics.</p>
-<p>This guide separates graphic templates, native caption styles and speech-driven plugin presets. It also covers the 18 free animated presets in Captions Gen for Premiere Pro on Windows.</p>
-""" + tldr(
-"MOGRT text templates: reusable graphics; text and timing need another workflow.",
-"Premiere Track Styles: included with Premiere, for the appearance of native captions; speech transcription is a separate step.",
-"Captions Gen presets: combine text grouping, appearance and animation with locally generated word timings.",
-"<a href=\"https://captionsgen.com/\">Captions Gen</a> has 18 free animated presets, with no time limit and no watermark (Windows).",
+body=quick(
+"Yes, there are free caption templates (also called subtitle presets or caption styles) for Premiere Pro. Captions Gen is a free download with 18 animated presets (karaoke highlights, pill boxes, comic and glow looks) that write the captions for you from your audio. Premiere's own Track Styles are free too, but they don't animate.",
+"<strong>MOGRT templates</strong> look nice but you type and time every caption yourself.",
+"<strong>Track Styles</strong> change how Premiere's normal captions look. No animation.",
+"<strong>Captions Gen presets</strong> do both: the words, the timing and the animation. Free on Windows, no watermark.",
 ) + toc(
 ("kinds", "The three kinds of caption templates"),
 ("compare", "Side by side"),
@@ -351,16 +349,16 @@ body="""
 """ + gfig("template-vs-preset", "Left: a text template timeline with one purple clip per caption, each to be typed by hand. Right: a caption preset timeline with many blue word clips lined up with the audio",
            "Workflow illustration: a graphic template needs supplied text and timing. A speech-driven preset applies settings while the plugin builds caption graphics; it is not necessarily one clip per word.") + """
 <h3>1. MOGRT text templates</h3>
-<p>A MOGRT (Motion Graphics Template) provides a reusable graphic, often with editable text and design controls. Add it to the timeline and fill in the controls its author exposed.</p>
-<p>It can work well for a title or lower third. A MOGRT alone doesn't transcribe the dialogue or decide where every caption belongs, so plan how you'll supply and time the words.</p>
+<p>A MOGRT (short for Motion Graphics Template) is a ready-made animated graphic. You drag it onto the timeline and type your text into it.</p>
+<p>Great for a title or a name tag. For captions it's a lot of work: a MOGRT doesn't listen to your video, so you type every caption and line it up with the speech yourself.</p>
 
 <h3>2. Premiere Track Styles</h3>
-<p>Premiere Pro can save a caption look as a Track Style. This feature is included with the paid Adobe application and applies the appearance across a caption track.</p>
-<p>The catch: Track Styles are static. There's no highlight on the spoken word and no animation.</p>
+<p>Premiere can save the look of its normal captions as a <strong>Track Style</strong> and apply it to every caption on the track. It comes with Premiere.</p>
+<p>The catch: Track Styles don't move. No highlight on the spoken word and no animation.</p>
 
 <h3>3. Caption presets in a plugin</h3>
-<p>Captions Gen transcribes your audio locally on the CPU, then uses its preset settings to group the words and build timed Motion Graphics clips. Some presets use spoken-word highlights; calmer ones use simpler text or fades.</p>
-<p>Review the words and timing before delivery. The generated graphics render into the picture, so use a separate native caption track when you need SRT or closed captions.</p>
+<p>Captions Gen listens to your clip and writes down the words on your own computer. Then the preset decides how the captions look and move, and they land on your timeline already timed to the speech. Some presets highlight each word as it's spoken. Calmer ones simply fade in.</p>
+<p>Always read the words before you deliver. These captions are part of the picture, so if a client also needs an SRT file, make Premiere's normal captions too.</p>
 
 <h2 id="compare">Side by side</h2>
 <table class="spec">
@@ -422,30 +420,30 @@ body="""
 <li>Tap a preset on the <strong>Presets</strong> tab. The big preview plays it.</li>
 <li>Press <strong>Generate Captions</strong> and check the words before placement if transcript review is enabled.</li>
 </ol>
-<p>Your captions appear as editable graphics above your clip. Review names, line breaks and word highlights before exporting.</p>
+<p>Your captions appear above your clip. Check names, line breaks and word highlights before you export. To fix a word, use the <strong>Captions</strong> tab in the panel.</p>
 """ + PANEL + """
-<p>Changed your mind about the look? Pick another preset and use <strong>Apply style</strong> for the placed captions. Appearance changes can reuse the existing words; changing grouping can require transcription again. After correcting text, use <strong>Update animation</strong> when offered and check the timing.</p>
+<p>Changed your mind about the look? Pick another preset and click <strong>Apply style</strong>. Your words stay the same.</p>
 
 <h2 id="own">Make your own template</h2>
 <p>Most editors build one style for their channel and use it on every video. Here's how:</p>
-<ol>
-<li>Pick the preset that's closest to what you want.</li>
-<li>Open <strong>Customize</strong> and change the font, colors, size, outline, shadow or animation.</li>
-<li>Open <strong>Save preset</strong> beside the preview, choose <strong>Save as preset</strong> or <strong>Save as new preset</strong>, and give it a name.</li>
-<li>Open the saved tile's <strong>⋯</strong> menu and choose <strong>Make main preset</strong>. The panel opens on that preset next time.</li>
-</ol>
+""" + steps(
+"Pick the preset that's closest to what you want.",
+"Open <strong>Customize</strong> and change the font, colors, size, outline, shadow or animation.",
+"Click <strong>Save preset</strong> next to the preview, choose <strong>Save as new preset</strong> and give it a name.",
+"Open the new preset's <strong>⋯</strong> menu and choose <strong>Make main preset</strong>. The panel opens on it next time.",
+) + """
 
 <h2 id="share">Share it with your team</h2>
-<p>Open a preset's <strong>⋯</strong> menu to export a <code>.cgpreset</code> file. On another installation, use <strong>Import</strong>. The current panels use the same preset settings, while Premiere creates graphics and After Effects creates native layers. Check a short sample in each host rather than expecting identical rendering.</p>
+<p>Open a preset's <strong>⋯</strong> menu and choose <strong>Export</strong>. You get a small <code>.cgpreset</code> file. Your teammate clicks <strong>Import</strong> in their panel and picks that file. It works in both Premiere Pro and After Effects, but test a short clip in each, because the two apps draw text a little differently.</p>
 """ + gfig("style-preset-contents.svg", "A Captions Gen preset carries design, grouping and font metadata; the recipient still needs fonts, media, transcript generation and a compatible installed speech model", "Illustration: a preset carries settings, not a ready-made transcript or the files needed to render it.") + """
-<p>Send your team the exact font family and weight as well as the preset. Font metadata identifies the desired font; it does not install or license the font. Test a long word and a non-Latin character if the project uses them.</p>
-<p>The <a href="/news/captions-gen-1-1-9.html">1.1.9 combined Windows installer</a> offers Premiere Pro, After Effects or Both, sharing the engine and Models folder. For composition work, follow <a href="how-to-add-captions-in-after-effects.html">the After Effects installation guide</a>, then <a href="edit-captions-in-after-effects.html">editing captions in After Effects</a>. The steps above cover Premiere Pro.</p>
+<p>The preset file names the font, but it doesn't include the font itself. Tell your team which font (and weight, like Bold) to install.</p>
+<p>One Windows installer sets up Captions Gen for Premiere Pro, After Effects, or both. For After Effects, see <a href="how-to-add-captions-in-after-effects.html">how to add captions in After Effects</a> and <a href="edit-captions-in-after-effects.html">editing captions in After Effects</a>.</p>
 <h2 id="check">Check a template before using it</h2>
 <ul>
-<li><strong>Deliverable:</strong> decide whether the client needs visible graphics, SRT text or both. A rendered caption design does not create a selectable caption track.</li>
-<li><strong>Format:</strong> import the file into the tool that created it. Renaming a MOGRT or Adobe style to <code>.cgpreset</code> does not convert it.</li>
-<li><strong>Fonts and script:</strong> confirm the installed font includes the characters you need. The spoken-language selector chooses recognition; it does not translate or supply missing glyphs.</li>
-<li><strong>Real footage:</strong> check contrast, line breaks and motion on a bright shot, a busy shot and the longest phrase. The home page's <a href="/#custom">prepared-sample demo</a> helps explore settings but does not transcribe your footage or prove native performance.</li>
+<li><strong>What does the client need?</strong> Animated captions in the video, an SRT file, or both? Animated captions don't create an SRT file.</li>
+<li><strong>Right tool:</strong> open each file in the tool that made it. Renaming a MOGRT to <code>.cgpreset</code> doesn't convert it.</li>
+<li><strong>Font and language:</strong> check the font has the letters and accents your language needs.</li>
+<li><strong>Your real footage:</strong> test on a bright shot, a busy shot and your longest sentence. You can also try looks in the <a href="/#custom">caption designer on our homepage</a>, which uses sample text.</li>
 </ul>
 <p class="sources">Native style behavior: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-styles-for-captions.html">caption styles</a> and <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/apply-linked-and-track-styles.html">Track Styles and Linked Styles</a>. Captions Gen preset names and settings were checked against the public 1.1.9 panels.</p>
 """)
@@ -716,21 +714,6 @@ GUIDE_SIZES.update({
     "smooth-playback-choice.png": (1200, 820),
 })
 
-def quick(answer, *points):
-    """Plain-English answer box right under the title."""
-    pts = "".join(f"<li>{p}</li>" for p in points)
-    return f'<div class="quick"><p class="t">Quick answer</p><p class="a">{answer}</p>' + (f"<ul>{pts}</ul>" if pts else "") + "</div>"
-
-def stats(*items):
-    """Big-number cards: stats(("648 &rarr; <em>0</em>", "dropped frames"), ...)."""
-    return '<div class="stats">' + "".join(f'<div class="stat"><b>{n}</b><span>{l}</span></div>' for n, l in items) + "</div>"
-
-def steps(*items):
-    return '<ol class="steps">' + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
-
-def more(summary, html):
-    """Fold-away extra detail. Stays in the HTML for search and AI readers."""
-    return f'<details class="more"><summary>{summary}</summary><div>{html}</div></details>'
 
 P3["smooth-caption-playback-premiere-pro"] = dict(
 published="2026-12-08",

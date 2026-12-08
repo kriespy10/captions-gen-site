@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 # Twenty more captionsgen.com guides. Imported by genblog.py. Each entry: title, desc, h1, body, rel (3 related slugs).
+from guidekit import quick, stats, steps, more, tip, note
 P = {}
 
 P["subtitles-vs-captions-premiere-pro"] = dict(
@@ -79,37 +80,60 @@ Let's set up the first shot.</code></pre>
 """)
 
 P["change-caption-font-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title='How to Change Caption Font in Premiere Pro (All at Once)',
 desc='Select a caption, open Window > Properties and pick a font. Use a Track Style to change every caption at once, and fix missing or substituted fonts.',
 h1="How to change the caption font in Premiere Pro",
 rel=["best-fonts-for-captions","premiere-pro-caption-presets","how-to-add-captions-in-premiere-pro"],
-body="""
-<p><strong>Select a native caption clip, open Window &gt; Properties, and change its font in the text controls.</strong> To reuse that appearance across the caption track, create or update a Track Style. If you selected a title or a Captions Gen graphic instead, use that graphic's controls; it is not a native caption track.</p>
-<h2 id="identify-text">Identify the text before changing it</h2>
-<p>Native captions live on a caption track. Type-tool titles and converted captions live on video tracks. Captions Gen also puts editable Motion Graphics clips on Premiere video tracks. A font control found in one workflow does not automatically change the other kinds of text.</p>
-<p>If you need native subtitles first, follow <a href="how-to-add-subtitles-in-premiere-pro.html">adding prepared subtitles</a> or the main <a href="how-to-add-captions-in-premiere-pro.html">speech-to-text guide</a>. You can style their caption track after it exists.</p>
-<figure class="caption-example"><img src="/img/guides/native-caption-font.svg" width="960" height="1000" loading="lazy" alt="Identify a caption track or graphic, change its text appearance, then review long lines and the exported result"/><figcaption>Workflow illustration. The selected timeline item determines which text controls apply. <a href="/img/guides/native-caption-font.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="change-font">Change one native caption</h2>
-<ol>
-<li>Place the playhead over an affected caption and select its caption clip on the timeline.</li>
-<li>Open Properties and choose the intended font family and weight. Check that the typeface contains the characters used by the subtitle language.</li>
-<li>Adjust size, fill, stroke, shadow or background to suit the footage. Avoid judging only against a paused dark frame if the next shot is bright.</li>
-<li>Review a longer caption and the actual delivery framing. A wider font may wrap or extend beyond the picture.</li>
-</ol>
-<p>For a 1080 x 1920 edit, 55 to 75 pixels can be a starting experiment, not a required size. Different fonts have different visible heights. Review an exported sample at phone size and adjust to your text and viewing distance.</p>
-<h2 id="whole-track">Apply the look across a track</h2>
-<p>Use the plus control beside Track style to create a named style, then save it to the Project or Local styles as appropriate. Choose it for the caption track. The <a href="premiere-pro-caption-presets.html">Track Style guide</a> explains those save locations and reuse.</p>
-<p>When changing a style already in use, edit a linked caption and choose Redefine Style. Read the dialog before confirming: Premiere distinguishes applying the edit across the track from overwriting the stored style. Check the intended track and inspect any captions with individual formatting.</p>
-<h2 id="missing-font">If the font is missing or substituted</h2>
-<p>Make sure the family and required weight are installed on the computer or activated through Adobe Fonts. Wait for activation to finish, reopen the font menu and restart Premiere if it still does not appear. Test a short phrase containing the actual accented or non-Latin characters you need.</p>
-<p>For a project with several graphic fonts, Adobe also provides Graphics and Titles &gt; Replace Fonts in Project. Save a copy before making a project-wide substitution. It is broader than styling one caption track; do not use it casually when a client needs different fonts in titles and subtitles.</p>
-<h2 id="font-changed-one">If only one caption changed</h2>
-<p>Check whether you edited a single caption locally rather than its Track Style. Reapply the intended style or use Redefine Style for the appropriate scope. Do not select every unrelated video clip hoping the caption font will follow.</p>
-<p>If no text changes, confirm that the selected item is the one visible in the Program Monitor. An enabled second caption track or a duplicate graphic can make it look as though the edit did nothing.</p>
+body=quick(
+    "Select a caption on the timeline, open <kbd>Window &gt; Properties</kbd> and pick a new font. To change every caption at once, save that look as a <strong>Track Style</strong> and apply it to the caption track.",
+    "Font missing from the list? Install it or turn it on in Adobe Fonts, then restart Premiere.",
+    "Only one caption changed? You edited that caption alone. Update the Track Style instead.",
+) + """
+<h2 id="identify-text">First: is it a caption or a graphic?</h2>
+<p>Premiere has different kinds of text, and each has its own font settings. Click the text on your timeline and check where it sits:</p>
+<ul>
+<li><strong>On a caption track</strong> (the track above your video): a normal caption. This guide is for you.</li>
+<li><strong>On a video track</strong>: a graphic, such as text from the Type tool, converted captions or captions from a plugin like Captions Gen. Change its font in that graphic's own controls. For Captions Gen, see <a href="#plugin-fonts">fonts in Captions Gen</a>.</li>
+</ul>
+<p>No captions yet? Start with <a href="how-to-add-captions-in-premiere-pro.html">how to add captions</a> or <a href="how-to-add-subtitles-in-premiere-pro.html">how to add subtitles</a>, then come back.</p>
+<figure class="caption-example"><img src="/img/guides/native-caption-font.svg" width="960" height="1000" loading="lazy" alt="Identify a caption track or graphic, change its text appearance, then review long lines and the exported result"/><figcaption>What you select on the timeline decides which font controls you get. <a href="/img/guides/native-caption-font.svg">Open full-size diagram</a>.</figcaption></figure>
+
+<h2 id="change-font">Change the font of one caption</h2>
+""" + steps(
+    "Move the playhead onto a caption and click that caption clip on the timeline.",
+    "Open <kbd>Window &gt; Properties</kbd> and pick a font and weight (for example Bold).",
+    "Adjust the size, color, outline, shadow or background so it reads well on your footage.",
+    "Play a long caption and a bright shot. Wide fonts can wrap onto extra lines or run off the screen.",
+) + tip("Making a vertical video (1080 x 1920)? Try a size between 55 and 75 pixels as a starting point, then check it on your phone. Every font looks a bit different at the same size.") + """
+<p>Writing in another language? Test a line with its accents or special characters. Not every font has them.</p>
+
+<h2 id="whole-track">Change every caption at once</h2>
+<p>Changing captions one by one takes forever. A <strong>Track Style</strong> saves your look and applies it to the whole track.</p>
+""" + steps(
+    "Style one caption the way you like it.",
+    "In Properties, click the <strong>+</strong> next to <strong>Track style</strong> and give the style a name.",
+    "Save it to your project (or locally, to reuse it in other projects).",
+    "Pick that style for the caption track. All captions on the track update.",
+) + """
+<p>Want to tweak a style you already use? Edit one caption, then choose <strong>Redefine Style</strong>. Read the dialog before you confirm: it can update the whole track or overwrite the saved style. The <a href="premiere-pro-caption-presets.html">caption presets guide</a> explains saving and reusing styles in more detail.</p>
+
+<h2 id="missing-font">The font is missing or looks wrong</h2>
+<ul>
+<li>Check the font is installed on your computer, or turned on in Adobe Fonts. Wait until it's fully activated.</li>
+<li>Reopen the font menu. Still not there? Restart Premiere.</li>
+<li>Need the bold or black version? Make sure that exact weight is installed, not only the regular one.</li>
+</ul>
+""" + more("Replacing a font across the whole project",
+"""<p>Premiere also has <strong>Graphics and Titles &gt; Replace Fonts in Project</strong>. It swaps a font everywhere in the project, including titles, not only captions. Save a copy of your project first, and don't use it if your titles and subtitles should keep different fonts.</p>""") + """
+
+<h2 id="font-changed-one">Only one caption changed</h2>
+<p>You probably changed that single caption instead of the Track Style. Apply your style to the track again, or use <strong>Redefine Style</strong> so the change covers every caption.</p>
+<p>Nothing changed at all? Check that the caption you edited is the one you see in the preview. A second caption track, or a copy of the same text, can make it look like your edit did nothing.</p>
+
 <h2 id="plugin-fonts">Fonts in Captions Gen</h2>
-<p>In the current Windows plugin, choose a preset, open Customize and set the design before generating. Use Apply style to restyle the generated batch. Saved .cgpreset files carry font identity and design settings, not the font files themselves, so check fonts when sharing a custom look.</p>
-<p>After changing caption words, review timing and use Update animation where offered. A font change is a style operation; changing the words can also affect highlights and grouping. After Effects users have a different editing surface, covered in the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
+<p>In the Captions Gen panel, pick a preset, open <strong>Customize</strong> and choose your font before you click Generate. Already made captions? Use <strong>Apply style</strong> to change the font of the whole batch at once.</p>
+<p>Sharing a custom look with someone? A saved <code>.cgpreset</code> file stores the font name and settings, but not the font itself. They need the same font installed. Using After Effects instead? See the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-styles-for-captions.html">caption appearance controls</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/redefine-linked-and-track-styles.html">Redefine Style</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/replace-fonts.html">Replace Fonts in Project</a>, and <a href="/product.html">Captions Gen features</a>.</p>
 """)
 
@@ -186,58 +210,64 @@ body="""
 """)
 
 P["premiere-pro-captions-to-graphics"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title='How to Convert Captions to Graphics in Premiere Pro',
 desc='Select captions and choose Graphics and Titles > Upgrade Caption to Graphic. What changes, what to do if it is unavailable, and how to keep an SRT copy.',
 h1="Convert captions to graphics in Premiere Pro",
 rel=["animated-captions-premiere-pro","word-by-word-captions-premiere-pro","how-to-add-captions-in-premiere-pro"],
-body="""
-<p>Select caption clips on the timeline, then choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>. Premiere creates graphics on a video track with the caption text and timing. Review them before adding effects or animation.</p>
-<p><strong>Save a copy before converting if you also need SRT or closed captions.</strong> The graphics render into the picture through video tracks. They do not replace a native subtitle track for a separate caption-file delivery.</p>
+body=quick(
+    "To turn captions (or subtitles) into graphics, select the caption clips on the timeline and choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>. Premiere turns them into graphics on a video track, with the same text and timing. Now you can animate them.",
+    "Need an SRT file too? <strong>Duplicate the sequence first.</strong> Graphics can't be exported as a subtitle file.",
+    "Upgrading doesn't add a word-by-word highlight. You still animate that yourself, or use a plugin.",
+) + """
+<h2 id="before-converting">Do you need to convert at all?</h2>
+<p>Often you don't. Normal captions can already do a lot:</p>
+<ul>
+<li><strong>Fix words or timing, change the font, keep one look:</strong> stay with normal captions and use a <a href="premiere-pro-caption-presets.html">Track Style</a>.</li>
+<li><strong>Show one word at a time:</strong> newer Premiere versions have a <a href="word-by-word-captions-premiere-pro.html">Single Word layout</a>.</li>
+<li><strong>Add motion, effects or keyframes:</strong> now converting makes sense.</li>
+</ul>
 
-<h2 id="before-converting">Check whether conversion is needed</h2>
-<p>Keep native captions when your job is to correct text, adjust timing, change a font or reuse a static look. Premiere's <a href="premiere-pro-caption-presets.html">Track Styles</a> handle consistent appearance without conversion. Current Premiere versions also offer a <a href="word-by-word-captions-premiere-pro.html">Single Word layout</a> if you want one word displayed at a time.</p>
-<p>Convert when you need graphics controls such as keyframed motion or effects. A moving highlight inside a multi-word line needs additional word-level animation; choosing Upgrade Caption to Graphic does not create that highlight automatically.</p>
+<h2 id="convert-captions">How to convert captions to graphics</h2>
+""" + steps(
+    "<strong>Fix the captions first.</strong> Correct names, numbers, line breaks and timing while they're still normal captions. Only have a transcript? <a href=\"how-to-add-captions-in-premiere-pro.html\">Create captions</a> first.",
+    "<strong>Save and duplicate your sequence.</strong> Keep one copy with normal captions in case you need an SRT file later. Work in the other copy.",
+    "<strong>Select the caption clips</strong> on the caption track. Select clips on the timeline, not words in the Text panel.",
+    "Choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>.",
+    "<strong>Play a few of the new graphics.</strong> Check the text, timing and position, and that nothing on a higher track covers them.",
+    "Select a graphic and open <strong>Properties</strong> to style or animate it. Try your animation on one caption before you do the whole video.",
+) + """
+<figure class="caption-example"><img src="/img/guides/captions-to-graphics-workflow.svg" width="960" height="900" loading="lazy" alt="Save a native-caption copy, upgrade selected captions, then animate and render the resulting video-track graphics"><figcaption>Keep a copy with normal captions if you'll need subtitles later. <a href="/img/guides/captions-to-graphics-workflow.svg">Open full-size diagram</a>.</figcaption></figure>
+""" + note("Keeping both the normal captions and the graphics in the same sequence? Turn one of them off, or the words show up twice in your video.") + """
 
-<h2 id="convert-captions">Convert selected captions, or a whole track</h2>
-<ol>
-<li><strong>Review the native captions first.</strong> Correct names, numbers, line breaks and timing while they are still in the caption workflow. If you have only a transcript, <a href="how-to-add-captions-in-premiere-pro.html">create the caption track</a> before trying to upgrade it.</li>
-<li><strong>Save and duplicate the sequence.</strong> Keep one copy with its native caption track if you need SRT or another caption format later. Work on the other copy for the animated version.</li>
-<li><strong>Select the caption clips to convert.</strong> Select clips on the caption track in the Timeline, rather than selecting transcript words or an ordinary video clip. For a whole track, check that the selection includes all the intended caption clips before continuing.</li>
-<li>Choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>.</li>
-<li><strong>Inspect the resulting graphics on the video track.</strong> Play several captions and check their text, in/out points, position and appearance. Watch for another video or graphic layer covering them.</li>
-<li>Select a resulting graphic and open <strong>Properties</strong> for its text and appearance. Add and review keyframes or effects as needed. Test one caption before building the same animation across a long sequence.</li>
-</ol>
-<figure class="caption-example"><img src="/img/guides/captions-to-graphics-workflow.svg" width="960" height="900" loading="lazy" alt="Save a native-caption copy, upgrade selected captions, then animate and render the resulting video-track graphics"><figcaption>Workflow illustration with simplified timelines. Keep a native-caption copy before conversion when subtitle delivery is required. <a href="/img/guides/captions-to-graphics-workflow.svg">Open full-size diagram</a>.</figcaption></figure>
-<p>Preserving the original is a separate step, not something to assume the conversion command will do for you. If you keep native captions and graphics in the same working sequence, check their visibility so the video does not show the same words twice.</p>
-
-<h2 id="after-conversion">What changes after conversion?</h2>
-<div class="ptable-wrap">
-<table class="ptable">
-<thead><tr><th>Task</th><th>Native caption track</th><th>Converted graphics</th></tr></thead>
+<h2 id="after-conversion">What changes after converting</h2>
+<table>
+<thead><tr><th scope="col">You want to</th><th scope="col">Normal captions</th><th scope="col">Graphics</th></tr></thead>
 <tbody>
-<tr><td>Keep a consistent static look</td><td>Use a Track Style</td><td>Edit the graphic's appearance</td></tr>
-<tr><td>Add motion or effects</td><td>Caption-track controls have different limits</td><td>Use graphics controls, effects and keyframes</td></tr>
-<tr><td>Deliver an SRT sidecar</td><td>Export a supported caption file from the native track</td><td>The graphics themselves do not produce an SRT track</td></tr>
-<tr><td>Make words visible in the rendered video</td><td>Use caption burn-in</td><td>Keep the graphics and their video-track output enabled</td></tr>
-</tbody>
-</table>
-</div>
-<p>A graphic can retain the caption's text and clip timing without knowing exactly when each word is spoken. For a karaoke highlight, review the audio and add the word changes or use a speech-driven tool that generates word timing.</p>
+<tr><th scope="row">Keep one look everywhere</th><td>Use a Track Style</td><td>Style each graphic</td></tr>
+<tr><th scope="row">Add motion or effects</th><td>Limited</td><td>Yes, with keyframes and effects</td></tr>
+<tr><th scope="row">Export an SRT file</th><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">Show text in the video</th><td>Burn in when you export</td><td>Yes, keep the video track on</td></tr>
+</tbody></table>
+<p>Graphics keep each caption's text and timing, but they don't know when each single word is spoken. For a karaoke-style highlight, you'd add the word changes by hand, or use a tool that knows the word timing.</p>
 
-<h2 id="command-unavailable">If Upgrade Caption to Graphic is unavailable</h2>
-<p>First check what you have selected. A transcript is not a caption clip, and existing Type-tool text or plugin graphics are already a different kind of timeline item. Select an actual native caption clip in the Timeline and look for the command in Graphics and Titles.</p>
-<p>If you cannot find a native caption track, return to the Text panel and create captions from the transcript. If the track exists but its text is missing from the preview, follow <a href="premiere-pro-captions-not-showing.html">the caption visibility checks</a> before converting more clips. Conversion is not a general fix for an unavailable transcript or a missing speech model.</p>
-<p>Menu locations and panel names can differ in older tutorials. Check the installed Premiere version when asking for help, and try one caption in a saved copy before changing the whole edit.</p>
+<h2 id="command-unavailable">The menu item is greyed out</h2>
+<p>Check what you selected. The command only works on <strong>caption clips</strong> on a caption track. It doesn't work on:</p>
+<ul>
+<li>words in the Text panel (that's a transcript; <a href="how-to-add-captions-in-premiere-pro.html">create captions</a> first),</li>
+<li>text from the Type tool or plugin graphics (those are already graphics).</li>
+</ul>
+<p>Captions exist but don't show in the preview? Use the <a href="premiere-pro-captions-not-showing.html">captions not showing guide</a> first. Older tutorials may show different menu names, so check your Premiere version and test on one caption in a copy.</p>
 
-<h2 id="export-graphics">Export graphics and subtitle files separately</h2>
-<p>For the animated version, keep the graphics inside the export range with their video track enabled, then export a short section and watch the actual file. The native Captions export options do not control those graphic clips. If they are missing, check their duration, video-track output, appearance and any covering layers.</p>
-<p>For an SRT file or specified closed-caption delivery, use the preserved native-caption sequence and its supported export settings. Keep text revisions consistent between the two versions. See <a href="premiere-pro-captions-not-exporting.html">caption export checks</a> and the <a href="import-srt-premiere-pro.html">SRT guide</a> for those outputs.</p>
+<h2 id="export-graphics">Exporting graphics and subtitle files</h2>
+<p><strong>For the animated video:</strong> keep the graphics' video track turned on and export. The Captions export settings don't affect graphics. Export a short test and watch it.</p>
+<p><strong>For an SRT file:</strong> use your saved copy with normal captions. If you change any words, change them in both versions. See <a href="premiere-pro-captions-not-exporting.html">captions not exporting</a> and the <a href="import-srt-premiere-pro.html">SRT guide</a>.</p>
 
-<h2 id="generate-animated-graphics">Generate animated graphics directly with Captions Gen</h2>
-<p>I make Captions Gen. It transcribes selected speech locally on your CPU and creates editable Motion Graphics clips with word timing in Premiere, so its output does not need the native-caption upgrade step. It does not import or convert your native caption track.</p>
-<p>The <a href="/product.html">current public Windows release</a> supports Premiere Pro 25.6 or newer and is free without a watermark or transcription time cap. Adobe Premiere Pro is separate and paid. Choose a preset, generate from your source clip and review the transcript and highlights. Check the <a href="free-caption-plugin-premiere-pro.html">free plugin setup guide</a> before installing.</p>
-<p>Both workflows need a text and timing check. Use native captions for SRT or selectable subtitle delivery, and graphics for the animated treatment rendered into the picture. For the panel in After Effects, follow the separate <a href="how-to-add-captions-in-after-effects.html">After Effects captions guide</a>; this Premiere menu command is not an After Effects step.</p>
+<h2 id="generate-animated-graphics">Skip the conversion with Captions Gen</h2>
+<p>I make Captions Gen. It listens to your clip, transcribes it on your own computer, and puts animated captions with word-by-word timing straight onto your timeline. So there's nothing to convert. It doesn't import or convert Premiere's own caption track.</p>
+<p>It's free for Premiere Pro 25.6 or newer on Windows, with no watermark and no time limit. Pick a preset, click Generate, then check the words and highlights. See the <a href="free-caption-plugin-premiere-pro.html">free plugin guide</a> for setup, or the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a> if you work there.</p>
+""" + more("Which one should you use?",
+"""<p>Use Premiere's normal captions when you need an SRT file or captions viewers can switch on and off. Use graphics, from converting or from Captions Gen, when the words should be animated and part of the picture. Either way, check the text and timing before you deliver.</p>""") + """
 <p class="sources">References checked 9 November 2026: Adobe documents the <a href="https://helpx.adobe.com/premiere/desktop/troubleshooting/limitations-and-known-issues/known-and-fixed-issues.html">Upgrade Caption to Graphic command</a> in its caption-related export guidance; see also <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html">creating native captions</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-images-and-graphics/animate-layers-using-the-effect-controls-panel.html">animating graphics with Effect Controls</a> and <a href="/product.html">Captions Gen's output and limitations</a>.</p>
 """)
 
@@ -660,35 +690,63 @@ body="""
 """)
 
 P["premiere-pro-speech-to-text-not-working"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title='Premiere Pro Transcription Not Working? 7 Fixes to Try',
 desc='Premiere Pro not transcribing your audio? Check the transcript type, language pack, the audio being analysed and your version, then run a short test.',
 h1="Premiere Pro speech to text not working",
 rel=["auto-captions-premiere-pro","premiere-pro-captions-language","premiere-pro-captions-not-showing"],
-body="""
-<p><strong>When Premiere Pro Speech to Text fails, first check the transcript context, language pack and selected audio.</strong> A source-clip transcript, a static sequence transcript and an existing caption track are different items. Diagnose the failed step before deleting captions, replacing a reviewed transcript or switching tools.</p>
-<h2 id="context">1. Confirm which transcript you are creating</h2>
-<p>Open Window &gt; Text and identify the source clip or sequence you intend to transcribe. If you need a transcript of the sequence audio, Adobe documents Generate static transcript and its audio-analysis options. A source transcript is not automatically proof that the intended sequence mix was analysed.</p>
-<p>Words already visible in Transcript are also different from visible caption clips. If recognition succeeded but no text appears in the picture, <a href="how-to-add-captions-in-premiere-pro.html">create captions from that transcript</a> rather than treating it as a transcription failure.</p>
-<figure class="caption-example"><img src="/img/guides/native-transcription-diagnosis.svg" width="960" height="1000" loading="lazy" alt="Check transcript context and speech source, then language/model readiness, then isolate a short test before broader troubleshooting"/><figcaption>Diagnostic illustration. Change one condition at a time so a successful test is useful. <a href="/img/guides/native-transcription-diagnosis.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="language-pack">2. Check the spoken language and pack</h2>
-<p>In the transcript creation options, open Language and install a missing language pack using its download icon. English is included with Premiere; other packs may need downloading first. Wait for completion before retrying.</p>
-<p>If auto-detection selected the wrong language, check Media Analysis &amp; Transcription preferences. Disable language auto-detection when you need a known language manually. Test a short spoken passage and inspect the actual words. See the <a href="premiere-pro-captions-language.html">language guide</a> for detection, fallback and translation differences.</p>
-<h2 id="audio-source">3. Listen to the audio source being analysed</h2>
-<p>Confirm that the selected file contains audible speech. For sequence transcription, choose the relevant dialogue or audio track in the transcription options rather than an unrelated music track.</p>
-<p>Check disabled clips, track output and the actual sequence mix when that is the chosen source. Keep this distinct from source-file transcription, which can inspect underlying media rather than the playback mix you expected.</p>
-<h2 id="short-test">4. Isolate a short test</h2>
-<p>Mark a clear spoken passage and use the In-to-Out option where available in the static sequence-transcription dialog. Keep the chosen language and source explicit. Wait for the model download and transcription progress rather than judging solely from a paused interface.</p>
-<p>If a short passage works but the full edit does not, test another section to locate the difference. A long job taking time does not by itself prove that Premiere is frozen. Avoid starting repeated duplicate jobs while the first is still running.</p>
-<h2 id="recognition-quality">5. Separate a completed bad transcript from a failed job</h2>
-<p>Wrong words in a completed transcript can come from the language setting, unfamiliar names, unclear speech or overlapping dialogue. Correct names and numbers manually and compare a clearer source where available. Repeating the same settings is not a guaranteed accuracy improvement.</p>
-<p>For a decoding check, export a short dialogue passage as a suitable audio file, import it separately and test transcription. A successful result can narrow the problem to the original source or workflow; it does not establish a single cause.</p>
-<h2 id="version-issues">6. Check the installed version and known issues</h2>
-<p>If the Text panel itself is blank or stuck loading, Adobe lists a Premiere 25.6.1 empty-Text/UXP-panel issue as fixed in 26.0. Check whether the documented version and symptom match your case before applying that diagnosis.</p>
-<p>Save projects before updating through Creative Cloud and review compatibility with installed plugins. An update is a version-specific troubleshooting step, not a promise that every language or audio problem will disappear.</p>
-<h2 id="cache-support">7. Use broader troubleshooting after basic checks</h2>
-<p>If the source, pack, language and short test do not resolve the issue, follow Adobe's current cache and application troubleshooting for the installed version. Keep a saved project and record the exact error, source type and failed step before contacting support. Do not delete arbitrary project or model folders.</p>
-<p>Captions Gen uses a separate local CPU speech engine and its own downloaded models. It can be an alternative workflow on supported Windows systems, but it does not repair Adobe's transcript or import its native caption track. Check its <a href="free-caption-plugin-premiere-pro.html">setup and output limits</a> before switching.</p>
+body=quick(
+    "Premiere Pro not transcribing audio? Check three things first: that you're transcribing the right clip or sequence, that the language pack for your language is installed, and that the selected audio actually has speech in it. Then test a short 20-second part before you try the whole video.",
+    "Words appear in the Text panel but not on the video? That's not a transcription problem. <a href=\"#context\">Create captions from the transcript</a>.",
+    "Text panel blank or stuck loading? Check your Premiere version (<a href=\"#version-issues\">fix 6</a>).",
+) + """
+<p>Premiere's speech-to-text can fail at a few different points. Find the one that broke before you delete anything or switch tools.</p>
+<figure class="caption-example"><img src="/img/guides/native-transcription-diagnosis.svg" width="960" height="1000" loading="lazy" alt="Check transcript context and speech source, then language/model readiness, then isolate a short test before broader troubleshooting"/><figcaption>Change one thing at a time, so you know what fixed it. <a href="/img/guides/native-transcription-diagnosis.svg">Open full-size diagram</a>.</figcaption></figure>
+
+<h2 id="context">1. Check what you're transcribing</h2>
+<p>Open <kbd>Window &gt; Text</kbd>. Premiere can transcribe a single source clip or your whole sequence. These are different. A transcript of one clip doesn't cover the sequence you edited.</p>
+<p>To transcribe what you hear in your edit, transcribe the <strong>sequence</strong>. Adobe calls this <strong>Generate static transcript</strong>.</p>
+<p>Already see words in the Transcript tab? Then transcription worked. Those words just aren't captions yet. <a href="how-to-add-captions-in-premiere-pro.html">Turn the transcript into captions</a>.</p>
+
+<h2 id="language-pack">2. Install the language pack</h2>
+<p>Premiere needs a language pack for each spoken language. English comes with Premiere. Other languages need a download.</p>
+""" + steps(
+    "In the transcription options, open <strong>Language</strong>.",
+    "If your language shows a download icon, click it and wait until the download finishes.",
+    "Try transcribing again.",
+) + """
+<p>Premiere guessed the wrong language? Turn off automatic language detection in <strong>Preferences &gt; Media Analysis &amp; Transcription</strong> and pick the language yourself. The <a href="premiere-pro-captions-language.html">captions language guide</a> has more on this.</p>
+
+<h2 id="audio-source">3. "No dialogue found"? Check the audio has speech</h2>
+<p>Premiere can only transcribe what it hears. Make sure:</p>
+<ul>
+<li>The selected clip actually contains talking, not just music.</li>
+<li>In the transcription options, the <strong>dialogue track</strong> is selected, not a music track.</li>
+<li>The clip isn't disabled and the track isn't muted.</li>
+</ul>
+
+<h2 id="short-test">4. Test a short part first</h2>
+<p>Set In and Out points around 20 seconds of clear speech. In the transcription options, choose <strong>In to Out</strong> and start. Give it time: the first run may download a speech model.</p>
+<p>The short part works but the full video doesn't? Test another short part to find where it goes wrong. A long video simply takes a while, so don't start the job again while it's still running.</p>
+
+<h2 id="recognition-quality">5. It finished, but the words are wrong</h2>
+<p>That's a different problem from a job that fails. Wrong words usually come from:</p>
+<ul>
+<li>the wrong language setting,</li>
+<li>names or brand words Premiere doesn't know,</li>
+<li>mumbling, noise, or people talking over each other.</li>
+</ul>
+<p>Fix names and numbers by hand. Running the same settings again rarely gives better results.</p>
+""" + more("Check whether the audio file itself is the problem",
+"""<p>Export a short dialogue part as an audio file, import that file and transcribe it on its own. If that works, the problem is in the original file or your sequence setup, not in Premiere's speech engine. It narrows the cause down, but doesn't prove a single reason.</p>""") + """
+
+<h2 id="version-issues">6. Check your Premiere version</h2>
+<p>Is the Text panel empty or stuck loading? Adobe lists this as a known problem in Premiere 25.6.1, fixed in 26.0. Check that your version and your problem match first.</p>
+<p>Save your project before updating through Creative Cloud. Updating helps with known bugs, but it won't fix a missing language pack or silent audio.</p>
+
+<h2 id="cache-support">7. Still not working?</h2>
+<p>Follow Adobe's cache and app troubleshooting for your Premiere version. Before you contact support, write down the exact error message, the kind of file and the step that failed. Don't delete random project or model folders.</p>
+<p>Need captions today? Captions Gen uses its own speech engine that runs on your computer. It's free for Premiere Pro on Windows. It doesn't repair Premiere's transcript, but it's a separate way to get captions. Check its <a href="free-caption-plugin-premiere-pro.html">setup and limits</a> first.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/auto-transcribe-video-using-speech-to-text.html">static sequence-transcription options</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/download-language-packs-from-within-premiere.html">language-pack steps</a>, <a href="https://helpx.adobe.com/premiere/desktop/get-started/preferences-and-settings/transcription-preferences.html">detection preferences</a>, and <a href="https://helpx.adobe.com/premiere/desktop/troubleshooting/limitations-and-known-issues/known-and-fixed-issues.html">version-specific panel issue</a>.</p>
 """)
 

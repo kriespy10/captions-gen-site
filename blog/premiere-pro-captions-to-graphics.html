@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Convert captions to graphics in Premiere Pro", "description": "Select captions and choose Graphics and Titles > Upgrade Caption to Graphic. What changes, what to do if it is unavailable, and how to keep an SRT copy.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-11-09", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/premiere-pro-captions-to-graphics.html", "image": "https://captionsgen.com/img/guides/captions-to-graphics-workflow.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Convert captions to graphics in Premiere Pro", "item": "https://captionsgen.com/blog/premiere-pro-captions-to-graphics.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Convert captions to graphics in Premiere Pro", "description": "Select captions and choose Graphics and Titles > Upgrade Caption to Graphic. What changes, what to do if it is unavailable, and how to keep an SRT copy.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/premiere-pro-captions-to-graphics.html", "image": "https://captionsgen.com/img/guides/captions-to-graphics-workflow.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Convert captions to graphics in Premiere Pro", "item": "https://captionsgen.com/blog/premiere-pro-captions-to-graphics.html"}]}]</script>
 <style>
   :root { --bg:#070708; --card:#151517; --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.14);
     --text:#f4f4f5; --muted:#8e8e93; --muted2:#b5b5ba; --blue:#0a84ff; --blue2:#3395ff; --yellow:#ffeb3b;
@@ -281,63 +281,57 @@
   </div>
 </div></nav>
 <main id="guide-content" tabindex="-1"><article><div class="col has-toc">
-<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#before-converting">Check whether conversion is needed</a></li><li><a href="#convert-captions">Convert selected captions, or a whole track</a></li><li><a href="#after-conversion">What changes after conversion?</a></li><li><a href="#command-unavailable">If Upgrade Caption to Graphic is unavailable</a></li><li><a href="#export-graphics">Export graphics and subtitle files separately</a></li><li><a href="#generate-animated-graphics">Generate animated graphics directly with Captions Gen</a></li></ol></aside></div>
+<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#before-converting">Do you need to convert at all?</a></li><li><a href="#convert-captions">How to convert captions to graphics</a></li><li><a href="#after-conversion">What changes after converting</a></li><li><a href="#command-unavailable">The menu item is greyed out</a></li><li><a href="#export-graphics">Exporting graphics and subtitle files</a></li><li><a href="#generate-animated-graphics">Skip the conversion with Captions Gen</a></li></ol></aside></div>
 <script>(function(){function f(){var l=[].slice.call(document.querySelectorAll('.toc-side a')),i=0;
 l.forEach(function(a,k){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<140)i=k});
 l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
 addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();</script>
 <p class="breadcrumbs"><a href="https://captionsgen.com/">Home</a> / <a href="https://captionsgen.com/blog/">Caption guides</a><span class="here"> / Convert captions to graphics in Premiere Pro</span></p>
 <h1>Convert captions to graphics in Premiere Pro</h1>
-<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-11-09">9 November 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
+<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-12-08">8 December 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
 <p class="app-guide"><strong>Premiere Pro guide.</strong> Using After Effects? <a href="how-to-add-captions-in-after-effects.html">Install its panel and create your first captions</a>.</p>
+<div class="quick"><p class="t">Quick answer</p><p class="a">To turn captions (or subtitles) into graphics, select the caption clips on the timeline and choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>. Premiere turns them into graphics on a video track, with the same text and timing. Now you can animate them.</p><ul><li>Need an SRT file too? <strong>Duplicate the sequence first.</strong> Graphics can't be exported as a subtitle file.</li><li>Upgrading doesn't add a word-by-word highlight. You still animate that yourself, or use a plugin.</li></ul></div>
+<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#before-converting">Do you need to convert at all?</a></li><li><a href="#convert-captions">How to convert captions to graphics</a></li><li><a href="#after-conversion">What changes after converting</a></li><li><a href="#command-unavailable">The menu item is greyed out</a></li><li><a href="#export-graphics">Exporting graphics and subtitle files</a></li><li><a href="#generate-animated-graphics">Skip the conversion with Captions Gen</a></li></ol></details>
+<h2 id="before-converting">Do you need to convert at all?</h2>
+<p>Often you don't. Normal captions can already do a lot:</p>
+<ul>
+<li><strong>Fix words or timing, change the font, keep one look:</strong> stay with normal captions and use a <a href="premiere-pro-caption-presets.html">Track Style</a>.</li>
+<li><strong>Show one word at a time:</strong> newer Premiere versions have a <a href="word-by-word-captions-premiere-pro.html">Single Word layout</a>.</li>
+<li><strong>Add motion, effects or keyframes:</strong> now converting makes sense.</li>
+</ul>
 
-<p>Select caption clips on the timeline, then choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>. Premiere creates graphics on a video track with the caption text and timing. Review them before adding effects or animation.</p>
-<p><strong>Save a copy before converting if you also need SRT or closed captions.</strong> The graphics render into the picture through video tracks. They do not replace a native subtitle track for a separate caption-file delivery.</p>
+<h2 id="convert-captions">How to convert captions to graphics</h2>
+<ol class="steps"><li><strong>Fix the captions first.</strong> Correct names, numbers, line breaks and timing while they're still normal captions. Only have a transcript? <a href="how-to-add-captions-in-premiere-pro.html">Create captions</a> first.</li><li><strong>Save and duplicate your sequence.</strong> Keep one copy with normal captions in case you need an SRT file later. Work in the other copy.</li><li><strong>Select the caption clips</strong> on the caption track. Select clips on the timeline, not words in the Text panel.</li><li>Choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>.</li><li><strong>Play a few of the new graphics.</strong> Check the text, timing and position, and that nothing on a higher track covers them.</li><li>Select a graphic and open <strong>Properties</strong> to style or animate it. Try your animation on one caption before you do the whole video.</li></ol>
+<figure class="caption-example"><a class="diagram-link" href="/img/guides/captions-to-graphics-workflow.svg"><img src="/img/guides/captions-to-graphics-workflow.svg" width="960" height="900" loading="lazy" alt="Save a native-caption copy, upgrade selected captions, then animate and render the resulting video-track graphics"></a><figcaption>Keep a copy with normal captions if you'll need subtitles later. <a href="/img/guides/captions-to-graphics-workflow.svg">Open full-size diagram</a>.</figcaption></figure>
+<p class="note"><b>Note:</b> Keeping both the normal captions and the graphics in the same sequence? Turn one of them off, or the words show up twice in your video.</p>
 
-<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#before-converting">Check whether conversion is needed</a></li><li><a href="#convert-captions">Convert selected captions, or a whole track</a></li><li><a href="#after-conversion">What changes after conversion?</a></li><li><a href="#command-unavailable">If Upgrade Caption to Graphic is unavailable</a></li><li><a href="#export-graphics">Export graphics and subtitle files separately</a></li><li><a href="#generate-animated-graphics">Generate animated graphics directly with Captions Gen</a></li></ol></details>
-<h2 id="before-converting">Check whether conversion is needed</h2>
-<p>Keep native captions when your job is to correct text, adjust timing, change a font or reuse a static look. Premiere's <a href="premiere-pro-caption-presets.html">Track Styles</a> handle consistent appearance without conversion. Current Premiere versions also offer a <a href="word-by-word-captions-premiere-pro.html">Single Word layout</a> if you want one word displayed at a time.</p>
-<p>Convert when you need graphics controls such as keyframed motion or effects. A moving highlight inside a multi-word line needs additional word-level animation; choosing Upgrade Caption to Graphic does not create that highlight automatically.</p>
-
-<h2 id="convert-captions">Convert selected captions, or a whole track</h2>
-<ol>
-<li><strong>Review the native captions first.</strong> Correct names, numbers, line breaks and timing while they are still in the caption workflow. If you have only a transcript, <a href="how-to-add-captions-in-premiere-pro.html">create the caption track</a> before trying to upgrade it.</li>
-<li><strong>Save and duplicate the sequence.</strong> Keep one copy with its native caption track if you need SRT or another caption format later. Work on the other copy for the animated version.</li>
-<li><strong>Select the caption clips to convert.</strong> Select clips on the caption track in the Timeline, rather than selecting transcript words or an ordinary video clip. For a whole track, check that the selection includes all the intended caption clips before continuing.</li>
-<li>Choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>.</li>
-<li><strong>Inspect the resulting graphics on the video track.</strong> Play several captions and check their text, in/out points, position and appearance. Watch for another video or graphic layer covering them.</li>
-<li>Select a resulting graphic and open <strong>Properties</strong> for its text and appearance. Add and review keyframes or effects as needed. Test one caption before building the same animation across a long sequence.</li>
-</ol>
-<figure class="caption-example"><a class="diagram-link" href="/img/guides/captions-to-graphics-workflow.svg"><img src="/img/guides/captions-to-graphics-workflow.svg" width="960" height="900" loading="lazy" alt="Save a native-caption copy, upgrade selected captions, then animate and render the resulting video-track graphics"></a><figcaption>Workflow illustration with simplified timelines. Keep a native-caption copy before conversion when subtitle delivery is required. <a href="/img/guides/captions-to-graphics-workflow.svg">Open full-size diagram</a>.</figcaption></figure>
-<p>Preserving the original is a separate step, not something to assume the conversion command will do for you. If you keep native captions and graphics in the same working sequence, check their visibility so the video does not show the same words twice.</p>
-
-<h2 id="after-conversion">What changes after conversion?</h2>
-<div class="ptable-wrap">
-<table class="ptable">
-<thead><tr><th>Task</th><th>Native caption track</th><th>Converted graphics</th></tr></thead>
+<h2 id="after-conversion">What changes after converting</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">You want to</th><th scope="col">Normal captions</th><th scope="col">Graphics</th></tr></thead>
 <tbody>
-<tr><td>Keep a consistent static look</td><td>Use a Track Style</td><td>Edit the graphic's appearance</td></tr>
-<tr><td>Add motion or effects</td><td>Caption-track controls have different limits</td><td>Use graphics controls, effects and keyframes</td></tr>
-<tr><td>Deliver an SRT sidecar</td><td>Export a supported caption file from the native track</td><td>The graphics themselves do not produce an SRT track</td></tr>
-<tr><td>Make words visible in the rendered video</td><td>Use caption burn-in</td><td>Keep the graphics and their video-track output enabled</td></tr>
-</tbody>
-</table>
-</div>
-<p>A graphic can retain the caption's text and clip timing without knowing exactly when each word is spoken. For a karaoke highlight, review the audio and add the word changes or use a speech-driven tool that generates word timing.</p>
+<tr><th scope="row">Keep one look everywhere</th><td>Use a Track Style</td><td>Style each graphic</td></tr>
+<tr><th scope="row">Add motion or effects</th><td>Limited</td><td>Yes, with keyframes and effects</td></tr>
+<tr><th scope="row">Export an SRT file</th><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">Show text in the video</th><td>Burn in when you export</td><td>Yes, keep the video track on</td></tr>
+</tbody></table></div>
+<p>Graphics keep each caption's text and timing, but they don't know when each single word is spoken. For a karaoke-style highlight, you'd add the word changes by hand, or use a tool that knows the word timing.</p>
 
-<h2 id="command-unavailable">If Upgrade Caption to Graphic is unavailable</h2>
-<p>First check what you have selected. A transcript is not a caption clip, and existing Type-tool text or plugin graphics are already a different kind of timeline item. Select an actual native caption clip in the Timeline and look for the command in Graphics and Titles.</p>
-<p>If you cannot find a native caption track, return to the Text panel and create captions from the transcript. If the track exists but its text is missing from the preview, follow <a href="premiere-pro-captions-not-showing.html">the caption visibility checks</a> before converting more clips. Conversion is not a general fix for an unavailable transcript or a missing speech model.</p>
-<p>Menu locations and panel names can differ in older tutorials. Check the installed Premiere version when asking for help, and try one caption in a saved copy before changing the whole edit.</p>
+<h2 id="command-unavailable">The menu item is greyed out</h2>
+<p>Check what you selected. The command only works on <strong>caption clips</strong> on a caption track. It doesn't work on:</p>
+<ul>
+<li>words in the Text panel (that's a transcript; <a href="how-to-add-captions-in-premiere-pro.html">create captions</a> first),</li>
+<li>text from the Type tool or plugin graphics (those are already graphics).</li>
+</ul>
+<p>Captions exist but don't show in the preview? Use the <a href="premiere-pro-captions-not-showing.html">captions not showing guide</a> first. Older tutorials may show different menu names, so check your Premiere version and test on one caption in a copy.</p>
 
-<h2 id="export-graphics">Export graphics and subtitle files separately</h2>
-<p>For the animated version, keep the graphics inside the export range with their video track enabled, then export a short section and watch the actual file. The native Captions export options do not control those graphic clips. If they are missing, check their duration, video-track output, appearance and any covering layers.</p>
-<p>For an SRT file or specified closed-caption delivery, use the preserved native-caption sequence and its supported export settings. Keep text revisions consistent between the two versions. See <a href="premiere-pro-captions-not-exporting.html">caption export checks</a> and the <a href="import-srt-premiere-pro.html">SRT guide</a> for those outputs.</p>
+<h2 id="export-graphics">Exporting graphics and subtitle files</h2>
+<p><strong>For the animated video:</strong> keep the graphics' video track turned on and export. The Captions export settings don't affect graphics. Export a short test and watch it.</p>
+<p><strong>For an SRT file:</strong> use your saved copy with normal captions. If you change any words, change them in both versions. See <a href="premiere-pro-captions-not-exporting.html">captions not exporting</a> and the <a href="import-srt-premiere-pro.html">SRT guide</a>.</p>
 
-<h2 id="generate-animated-graphics">Generate animated graphics directly with Captions Gen</h2>
-<p>I make Captions Gen. It transcribes selected speech locally on your CPU and creates editable Motion Graphics clips with word timing in Premiere, so its output does not need the native-caption upgrade step. It does not import or convert your native caption track.</p>
-<p>The <a href="/product.html">current public Windows release</a> supports Premiere Pro 25.6 or newer and is free without a watermark or transcription time cap. Adobe Premiere Pro is separate and paid. Choose a preset, generate from your source clip and review the transcript and highlights. Check the <a href="free-caption-plugin-premiere-pro.html">free plugin setup guide</a> before installing.</p>
-<p>Both workflows need a text and timing check. Use native captions for SRT or selectable subtitle delivery, and graphics for the animated treatment rendered into the picture. For the panel in After Effects, follow the separate <a href="how-to-add-captions-in-after-effects.html">After Effects captions guide</a>; this Premiere menu command is not an After Effects step.</p>
+<h2 id="generate-animated-graphics">Skip the conversion with Captions Gen</h2>
+<p>I make Captions Gen. It listens to your clip, transcribes it on your own computer, and puts animated captions with word-by-word timing straight onto your timeline. So there's nothing to convert. It doesn't import or convert Premiere's own caption track.</p>
+<p>It's free for Premiere Pro 25.6 or newer on Windows, with no watermark and no time limit. Pick a preset, click Generate, then check the words and highlights. See the <a href="free-caption-plugin-premiere-pro.html">free plugin guide</a> for setup, or the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a> if you work there.</p>
+<details class="more"><summary>Which one should you use?</summary><div><p>Use Premiere's normal captions when you need an SRT file or captions viewers can switch on and off. Use graphics, from converting or from Captions Gen, when the words should be animated and part of the picture. Either way, check the text and timing before you deliver.</p></div></details>
 <p class="sources">References checked 9 November 2026: Adobe documents the <a href="https://helpx.adobe.com/premiere/desktop/troubleshooting/limitations-and-known-issues/known-and-fixed-issues.html">Upgrade Caption to Graphic command</a> in its caption-related export guidance; see also <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html">creating native captions</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-images-and-graphics/animate-layers-using-the-effect-controls-panel.html">animating graphics with Effect Controls</a> and <a href="/product.html">Captions Gen's output and limitations</a>.</p>
 
 

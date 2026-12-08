@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 # Core captionsgen.com guides. Imported by genblog.py.
+from guidekit import quick, stats, steps, more, tip, note
 POSTS = {}
 
 POSTS['how-to-add-captions-in-premiere-pro'] = dict(
@@ -181,62 +182,82 @@ POSTS['premiere-pro-captions-not-showing'] = dict(
 title='Premiere Pro Captions Not Showing? 5 Fixes (Preview & Export)',
 desc="Turn on the caption track's eye icon, create captions from the transcript (a transcript alone shows nothing), then check timing, export settings and your file.",
 h1='Premiere Pro captions not showing: preview and export fixes',
-modified='2026-11-09',
-body="""
-<p>If captions are not showing in Premiere Pro, first enable the <strong>eye icon on the caption track</strong> and move the playhead over a caption clip. If they show in the Program Monitor but disappear from the exported video and you want permanently visible text, set <strong>Captions &gt; Export Options &gt; Burn Captions Into Video</strong>. A transcript alone does not create visible captions.</p>
-<div class="box quick-answer">
-<p class="t">Start with the symptom you see</p>
+modified='2026-12-08',
+body=quick(
+    "Turn on the eye icon of the caption track and put the playhead on a caption. If you only have a transcript, click <strong>Create captions</strong> first: a transcript alone shows nothing. Captions not showing after export? Set <strong>Captions &gt; Burn Captions Into Video</strong> when you export.",
+    "<a href=\"#create-track\">No caption clips on the timeline?</a> Create captions from the transcript.",
+    "<a href=\"#track-visibility\">Clips are there, but the preview is empty?</a> Check the eye icon, timing and text color.",
+    "<a href=\"#export-captions\">Preview works, but the export has no text?</a> Check the export setting and your video player.",
+) + """
+<p>Captions that vanish are almost always one of five simple things. Work through them in order. Each check takes under a minute.</p>
+<figure class="caption-example"><img src="/img/guides/core-missing-captions-map.svg" width="960" height="1080" loading="lazy" alt="A diagnostic map separates no caption track, a blank Program Monitor, missing exported captions and graphics on video tracks"><figcaption>Find your symptom first, then jump to the matching fix. <a href="/img/guides/core-missing-captions-map.svg">Open full-size diagram</a>.</figcaption></figure>
+
+<h2 id="identify">First: what kind of text is missing?</h2>
+<p>Click the text in your timeline and look at which track it sits on.</p>
 <ul>
-<li><a href="#create-track">No caption clips on the timeline</a>: create captions from the transcript.</li>
-<li><a href="#track-visibility">Caption clips exist, but the preview is blank</a>: check track visibility, timing, and text appearance.</li>
-<li><a href="#export-captions">The preview works, but the exported video has no text</a>: check the export option and the player.</li>
+<li><strong>On a caption track</strong> (above the video tracks): it's a normal Premiere caption. All five fixes below apply.</li>
+<li><strong>On a video track</strong>: it's a graphic, such as text from the Type tool or captions from a plugin like Captions Gen. Jump to <a href="#graphics">text that is a graphic</a>.</li>
+<li><strong>Only in the Text panel</strong>: it's a transcript, not captions yet. Go to <a href="#create-track">fix 2</a>.</li>
 </ul>
-</div>
-<p>These steps use the current Premiere interface. Older tutorials may show Essential Graphics or a Program Monitor CC menu; use the caption track controls and Properties panel in current versions.</p>
+<p>Working in After Effects instead? Use the <a href="after-effects-captions-not-showing.html">After Effects version of this guide</a>.</p>
 
-<figure class="caption-example"><img src="/img/guides/core-missing-captions-map.svg" width="960" height="1080" loading="lazy" alt="A diagnostic map separates no caption track, a blank Program Monitor, missing exported captions and graphics on video tracks"><figcaption>Workflow illustration. Match the symptom to the right stage before changing settings. <a href="/img/guides/core-missing-captions-map.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="identify">Identify the kind of text that is missing</h2>
-<p>Click the affected text item in the Timeline. A native caption clip belongs to a caption track; a Type-tool title, upgraded caption or Captions Gen graphic belongs to a video track. The Text panel's transcript is a third kind of data. Caption export options apply to native caption tracks, so start with the correct branch.</p>
-<p>For an After Effects composition, use <a href="after-effects-captions-not-showing.html">After Effects panel and layer visibility checks</a>. Premiere's caption-track controls do not describe those layers.</p>
-<h2 id="track-visibility">1. Enable the caption track's eye icon</h2>
-<p>Find the caption track above the video tracks in the Timeline. Turn on its eye icon, then park the playhead inside one of its caption clips. If you have several caption tracks, enable the one you want to preview. Expand the track header if the control is hard to see.</p>
-<p>Also confirm that you are looking at the <strong>Program Monitor for the same sequence</strong>, rather than a source clip. Scrub through a few caption clips to see whether the problem affects the whole track or only one caption.</p>
+<h2 id="track-visibility">1. Turn on the caption track</h2>
+<p>Find the caption track at the top of your timeline and make sure its <strong>eye icon</strong> is on. Then move the playhead onto a caption clip. Captions only show while the playhead is over one.</p>
+<p>Have several caption tracks? Turn on the one you want to see. Also check that the preview (the Program Monitor) shows the same sequence you're editing, not a source clip.</p>
 
-<h2 id="create-track">2. Create captions from the transcript</h2>
-<p>Open <kbd>Window &gt; Text</kbd>. Words in the Transcript tab are transcription data, not a visible caption track. In the Captions tab, choose <strong>Create captions from transcript</strong>, select the appropriate format, and create the captions. For ordinary subtitles, the Subtitle format is a useful starting point.</p>
-<p>If there is no transcript yet, transcribe the sequence first. Follow the <a href="how-to-add-captions-in-premiere-pro.html">complete Premiere Pro caption workflow</a> if you need the setup steps.</p>
+<h2 id="create-track">2. Make captions from the transcript</h2>
+<p>A transcript is just text in a panel. It doesn't show on your video until you turn it into captions.</p>
+""" + steps(
+    "Open <kbd>Window &gt; Text</kbd>.",
+    "No transcript yet? Click <strong>Transcribe</strong> first.",
+    "Go to the <strong>Captions</strong> tab and click <strong>Create captions from transcript</strong>.",
+    "Pick a format. <strong>Subtitle</strong> is a good default. Click <strong>Create</strong>.",
+) + """
+<p>New to this? The <a href="how-to-add-captions-in-premiere-pro.html">full Premiere Pro captions guide</a> walks through every step.</p>
 
-<h2 id="appearance">3. Check the caption's timing and appearance</h2>
-<p>Select an affected caption clip and open <kbd>Window &gt; Properties</kbd>. Check the font size, fill color, background, and position: text can be present but hard to see against the footage or positioned outside the frame. Try a readable white fill with a dark background before restoring your preferred style.</p>
-<p>A caption only appears during its clip's duration. Check the in and out points, especially after importing an SRT file or moving the sequence. Use the <a href="fix-caption-timing-premiere-pro.html">caption timing guide</a> for offsets, or the <a href="change-caption-font-premiere-pro.html">caption font guide</a> for styling.</p>
-
-<h2 id="export-captions">4. Choose how captions should leave Premiere</h2>
-<p>Open Export mode and expand <strong>Captions</strong>. The available options depend on the track type and export format:</p>
+<h2 id="appearance">3. Check the timing and the look</h2>
+<p>The caption may be there but impossible to see. Select a caption and open <kbd>Window &gt; Properties</kbd>. Check:</p>
 <ul>
-<li><strong>None</strong> exports the video without captions.</li>
-<li><strong>Burn Captions Into Video</strong> makes text part of the picture. Use this when you want it visible in the video itself.</li>
-<li><strong>Create Sidecar File</strong> saves a separate caption file, such as SRT. The video does not display that text until a platform or player loads the file.</li>
-<li><strong>Embed In Output File</strong>, where supported, stores a selectable caption stream. The player must support and enable it.</li>
+<li><strong>Color:</strong> white text on white footage disappears. Try white text with a dark background.</li>
+<li><strong>Size and position:</strong> tiny text, or text pushed outside the frame, looks missing.</li>
+<li><strong>Timing:</strong> a caption only shows during its clip. After importing an SRT file or moving footage, captions can end up at the wrong time.</li>
 </ul>
-<p>If the Captions section is disabled, check whether the source sequence actually contains a caption track. See <a href="premiere-pro-captions-not-exporting.html">captions missing after export</a> for the delivery checks.</p>
+<p>More help: <a href="fix-caption-timing-premiere-pro.html">fix caption timing</a> or <a href="change-caption-font-premiere-pro.html">change the caption font</a>.</p>
 
-<h2 id="player">5. Check the file you are playing</h2>
-<p>For a sidecar export, upload or load the caption file alongside the video. For embedded closed captions, enable captions in a compatible player. Opening only the MP4 does not load a separate SRT automatically in every player.</p>
-<p>To isolate the problem, export a short section with captions burned in. If that file displays the text, return to the sidecar or embedded delivery settings rather than changing the caption wording.</p>
+<h2 id="export-captions">4. Captions not showing after export</h2>
+<p>When you export, open the <strong>Captions</strong> section. The choice decides whether people see the text:</p>
+<table>
+<thead><tr><th scope="col">Setting</th><th scope="col">What you get</th></tr></thead>
+<tbody>
+<tr><th scope="row">None</th><td>A video with no captions.</td></tr>
+<tr><th scope="row">Burn Captions Into Video</th><td>Text is part of the picture. Everyone sees it, everywhere. Pick this if you're unsure.</td></tr>
+<tr><th scope="row">Create Sidecar File</th><td>A separate caption file (like SRT). The video shows no text until a player or platform loads that file.</td></tr>
+<tr><th scope="row">Embed In Output File</th><td>Captions viewers can switch on and off, if the format and the player support it.</td></tr>
+</tbody></table>
+<p>Is the Captions section greyed out? Then the sequence probably has no caption track. See <a href="premiere-pro-captions-not-exporting.html">captions missing after export</a>.</p>
 
-<h2 id="graphics">What if the text is a graphic rather than a caption?</h2>
-<p>Text made with the Type tool, upgraded captions, and Captions Gen output lives on video tracks as graphics. Check the video track's output, the graphic clip's duration and appearance, and any layers covering it. The caption export options do not turn those graphics on or off.</p>
+<h2 id="player">5. Check the video player</h2>
+<p>Sometimes the file is fine and the player just isn't showing captions.</p>
+<ul>
+<li><strong>Sidecar file:</strong> load or upload the SRT together with the video. Most players don't find it on their own.</li>
+<li><strong>Embedded captions:</strong> turn captions on in the player, and use a player that supports them.</li>
+</ul>
+""" + tip("Export a 10-second test with captions burned in. If you see the text there, your captions are fine and the problem is only the export setting or the player.") + """
 
-<h2 id="isolate">Isolate one caption before rebuilding the track</h2>
-<ol>
-<li>Save a project or sequence copy. Choose one caption whose text and timing you can recognize.</li>
-<li>Put the playhead inside that caption and confirm the open sequence matches the Program Monitor. Make the intended track visible.</li>
-<li>Temporarily use an ordinary readable size, white fill, dark background and an in-frame position. If it appears, restore the design one setting at a time.</li>
-<li>Export a short sample with the intended delivery option. Check that exact new file, rather than an older export in the same folder.</li>
-</ol>
-<p>This separates a styling problem from a missing track or delivery problem without discarding corrected words. If only an imported SRT is offset, use the <a href="import-srt-premiere-pro.html">import guide</a> and <a href="fix-caption-timing-premiere-pro.html">timing checks</a> before recreating it.</p>
-<h2>Still missing?</h2>
-<p>Test a new short sequence with one fresh Subtitle caption and default styling. If that works, compare its track, timing, and export settings with the affected sequence. Save a copy of the project before resetting settings or rebuilding a track.</p>
+<h2 id="graphics">What if the text is a graphic?</h2>
+<p>Text from the Type tool, upgraded captions and Captions Gen captions are graphics on a video track. The caption settings above don't affect them. Instead, check that the video track is turned on, the clip is long enough, and nothing on a higher track covers it.</p>
+
+<h2 id="isolate">Still stuck? Test one caption</h2>
+""" + steps(
+    "Save a copy of your project.",
+    "Pick one caption you can recognize and put the playhead on it.",
+    "Give it plain styling: normal size, white text, dark background, centered in the frame. If it appears, the old style was the problem. Add your style back one setting at a time.",
+    "Export a short test and open that new file, not an older export with the same name.",
+) + """
+<p>This finds the problem without throwing away your corrected words. If an imported SRT file is only out of sync, use the <a href="import-srt-premiere-pro.html">SRT import guide</a> instead of starting over.</p>
+
+<h2>Last resort</h2>
+<p>Make a new short sequence with one fresh caption in the default style. If that one works, compare its track, timing and export settings with your problem sequence. Save a copy before you reset anything.</p>
 <p class="sources">References: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/translate-captions.html">caption track visibility controls</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html">caption creation workflow</a>, and <a href="https://helpx.adobe.com/ca/premiere/desktop/render-and-export/export-files/overview-of-export-settings.html">caption export options</a>.</p>
 """,
 image='/img/guides/core-missing-captions-map.svg',
