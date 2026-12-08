@@ -138,75 +138,81 @@ body=quick(
 """)
 
 P["premiere-pro-caption-presets"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="Premiere Pro Caption Presets: Save, Apply and Share Styles",
 desc="Save and apply Premiere Pro Track Styles, reuse caption creation settings, and share Captions Gen designs as .cgpreset files. Illustrated steps and checks.",
 h1="Save, apply and share Premiere Pro caption presets",
 rel=["change-caption-font-premiere-pro","animated-captions-premiere-pro","best-fonts-for-captions"],
-body="""
-<p><strong>To save the look of native captions in Premiere Pro, create a Track Style in Properties.</strong> The Caption preset in Create captions controls how the transcript becomes caption clips. A Captions Gen preset saves a plugin design, including animation. Choose the type that matches what you want to reuse.</p>
-
-<h2 id="preset-types">Which kind of caption preset do you need?</h2>
-<div class="ptable-wrap">
-<table class="ptable">
-<thead><tr><th>Preset or style</th><th>What it controls</th><th>Where you use it</th></tr></thead>
+body=quick(
+    "To save a caption style in Premiere Pro, select a caption, open <kbd>Window &gt; Properties</kbd>, set the look, then click the <strong>plus (+)</strong> next to <strong>Track style</strong> and choose <strong>Create style</strong>. That saved Track Style is your caption preset: apply it to any caption track.",
+    "Save it to <strong>Local styles</strong> to reuse it in other projects on your computer.",
+    "Change the style later with <strong>Redefine Style</strong>, and every linked caption updates.",
+    "Track Styles don't animate. For word highlights, use an <a href=\"#animated-presets\">animated caption preset</a>.",
+) + """
+<h2 id="preset-types">Three things called "caption presets"</h2>
+<p>Premiere uses the word preset for different things. Pick the one you mean:</p>
+<table>
+<thead><tr><th>What</th><th>What it saves</th><th>Where</th></tr></thead>
 <tbody>
-<tr><td>Create captions preset</td><td>Caption creation settings such as format, line length, duration and number of lines</td><td>Premiere's Create captions dialog, when making a native caption track</td></tr>
-<tr><td>Adobe Track Style</td><td>The appearance of native captions, such as font, fill, stroke and background</td><td>Properties and the Track style menu</td></tr>
-<tr><td>Captions Gen preset</td><td>The plugin's caption design, including its highlight and animation settings</td><td>The Captions Gen panel; saved designs can be shared as .cgpreset files</td></tr>
+<tr><td><strong>Track Style</strong></td><td>The look: font, color, outline, background</td><td>Properties panel</td></tr>
+<tr><td><strong>Create captions preset</strong></td><td>How captions are cut: line length, lines, duration</td><td>The Create captions window</td></tr>
+<tr><td><strong>Captions Gen preset</strong></td><td>A full animated design, with the word highlight</td><td>The Captions Gen panel</td></tr>
 </tbody>
 </table>
-</div>
-<p>These are different workflows. A native Track Style does not generate speech timing or a moving word highlight. A Captions Gen preset does not turn its graphics into native subtitle tracks.</p>
-<figure class="caption-example"><img src="/img/guides/presets-workflow.svg" width="960" height="1080" loading="lazy" alt="Three preset workflows: caption creation settings, Adobe Track Styles for native caption appearance, and Captions Gen presets for animated graphics"><figcaption>Workflow illustration. Choose the preset type before saving or sharing it. <a href="/img/guides/presets-workflow.svg">Open full-size diagram</a>.</figcaption></figure>
+<p>Most people searching "save caption style" want the first one. That's next.</p>
+<figure class="caption-example"><img src="/img/guides/presets-workflow.svg" width="960" height="1080" loading="lazy" alt="Three preset workflows: caption creation settings, Adobe Track Styles for native caption appearance, and Captions Gen presets for animated graphics"><figcaption>Three kinds of preset, three places in Premiere.</figcaption></figure>
 
-<h2 id="creation-preset">Set up captions in Create captions</h2>
-<p>Use this part of the workflow when you are turning a reviewed transcript into a native caption track.</p>
-<ol>
-<li>Open the Text panel and choose <strong>Captions &gt; Create captions from transcript</strong>. If you need the transcription steps, start with the <a href="how-to-add-captions-in-premiere-pro.html">native Premiere captions guide</a>.</li>
-<li>Choose an available <strong>Caption preset</strong>, then check Format, line length, duration, gap and Lines for this edit. Subtitle is a useful starting format for ordinary subtitle delivery; follow the delivery specification for broadcast formats.</li>
-<li>Choose an available caption style in the <strong>Style</strong> field if you already have one. Create the captions, then review line breaks and timing against the audio.</li>
-</ol>
-<p>For a short vertical video, try shorter lines and check them on a phone. A wide interview can need a different layout. There is no line-length preset that suits every font, frame size and speaking pace.</p>
+<h2 id="save-track-style">How to save a caption style (Track Style)</h2>
+""" + steps(
+    "Select one caption on the timeline and open <kbd>Window &gt; Properties</kbd>.",
+    "Set the font, size, color, outline and background. Need help with fonts? See the <a href=\"change-caption-font-premiere-pro.html\">caption font guide</a>.",
+    "Click the <strong>plus (+)</strong> next to the <strong>Track style</strong> menu and choose <strong>Create style</strong>. Give it a name you'll recognize later.",
+    "Pick where to save it: <strong>Project</strong> (this project only) or <strong>Local styles</strong> (every project on this computer).",
+    "Choose the style in the <strong>Track style</strong> menu to apply it to the whole caption track.",
+) + """
+<p>Older tutorials show the Essential Graphics panel. In current Premiere, these controls are in Properties.</p>
 
-<h2 id="save-track-style">Save a native caption Track Style</h2>
-<ol>
-<li>Select a native caption clip on the timeline and open <strong>Window &gt; Properties</strong>.</li>
-<li>Set its font and appearance. Start with readable text, then adjust fill, stroke, shadow or background as needed. See the <a href="change-caption-font-premiere-pro.html">caption font guide</a> for appearance checks.</li>
-<li>Use the <strong>plus control</strong> beside the Track style menu and choose <strong>Create style</strong>. Give the style a name you will recognize in another edit.</li>
-<li>Save to the <strong>Project</strong> to create a style item there, or to <strong>Local styles</strong> for reuse through the style browser in other projects on that computer.</li>
-<li>Choose the style from the Track style menu for the intended caption track. Check a few captions, including a long line, before applying the same look throughout your delivery.</li>
-</ol>
-<p>Adobe's current instructions describe these <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-styles-for-captions.html">caption style controls and save locations</a>. Older tutorials may show Essential Graphics; these steps use Properties.</p>
+<h2 id="update-track-style">Change the style for every caption</h2>
+<p>Edit one caption and only that caption changes. To change them all:</p>
+""" + steps(
+    "Select a caption that uses the style and make your change.",
+    "Click <strong>Redefine Style</strong> next to the style menu.",
+    "Read the window: you can apply the change to the track or overwrite the saved style. Pick the one you want.",
+) + """
 
-<h2 id="update-track-style">Change all linked captions with Redefine Style</h2>
-<p>Editing one caption's appearance can leave you with a local change. To update a saved style, select a caption using it, make the change and choose <strong>Redefine Style</strong> beside the style menu. Read the dialog: for captions, Premiere offers a choice between applying the change across the track and overwriting the saved style.</p>
-<p>Check that you chose the intended track and style before confirming. Adobe documents the distinction in its <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/redefine-linked-and-track-styles.html">Redefine Style instructions</a>.</p>
+<h2 id="creation-preset">Set line length and caption length</h2>
+<p>How long each caption is gets decided when you create the captions, not in the style.</p>
+""" + steps(
+    "In the Text panel, choose <strong>Captions &gt; Create captions from transcript</strong>. New to this? Start with <a href=\"how-to-add-captions-in-premiere-pro.html\">how to add captions</a>.",
+    "Pick a <strong>Caption preset</strong>, then check line length, duration, gap and number of lines.",
+    "In the <strong>Style</strong> field, choose your saved Track Style so new captions get your look right away.",
+) + tip("Vertical video for TikTok or Reels? Use shorter lines and check them on a phone.") + """
 
-<h2 id="share-native-style">Reuse or share a native caption style</h2>
-<p>For another project on the same computer, save the style to Local styles and choose it through the style browser. For a project handoff, save the Track Style to the Project and keep a short sample caption in the project so the recipient can see the intended result. A reusable project template can carry that setup into later edits.</p>
-<p>The recipient still needs the font. Check the project on the receiving computer before treating the handoff as complete. Exporting captions as SRT is a different task: it delivers subtitle text and timing, not your complete Premiere design. Use the <a href="import-srt-premiere-pro.html">SRT workflow</a> for that delivery.</p>
-
-<h2 id="animated-presets">Save and share an animated Captions Gen preset</h2>
-<p>I make Captions Gen. The <a href="/product.html">current 1.1.9 Windows release</a> has 18 built-in designs for editable animated captions. In Premiere, it places Motion Graphics clips on video tracks. It currently has no watermark or transcription time cap; Adobe Premiere Pro is a separate paid application.</p>
-<ol>
-<li>In Captions Gen, choose a built-in look and adjust it in <strong>Customize</strong>.</li>
-<li>Open <strong>Save preset</strong> beside the preview, choose <strong>Save as preset</strong> or <strong>Save as new preset</strong>, and give the design a name. It appears under <strong>Your presets</strong>.</li>
-<li>To share a saved design, open that preset's <strong>⋯</strong> menu and choose <strong>Export</strong>. Save the <strong>.cgpreset</strong> file.</li>
-<li>On the receiving installation, choose <strong>Import</strong> under Your presets and select the file. Check the font and preview, then generate and review a short captioned sample.</li>
-</ol>
-<p>A .cgpreset file contains design settings and font identity, not a transcript or font files. It is for Captions Gen; importing it as a native Adobe Track Style or SRT will not work. Installing the required font and checking its license is part of sharing your design.</p>
-<p>Use <strong>Apply style</strong> to change the look of captions already placed by the plugin. After changing caption text, use <strong>Update animation</strong> where offered and review word timing. If you already have native captions and want to animate them manually, follow <a href="premiere-pro-captions-to-graphics.html">converting captions to graphics</a>.</p>
-
-<h2 id="preset-problems">If the saved look does not appear</h2>
+<h2 id="share-native-style">Copy or export a caption style</h2>
 <ul>
-<li><strong>Only one caption changed:</strong> check the track's selected Track Style and whether you changed one caption locally. Use Redefine Style when the change should reach the track or saved style.</li>
-<li><strong>The style is missing in a new project:</strong> check whether you saved it only to the original Project. Use Local styles for reuse on the same computer, or carry the project style with the handoff.</li>
-<li><strong>The font looks different:</strong> check that the receiving computer has the intended font and weight installed.</li>
-<li><strong>A preset has no moving highlight:</strong> a native caption Track Style stores appearance. Use timed graphics for a highlight that follows speech within a line, or use native Single Word captions when one word at a time is enough.</li>
+<li><strong>Another project on your computer:</strong> save the style to Local styles and pick it from the style browser.</li>
+<li><strong>Another editor:</strong> save the style to the Project and send the project. They also need the same font installed.</li>
+<li><strong>An SRT file is not a style.</strong> It only holds text and timing, not your look. See <a href=\"import-srt-premiere-pro.html\">SRT files in Premiere</a>.</li>
 </ul>
-<p>Try the <a href="/\u0023custom">browser caption designer</a> for a sample of Captions Gen's styles, or check the <a href="free-caption-plugin-premiere-pro.html">free plugin guide</a> for supported versions and installation. The browser preview uses sample text; it does not transcribe your footage.</p>
-<p class="sources">References checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html">Create captions settings</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/apply-linked-and-track-styles.html">applying Linked and Track Styles</a>, and <a href="/product.html">Captions Gen product facts</a>.</p>
+
+<h2 id="animated-presets">Animated caption presets</h2>
+<p>Track Styles can't animate words. For captions where each word lights up as it's spoken, I make <a href="/product.html">Captions Gen</a>, a free Premiere panel for Windows with 18 animated presets. You can save your own:</p>
+""" + steps(
+    "Pick a look and change it in <strong>Customize</strong>.",
+    "Click <strong>Save preset</strong> and give it a name. It shows under <strong>Your presets</strong>.",
+    "To share it, open the preset's <strong>⋯</strong> menu and choose <strong>Export</strong>. You get a <code>.cgpreset</code> file.",
+    "The other person clicks <strong>Import</strong> under Your presets and picks the file.",
+) + more("What's inside a .cgpreset file?", """<p>The design settings and the font's name. Not the transcript and not the font file itself, so the other computer needs the same font installed. It only works in Captions Gen: Premiere can't open it as a Track Style or SRT.</p><p>To change captions the panel already placed, use <strong>Apply style</strong>. Already have normal Premiere captions you want to animate by hand? See <a href="premiere-pro-captions-to-graphics.html">converting captions to graphics</a>.</p>""") + """
+
+<h2 id="preset-problems">The saved style doesn't show up</h2>
+<ul>
+<li><strong>Only one caption changed:</strong> you edited that caption alone. Use Redefine Style.</li>
+<li><strong>Style missing in a new project:</strong> you saved it to the old Project only. Save it to Local styles.</li>
+<li><strong>Font looks different on another computer:</strong> that computer doesn't have the font, or the same weight.</li>
+<li><strong>No moving highlight:</strong> Track Styles don't animate. Use <a href="word-by-word-captions-premiere-pro.html">Single Word captions</a> or an animated preset.</li>
+</ul>
+<p>Want to see the animated looks first? Try the <a href="/#custom">caption designer</a> in your browser.</p>
+<p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-styles-for-captions.html">caption styles</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/redefine-linked-and-track-styles.html">Redefine Style</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html">Create captions settings</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/apply-linked-and-track-styles.html">applying Track Styles</a>, and <a href="/product.html">Captions Gen features</a>.</p>
 """)
 
 P["premiere-pro-captions-to-graphics"] = dict(
@@ -272,39 +278,63 @@ body=quick(
 """)
 
 P["premiere-pro-captions-not-exporting"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="Premiere Pro Captions Not Exporting: Settings to Check",
 desc="Diagnose missing Premiere captions by output type: burned-in text, SRT sidecar, embedded captions or graphics. Check tracks, export range and the actual file.",
 h1="Premiere Pro captions not exporting",
 rel=["premiere-pro-captions-not-showing","burn-in-captions-premiere-pro","closed-captions-premiere-pro"],
-body="""
-<p><strong>If native captions are missing from the exported picture, open Export &gt; Captions and check Export Options.</strong> Choose Burn Captions Into Video for visible words in the picture. A sidecar or embedded stream needs a compatible receiving workflow. For graphics on video tracks, check their video output instead of native caption export settings.</p>
-<h2 id="identify-delivery">First identify what is missing</h2>
-<p>Compare the request with the files you actually exported. An MP4 plus an SRT can be a correct sidecar delivery even when opening only the MP4 shows no words. Conversely, text visible in a video does not prove that a required selectable caption stream exists.</p>
-<figure class="caption-example"><img src="/img/guides/native-caption-export-check.svg" width="960" height="1000" loading="lazy" alt="Check native burn-in settings, a separate sidecar or supported embedded stream, and video-track output for graphics"/><figcaption>Diagnostic illustration. Start with the intended output rather than changing every setting at once. <a href="/img/guides/native-caption-export-check.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="burn-in-missing">Native text should be visible in the video</h2>
-<ol>
-<li>Open the same sequence that contains the caption track. Park the playhead over a caption and confirm it is visible in the Program Monitor.</li>
-<li>Check the track's output and the caption clip's time range. Enable only the caption tracks intended for this picture version.</li>
-<li>In Export, expand Captions and choose Burn Captions Into Video. Review the listed caption tracks and export range.</li>
-<li>Export a short passage to a new, clearly named file. Open that new file, rather than an older export cached in a player.</li>
-</ol>
-<p>If captions are missing in the preview too, first use the <a href="premiere-pro-captions-not-showing.html">preview visibility guide</a>. Export settings cannot reveal a caption outside its clip duration or repair text placed outside the frame.</p>
-<h2 id="sidecar-missing">A sidecar exported, but the player shows nothing</h2>
-<p>Find the actual caption file and confirm that its language and timing match this video. Load it explicitly in a compatible player or upload it using the destination's caption-file controls. A separate SRT does not become pixels in an MP4 just because the files share a folder.</p>
-<p>If you want a video that always carries the visual treatment, make a separate burned-in version. Keep the clean video and sidecar when the delivery also requires selectable subtitles. The <a href="import-srt-premiere-pro.html">SRT guide</a> covers import, encoding and offsets.</p>
-<h2 id="embedded-missing">Embedded captions are absent or unavailable</h2>
-<p>The caption format and output container determine which embedded options appear. Check both against the recipient's specification. Then test the output in a player that supports the embedded caption stream and enable captions there.</p>
-<p>Do not assume every MP4 export supports the requested broadcast caption format. Adobe documents specific container and caption combinations. For CEA-608, CEA-708 and required channel/service choices, follow the <a href="closed-captions-premiere-pro.html">closed-caption checklist</a>.</p>
-<h2 id="graphics-missing">Animated graphics are missing</h2>
-<p>Captions Gen output, Type-tool titles and upgraded captions live on video tracks. Their visibility depends on the graphic clip, its layers and the video track. Keep them inside the export range and check for an opaque layer above them. The native Captions section does not control those graphics.</p>
-<p>If you can see the design in the sequence but not in a short export, check the selected source sequence, range and graphic visibility before changing transcription settings. A new transcript cannot repair a disabled video track.</p>
-<h2 id="queue-range">Check queued jobs and the export range</h2>
-<p>When using Media Encoder, inspect that queued job's settings and source. Do not assume a previously queued job adopts every later edit. Use a newly queued short sample after changing the sequence or caption options.</p>
-<p>Test the opening, a middle section and the ending of the final delivery. Verify the intended language track, visible text and sidecar separately. A successful short test narrows the problem; it does not certify every later caption or another output preset.</p>
-<h2 id="still-images">Export Frame is a separate case</h2>
-<p>A still image exported from the Program Monitor is different from exporting the sequence video. Adobe lists a caption-in-Export-Frame issue for Premiere 25.6.1 and gives upgrading the affected caption to a graphic as a workaround. Do not treat that version-specific still-image note as the diagnosis for all missing video captions. Preserve native captions before any conversion.</p>
-<p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-caption-tracks.html">caption export options</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/supported-file-formats-for-captions.html">supported caption containers</a>, <a href="https://helpx.adobe.com/premiere/desktop/troubleshooting/limitations-and-known-issues/known-and-fixed-issues.html">version-specific Export Frame issue</a>, and <a href="/product.html">plugin output limits</a>.</p>
+body=quick(
+    "Captions not exporting? In the Export window, open <strong>Captions</strong> and set <strong>Export Options</strong> to <strong>Burn Captions Into Video</strong>. That puts the words into the picture, so every player shows them.",
+    "Exported an SRT or \"sidecar\" file? The MP4 alone shows no text. Load the SRT in your player or upload it with the video.",
+    "Captions missing in the preview too? Fix that first: <a href=\"premiere-pro-captions-not-showing.html\">captions not showing</a>.",
+    "Animated captions on a video track (like Captions Gen)? The Captions setting doesn't touch them. <a href=\"#graphics-missing\">Check the video track</a>.",
+) + """
+<h2 id="identify-delivery">First: how should the captions come out?</h2>
+<p>Premiere can export captions three ways. Each one fails differently:</p>
+<ul>
+<li><strong>Burned in:</strong> the words are part of the picture. Everyone sees them. Best for social media.</li>
+<li><strong>Separate file (SRT):</strong> a small text file next to your video. Viewers can turn it on or off. YouTube and many players use this.</li>
+<li><strong>Embedded:</strong> captions stored inside the video file. Only some formats and players support this.</li>
+</ul>
+<p>An MP4 with an SRT next to it can be exactly right, even though opening the MP4 alone shows no words.</p>
+<figure class="caption-example"><img src="/img/guides/native-caption-export-check.svg" width="960" height="1000" loading="lazy" alt="Check native burn-in settings, a separate sidecar or supported embedded stream, and video-track output for graphics"/><figcaption>Find out which way your captions should leave Premiere, then check that one.</figcaption></figure>
+
+<h2 id="burn-in-missing">Subtitles not showing in the exported video</h2>
+""" + steps(
+    "Open the sequence with the captions. Put the playhead on a caption and check you can see it in the Program Monitor.",
+    "Make sure the caption track is turned on (eye icon) and the captions are inside the part you export.",
+    "In Export, open <strong>Captions</strong> and choose <strong>Burn Captions Into Video</strong>.",
+    "Export a short 10-second test to a <strong>new file name</strong>, and open that new file.",
+) + tip("Opening an old file by mistake is a common cause. A new name rules it out.") + """
+
+<h2 id="sidecar-missing">The SRT exported, but the player shows nothing</h2>
+<p>An SRT file doesn't change the video. Your player has to load it:</p>
+<ul>
+<li>In a video player, open the subtitle menu and pick the SRT file.</li>
+<li>On YouTube or another site, upload the SRT in its captions or subtitles section.</li>
+<li>Want the words always visible? Export a second, burned-in version.</li>
+</ul>
+<p>Timing off or strange characters? See <a href="import-srt-premiere-pro.html">SRT files in Premiere</a>.</p>
+
+<h2 id="embedded-missing">Embedded captions are missing</h2>
+<p>Which embedded options you see depends on the caption format and the video format. Not every MP4 export supports every caption type. Check what the client or TV station asked for, then test in a player that shows embedded captions and turn captions on there.</p>
+""" + more("Broadcast captions (CEA-608, CEA-708)", """<p>Broadcast captions need specific formats, containers, channels and services. Follow the <a href="closed-captions-premiere-pro.html">closed captions checklist</a> and the recipient's spec sheet.</p>""") + """
+
+<h2 id="graphics-missing">Animated captions are missing</h2>
+<p>Captions from Captions Gen, text from the Type tool and converted captions live on <strong>video tracks</strong>. The Captions export setting doesn't control them. Check that:</p>
+<ul>
+<li>the video track is turned on,</li>
+<li>the captions are inside the export range,</li>
+<li>no other video or graphic covers them on a track above.</li>
+</ul>
+<p>A new transcript won't fix a hidden video track, so check these first.</p>
+
+<h2 id="queue-range">Using Media Encoder?</h2>
+<p>A job you queued earlier keeps its old settings. After changing captions or export options, queue a <strong>new</strong> short test. When it works, check the start, the middle and the end of the full export.</p>
+
+<h2 id="still-images">Exporting a still frame</h2>
+<p>Exporting one frame from the Program Monitor is a different feature. Premiere 25.6.1 has a known issue where captions don't show in Export Frame. Adobe's workaround is to upgrade that caption to a graphic. Keep a copy of your normal captions before you do.</p>
+<p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-caption-tracks.html">caption export options</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/supported-file-formats-for-captions.html">supported caption formats</a>, <a href="https://helpx.adobe.com/premiere/desktop/troubleshooting/limitations-and-known-issues/known-and-fixed-issues.html">known issues</a>, and <a href="/product.html">Captions Gen output</a>.</p>
 """)
 
 P["premiere-pro-captions-language"] = dict(

@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Generate auto captions in Premiere Pro, then check them", "description": "Use Speech to Text for Premiere Pro auto captions. Check the audio source, transcript, caption track and export, and fix recognition mistakes before delivery.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-11-09", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/auto-captions-premiere-pro.html", "image": "https://captionsgen.com/img/guides/core-auto-caption-gates.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Generate auto captions in Premiere Pro, then check them", "item": "https://captionsgen.com/blog/auto-captions-premiere-pro.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Generate auto captions in Premiere Pro, then check them", "description": "Use Speech to Text for Premiere Pro auto captions. Check the audio source, transcript, caption track and export, and fix recognition mistakes before delivery.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/auto-captions-premiere-pro.html", "image": "https://captionsgen.com/img/guides/core-auto-caption-gates.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Generate auto captions in Premiere Pro, then check them", "item": "https://captionsgen.com/blog/auto-captions-premiere-pro.html"}]}]</script>
 <style>
   :root { --bg:#070708; --card:#151517; --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.14);
     --text:#f4f4f5; --muted:#8e8e93; --muted2:#b5b5ba; --blue:#0a84ff; --blue2:#3395ff; --yellow:#ffeb3b;
@@ -281,62 +281,62 @@
   </div>
 </div></nav>
 <main id="guide-content" tabindex="-1"><article><div class="col has-toc">
-<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#prepare">Prepare one representative dialogue sample</a></li><li><a href="#generate">Generate auto captions in four steps</a></li><li><a href="#accuracy">Improve automatic caption accuracy</a></li><li><a href="#review-pass">Review words and timing as separate passes</a></li><li><a href="#troubleshoot">Why did auto captions produce no visible text?</a></li><li><a href="#single-word">Auto captions one word at a time</a></li><li><a href="#revisions">What should you do after a late video edit?</a></li><li><a href="#graphics">When an animated caption plugin helps</a></li></ol></aside></div>
+<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#prepare">Before you start</a></li><li><a href="#generate">How to auto generate captions in Premiere Pro</a></li><li><a href="#accuracy">Get more accurate captions</a></li><li><a href="#review-pass">Check in two passes</a></li><li><a href="#troubleshoot">Auto captions made, but no text on the video?</a></li><li><a href="#single-word">One word at a time</a></li><li><a href="#revisions">Changed the edit after captioning?</a></li><li><a href="#graphics">When a caption plugin helps</a></li></ol></aside></div>
 <script>(function(){function f(){var l=[].slice.call(document.querySelectorAll('.toc-side a')),i=0;
 l.forEach(function(a,k){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<140)i=k});
 l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
 addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();</script>
 <p class="breadcrumbs"><a href="https://captionsgen.com/">Home</a> / <a href="https://captionsgen.com/blog/">Caption guides</a><span class="here"> / Generate auto captions in Premiere Pro, then check them</span></p>
 <h1>Generate auto captions in Premiere Pro, then check them</h1>
-<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-11-09">9 November 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
+<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-12-08">8 December 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
 <p class="app-guide"><strong>Premiere Pro guide.</strong> Using After Effects? <a href="how-to-add-captions-in-after-effects.html">Install its panel and create your first captions</a>.</p>
+<div class="quick"><p class="t">Quick answer</p><p class="a">Yes, Premiere Pro has auto captions, made in two steps. First <strong>Speech to Text</strong> writes a transcript. Then <strong>Create captions from transcript</strong> turns it into timed captions on your video. Both are built into Premiere and free to use.</p><ul><li>A transcript alone shows nothing on the video. You have to create the captions too.</li><li>Always read the result before you export. Names and numbers are often wrong.</li></ul></div>
+<figure class="caption-example"><a class="diagram-link" href="/img/guides/core-auto-caption-gates.svg"><img src="/img/guides/core-auto-caption-gates.svg" width="960" height="1080" loading="lazy" alt="Four checkpoints for automatic captions: audible speech, transcript text, timed caption clips and the exported result"></a><figcaption>Four checkpoints. If something goes wrong, stop at the first one that fails. <a href="/img/guides/core-auto-caption-gates.svg">Open full-size diagram</a>.</figcaption></figure>
 
-<p>Premiere Pro makes auto captions in two stages: <strong>Speech to Text creates a transcript, then Create captions turns that transcript into timed subtitles</strong>. Automatic transcription is included with Premiere. Creating the transcript does not place visible text on the video by itself.</p>
-<p class="cta-line">For karaoke highlights and animated graphics, <a href="https://captionsgen.com/">Captions Gen</a> offers another workflow on Premiere Pro 25.6 or newer for supported 64-bit Windows. It transcribes locally on the CPU and creates editable Motion Graphics clips. The plugin is free without a watermark or time limit; the download needs an email address, with no payment card.</p>
-
-<figure class="caption-example"><a class="diagram-link" href="/img/guides/core-auto-caption-gates.svg"><img src="/img/guides/core-auto-caption-gates.svg" width="960" height="1080" loading="lazy" alt="Four checkpoints for automatic captions: audible speech, transcript text, timed caption clips and the exported result"></a><figcaption>Workflow illustration. Stop at the first failed checkpoint instead of retranscribing a working caption track. <a href="/img/guides/core-auto-caption-gates.svg">Open full-size diagram</a>.</figcaption></figure>
-<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#prepare">Prepare one representative dialogue sample</a></li><li><a href="#generate">Generate auto captions in four steps</a></li><li><a href="#accuracy">Improve automatic caption accuracy</a></li><li><a href="#review-pass">Review words and timing as separate passes</a></li><li><a href="#troubleshoot">Why did auto captions produce no visible text?</a></li><li><a href="#single-word">Auto captions one word at a time</a></li><li><a href="#revisions">What should you do after a late video edit?</a></li><li><a href="#graphics">When an animated caption plugin helps</a></li></ol></details>
-<h2 id="prepare">Prepare one representative dialogue sample</h2>
-<p>Automatic captions still need an editorial pass. Start with a section containing the speakers, names and audio conditions in your actual edit. Listen to it before transcription: the recognizer needs speech in the audio source you choose, even when the waveform or file name looks correct.</p>
-<p>Finish major picture cuts before correcting every caption boundary. If you change the edit later, review the captions around those cuts again. For a full first-time setup and delivery choices, use the <a href="how-to-add-captions-in-premiere-pro.html">native caption tutorial</a>; this page focuses on the automatic pipeline and checking its output.</p>
-<h2 id="generate">Generate auto captions in four steps</h2>
-<ol>
-<li><strong>Transcribe the sequence.</strong> Open <kbd>Window &gt; Text</kbd>, go to Transcript, and transcribe if no transcript exists yet. Choose the spoken language and the dialogue audio. Download the language pack if Premiere asks for it.</li>
-<li><strong>Create the caption track.</strong> Go to Captions and select <strong>Create captions from transcript</strong>. Pick Subtitle for ordinary subtitles, set the line length and timing preferences, and create the captions.</li>
-<li><strong>Proofread and style.</strong> Check names, numbers, and punctuation. Select a caption clip and use <kbd>Window &gt; Properties</kbd> to style it; save a Track Style for a consistent appearance.</li>
-<li><strong>Choose the export.</strong> In Export &gt; Captions, burn the text into the video or create a separate caption file. Leaving the option on None produces video without the caption track.</li>
-</ol>
-<p>For a slower walkthrough with styling and delivery choices, follow <a href="how-to-add-captions-in-premiere-pro.html">how to add captions in Premiere Pro</a>.</p>
-
-<h2 id="accuracy">Improve automatic caption accuracy</h2>
-<p>Use the cleanest dialogue available. If your project separates speech from music, select the dialogue source instead of relying on a busy mix. Choose the correct spoken language, then review words the model may not recognize, such as people's names and product names.</p>
-<p>Fixing the transcript before creating captions reduces repeated corrections. Still play through the generated caption track: accurate words can have awkward line breaks or timing after an edit. See <a href="fix-caption-timing-premiere-pro.html">how to adjust caption timing</a>.</p>
-
-<h2 id="review-pass">Review words and timing as separate passes</h2>
-<ol>
-<li>Read the transcript while listening. Correct names, numbers, specialist terms and speaker mistakes before creating captions.</li>
-<li>Create the caption track, then play it at normal speed. Check whether each phrase enters with the speech, stays long enough to read and breaks in a sensible place.</li>
-<li>View the result at the final aspect ratio and a realistic viewing size. Adjust styling if text covers a face or disappears against bright footage.</li>
-<li>Export a short sample using the intended caption delivery setting. A working transcript and Program Monitor preview do not prove that a sidecar was included in an upload.</li>
-</ol>
-<p>Changing the font will not repair a recognition mistake, and retranscribing will not fix an export left on None. The diagnostic below keeps those jobs separate.</p>
-<h2 id="troubleshoot">Why did auto captions produce no visible text?</h2>
+<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#prepare">Before you start</a></li><li><a href="#generate">How to auto generate captions in Premiere Pro</a></li><li><a href="#accuracy">Get more accurate captions</a></li><li><a href="#review-pass">Check in two passes</a></li><li><a href="#troubleshoot">Auto captions made, but no text on the video?</a></li><li><a href="#single-word">One word at a time</a></li><li><a href="#revisions">Changed the edit after captioning?</a></li><li><a href="#graphics">When a caption plugin helps</a></li></ol></details>
+<h2 id="prepare">Before you start</h2>
 <ul>
-<li><strong>The transcript exists but no caption clips appear:</strong> create captions from the transcript.</li>
-<li><strong>The caption clips exist but the preview is blank:</strong> enable the caption track's eye icon and check the playhead position.</li>
-<li><strong>The preview works but the export is blank:</strong> check Export &gt; Captions instead of transcribing again.</li>
-<li><strong>Transcription is unavailable or fails:</strong> check the selected audio, language pack, and <a href="premiere-pro-speech-to-text-not-working.html">Speech to Text troubleshooting steps</a>.</li>
+<li><strong>Finish your edit first.</strong> Cutting later means checking the captions around every cut again.</li>
+<li><strong>Listen to the audio.</strong> Premiere can only caption speech it can hear in the track you pick.</li>
+<li><strong>Test a short part</strong> with your speakers and names before you caption the whole video.</li>
 </ul>
-<p>The <a href="premiere-pro-captions-not-showing.html">missing-caption checklist</a> separates preview problems from export problems.</p>
+<p>First time making captions? The <a href="how-to-add-captions-in-premiere-pro.html">step-by-step captions guide</a> goes slower and covers styling and export choices.</p>
 
-<h2 id="single-word">Auto captions one word at a time</h2>
-<p>In current versions, expand Captioning Preferences in the Create Captions dialog and select <strong>Layout &gt; Single Word</strong>. If your version lacks that option, check its available layouts. The <a href="word-by-word-captions-premiere-pro.html">word-by-word caption guide</a> explains the difference between showing one word and highlighting it within a line.</p>
+<h2 id="generate">How to auto generate captions in Premiere Pro</h2>
+<ol class="steps"><li><strong>Transcribe.</strong> Open <kbd>Window &gt; Text</kbd>, go to <strong>Transcript</strong> and click Transcribe. Pick the spoken language and the dialogue audio. Download the language pack if Premiere asks.</li><li><strong>Create the captions.</strong> In the <strong>Captions</strong> tab, click <strong>Create captions from transcript</strong>. Pick <strong>Subtitle</strong>, set line length and timing, and click Create.</li><li><strong>Proofread and style.</strong> Fix names, numbers and punctuation. Select a caption and use <kbd>Window &gt; Properties</kbd> to style it. Save a Track Style to use the same look everywhere.</li><li><strong>Export.</strong> In Export, open <strong>Captions</strong>. Burn them into the video, or save a separate caption file. If it says <strong>None</strong>, you get no captions.</li></ol>
 
-<h2 id="revisions">What should you do after a late video edit?</h2>
-<p>Review the captions spanning the changed section, including the first phrase after it. Check both the text and the clip boundaries against the new audio. If the speech itself changed, regenerate or replace the affected captions as needed, then review the exported sample again. Keep a copy of an already delivered sequence when revisions must stay traceable.</p>
-<h2 id="graphics">When an animated caption plugin helps</h2>
-<p>Native captions are a useful choice for subtitles and sidecar files. If you want karaoke highlights, pill backgrounds, bounce animations, and editable graphics from a repeatable preset, consider <a href="https://captionsgen.com/#styles">Captions Gen's animated caption styles</a>. It uses Faster Whisper on the CPU. Missing speech models download first and are cached for later use; allow at least 3 GB for the built-in models, then review the generated words and timing. The <a href="/product.html">product reference</a> lists the current requirements.</p>
-<p>Keep a native caption track as well when your delivery needs an SRT file. Graphics are part of the picture, not a substitute for a selectable caption file. Compare the <a href="animated-captions-premiere-pro.html">native and graphics workflows</a> before choosing.</p>
+<h2 id="accuracy">Get more accurate captions</h2>
+<ul>
+<li>Use the cleanest dialogue you have. If speech and music are on separate tracks, pick the speech track.</li>
+<li>Choose the right spoken language.</li>
+<li>Fix the transcript <em>before</em> you create captions. Then you only fix each mistake once.</li>
+<li>Watch out for names and brand words. The speech engine often gets those wrong.</li>
+</ul>
+<p>Even with perfect words, line breaks and timing can look off after an edit. See <a href="fix-caption-timing-premiere-pro.html">fix caption timing</a>.</p>
+
+<h2 id="review-pass">Check in two passes</h2>
+<ol class="steps"><li><strong>Words:</strong> read the transcript while listening. Fix names, numbers and special terms.</li><li><strong>Timing:</strong> play the captions at normal speed. Does each one appear with the speech, stay long enough to read, and break at a sensible spot?</li><li><strong>Look:</strong> watch at the final size. Move or restyle text that covers a face or disappears on bright footage.</li><li><strong>Export:</strong> export a short sample with your chosen caption setting and play that file.</li></ol>
+<p>Changing the font won't fix a wrong word. Transcribing again won't fix an export set to None. Keep those problems apart.</p>
+
+<h2 id="troubleshoot">Auto captions made, but no text on the video?</h2>
+<ul>
+<li><strong>Transcript is there, but no caption clips:</strong> click Create captions from transcript.</li>
+<li><strong>Caption clips are there, but the preview is empty:</strong> turn on the caption track's eye icon and put the playhead on a caption.</li>
+<li><strong>Preview works, but the export is empty:</strong> check Export &gt; Captions. Don't transcribe again.</li>
+<li><strong>Transcription fails:</strong> check the audio, the language pack and <a href="premiere-pro-speech-to-text-not-working.html">speech to text not working</a>.</li>
+</ul>
+<p>More checks in <a href="premiere-pro-captions-not-showing.html">captions not showing</a>.</p>
+
+<h2 id="single-word">One word at a time</h2>
+<p>In newer versions, open <strong>Captioning Preferences</strong> in the Create Captions window and choose <strong>Layout &gt; Single Word</strong>. Don't see it? Your version may not have it yet. The <a href="word-by-word-captions-premiere-pro.html">word-by-word guide</a> explains showing one word versus highlighting a word inside a line.</p>
+
+<h2 id="revisions">Changed the edit after captioning?</h2>
+<p>Check the captions around every changed part, including the first line after it. If the spoken words changed, make those captions again. Then export a short sample and check it. Already delivered the video? Keep a copy of that version.</p>
+
+<h2 id="graphics">When a caption plugin helps</h2>
+<p>Premiere's own captions are great for subtitles and SRT files. For karaoke highlights, pill boxes and bouncy animations, try <a href="https://captionsgen.com/#styles">Captions Gen's animated styles</a>. It's a free plugin for Premiere Pro 25.6 or newer on Windows, with no watermark and no time limit, and the download needs no email or card.</p>
+<details class="more"><summary>How Captions Gen works, technically</summary><div><p>It transcribes on your own computer's processor (CPU) with Faster Whisper. The first time, it downloads the speech models it needs and keeps them, so leave at least 3 GB free. Always check the words and timing it gives you. The <a href="/product.html">product page</a> lists the current requirements.</p>
+<p>Animated captions are part of the picture, so they don't replace an SRT file. If you need one, keep Premiere's normal captions too. Compare both in the <a href="animated-captions-premiere-pro.html">animated captions guide</a>.</p></div></details>
 <p class="sources">References: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html">caption workflow</a> and <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html">Single Word layout</a>.</p>
 
 
