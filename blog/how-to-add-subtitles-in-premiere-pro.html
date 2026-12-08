@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to add subtitles in Premiere Pro", "description": "Add subtitles to Premiere Pro from an existing SRT or manually prepared text, check their timing, apply a style and export the matching video and subtitle file.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-11-09", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/how-to-add-subtitles-in-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-subtitle-import.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to add subtitles in Premiere Pro", "item": "https://captionsgen.com/blog/how-to-add-subtitles-in-premiere-pro.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to add subtitles in Premiere Pro", "description": "Add subtitles to Premiere Pro from an existing SRT or manually prepared text, check their timing, apply a style and export the matching video and subtitle file.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/how-to-add-subtitles-in-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-subtitle-import.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to add subtitles in Premiere Pro", "item": "https://captionsgen.com/blog/how-to-add-subtitles-in-premiere-pro.html"}]}]</script>
 <style>
   :root { --bg:#070708; --card:#151517; --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.14);
     --text:#f4f4f5; --muted:#8e8e93; --muted2:#b5b5ba; --blue:#0a84ff; --blue2:#3395ff; --yellow:#ffeb3b;
@@ -281,25 +281,27 @@
   </div>
 </div></nav>
 <main id="guide-content" tabindex="-1"><article><div class="col has-toc">
-<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#prepare-file">Check the subtitle file before import</a></li><li><a href="#manual-subtitles">Prepare a short SRT manually if needed</a></li><li><a href="#import-subtitles">Import and place the subtitles</a></li><li><a href="#style-subtitles">Style the native caption track</a></li><li><a href="#export-subtitles">Deliver the picture and subtitle file</a></li><li><a href="#subtitle-problems">If something looks wrong</a></li></ol></aside></div>
+<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#prepare-file">Before you import: check the file</a></li><li><a href="#import-subtitles">How to add subtitles from an SRT</a></li><li><a href="#manual-subtitles">Write a short SRT yourself</a></li><li><a href="#style-subtitles">Make the subtitles look good</a></li><li><a href="#export-subtitles">Export the video with subtitles</a></li><li><a href="#subtitle-problems">Something looks wrong?</a></li></ol></aside></div>
 <script>(function(){function f(){var l=[].slice.call(document.querySelectorAll('.toc-side a')),i=0;
 l.forEach(function(a,k){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<140)i=k});
 l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
 addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();</script>
 <p class="breadcrumbs"><a href="https://captionsgen.com/">Home</a> / <a href="https://captionsgen.com/blog/">Caption guides</a><span class="here"> / How to add subtitles in Premiere Pro</span></p>
 <h1>How to add subtitles in Premiere Pro</h1>
-<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-11-09">9 November 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
+<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-12-08">8 December 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
 <p class="app-guide"><strong>Premiere Pro guide.</strong> Using After Effects? <a href="how-to-add-captions-in-after-effects.html">Install its panel and create your first captions</a>.</p>
+<div class="quick"><p class="t">Quick answer</p><p class="a">There are two ways to add subtitles in Premiere Pro. <strong>No subtitles yet?</strong> Let Premiere transcribe the speech and click <strong>Create captions</strong>. <strong>Already have an SRT file?</strong> Choose <kbd>File &gt; Import</kbd> and drag it onto your timeline. Either way you get a subtitle track you can style and export.</p><ul><li>Starting from audio only? Follow <a href="how-to-add-captions-in-premiere-pro.html">how to add captions</a>. It's the same steps.</li><li>Got a file from a translator? This guide is for you: <a href="#import-subtitles">import it</a>, check the timing, export.</li></ul></div>
+<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#prepare-file">Before you import: check the file</a></li><li><a href="#import-subtitles">How to add subtitles from an SRT</a></li><li><a href="#manual-subtitles">Write a short SRT yourself</a></li><li><a href="#style-subtitles">Make the subtitles look good</a></li><li><a href="#export-subtitles">Export the video with subtitles</a></li><li><a href="#subtitle-problems">Something looks wrong?</a></li></ol></details>
+<h2 id="prepare-file">Before you import: check the file</h2>
+<p>An SRT is a plain text file with numbered lines, start and end times, and the words. Make sure it was made for <strong>this exact edit</strong>. A translator who worked on an older cut, or a version with a countdown at the start, will give you timings that don't line up.</p>
+<p>Renaming a Word document to <code>.srt</code> doesn't make it an SRT. It has to have the right structure inside.</p>
+<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-subtitle-import.svg"><img src="/img/guides/native-subtitle-import.svg" width="960" height="1000" loading="lazy" alt="Prepared subtitle text and timecodes go into an SRT, then a Premiere caption track, then video and subtitle delivery"/></a><figcaption>From a subtitle file to a caption track to the final video.</figcaption></figure>
 
-<p><strong>If you already have subtitles, import the SRT with File &gt; Import, then drag it from the Project panel into your sequence.</strong> Premiere creates a native caption track. This is the useful route for a translator's file, manually written subtitles or a reviewed transcript that already has timecodes.</p>
-<p>If you have only speech audio, start with <a href="how-to-add-captions-in-premiere-pro.html">the full transcription-to-captions guide</a>. The steps below focus on bringing prepared subtitles into an edit and delivering them correctly, rather than transcribing the same video again.</p>
-<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#prepare-file">Check the subtitle file before import</a></li><li><a href="#manual-subtitles">Prepare a short SRT manually if needed</a></li><li><a href="#import-subtitles">Import and place the subtitles</a></li><li><a href="#style-subtitles">Style the native caption track</a></li><li><a href="#export-subtitles">Deliver the picture and subtitle file</a></li><li><a href="#subtitle-problems">If something looks wrong</a></li></ol></details>
-<h2 id="prepare-file">Check the subtitle file before import</h2>
-<p>Confirm that the file belongs to the exact edit you are using. A translator may have worked from a different opening, an earlier cut or an export with a countdown. Keep that reference video until timing has been checked.</p>
-<p>SRT contains numbered entries, start and end timestamps, and subtitle text. It does not carry your animated design. Use plain UTF-8 text when preparing an SRT for YouTube; changing a document's extension to .srt does not give it the required structure.</p>
-<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-subtitle-import.svg"><img src="/img/guides/native-subtitle-import.svg" width="960" height="1000" loading="lazy" alt="Prepared subtitle text and timecodes go into an SRT, then a Premiere caption track, then video and subtitle delivery"/></a><figcaption>Workflow illustration for subtitles you already have. <a href="/img/guides/native-subtitle-import.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="manual-subtitles">Prepare a short SRT manually if needed</h2>
-<p>For a short, carefully timed passage, you can write an SRT in a plain-text editor. This original example illustrates the structure; replace its sample wording and timings with your own.</p>
+<h2 id="import-subtitles">How to add subtitles from an SRT</h2>
+<ol class="steps"><li>Open the sequence and choose <kbd>File &gt; Import</kbd>. Pick the <code>.srt</code> file.</li><li>Find it in the Project panel and <strong>drag it onto your timeline</strong>. Premiere makes a subtitle track.</li><li>Turn on the track's eye icon. Play the start, the middle and the end, and check the words match the voice.</li><li>All subtitles late or early by the same amount? Select them all and move them together. Getting worse over time? See <a href="fix-caption-timing-premiere-pro.html">fix caption timing</a>.</li></ol>
+
+<h2 id="manual-subtitles">Write a short SRT yourself</h2>
+<p>For a few lines, you can type an SRT in any plain text editor. It looks like this:</p>
 <pre><code>1
 00:00:01,000 --&gt; 00:00:03,200
 Welcome to the workshop.
@@ -307,23 +309,27 @@ Welcome to the workshop.
 2
 00:00:03,400 --&gt; 00:00:05,800
 Let's set up the first shot.</code></pre>
-<p>Keep a blank line between entries and make each end later than its start. Listen to the speech while marking the times. For a long programme, a subtitle editor or transcription workflow is more practical than typing every timestamp manually. Review names, meaningful sounds and speaker changes according to the job's brief.</p>
-<h2 id="import-subtitles">Import and place the subtitles</h2>
-<ol>
-<li>Save the Premiere project, open the matching sequence and import the .srt using File &gt; Import.</li>
-<li>Find the subtitle item in the Project panel and drag it into the sequence. Premiere creates a caption track from it.</li>
-<li>Enable the intended caption track and move the playhead over a subtitle. Check the opening, a middle passage and the ending against the reference audio.</li>
-<li>If every subtitle is shifted by the same amount, move the selected captions together. If the error grows or changes after a cut, use the <a href="fix-caption-timing-premiere-pro.html">offset and drift checks</a> instead of applying one global shift.</li>
-</ol>
-<h2 id="style-subtitles">Style the native caption track</h2>
-<p>Select a caption and open Window &gt; Properties. Set its font and appearance, then save and apply a <a href="premiere-pro-caption-presets.html">Track Style</a>. Check longer subtitles for wrapping and clipping. A new font can change line breaks even when the words and timecodes are unchanged.</p>
-<p>For another subtitle language, keep the tracks identifiable and preview the intended one. Translation is an editorial step, not a font choice. Premiere offers Translate captions in current versions, using cloud translation services; a supplied translator's reviewed SRT can be imported directly.</p>
-<h2 id="export-subtitles">Deliver the picture and subtitle file</h2>
-<p>Open Export and expand Captions. Burn Captions Into Video when the recipient wants fixed visible text. Choose a supported sidecar such as SRT when they need a separate subtitle file. Check the selected track and destination path, then load the actual exported subtitle file with the matching video.</p>
-<p>A sidecar is not automatically displayed by every player. Upload it separately when the destination requires that, and check accented characters and timing after upload. Use the dedicated <a href="import-srt-premiere-pro.html">SRT import/export guide</a> for file problems.</p>
-<h2 id="subtitle-problems">If something looks wrong</h2>
-<p>If no caption track appears, verify that the file is a supported caption format rather than a plain transcript or word-processing document. If the track exists but no text is visible, check track output, clip timing and <a href="premiere-pro-captions-not-showing.html">caption visibility</a>. If the export loses the font, confirm whether you delivered a sidecar that the receiving player styles itself.</p>
-<p>Animated Captions Gen graphics are a separate output. The current plugin does not import a native subtitle track or turn an SRT into animated graphics. Keep the native subtitles when the delivery requires them.</p>
+<p>Leave a blank line between subtitles and save as UTF-8. For anything longer than a minute, let Premiere transcribe instead. Typing every time by hand takes forever.</p>
+
+<h2 id="style-subtitles">Make the subtitles look good</h2>
+<p>Select a subtitle and open <kbd>Window &gt; Properties</kbd>. Pick the font, size and background, then save it as a <a href="premiere-pro-caption-presets.html">Track Style</a> so every line matches. Check a long line afterwards: a new font can change where lines break.</p>
+<p>Need a second language? Current Premiere has <strong>Translate captions</strong> (it uses Adobe's cloud). Or import the translator's SRT as its own track. See <a href="premiere-pro-captions-language.html">caption language</a>.</p>
+
+<h2 id="export-subtitles">Export the video with subtitles</h2>
+<p>Open Export and expand <strong>Captions</strong>:</p>
+<ul>
+<li><strong>Burn Captions Into Video:</strong> the words become part of the picture. Best for social media.</li>
+<li><strong>Create Sidecar File (SRT):</strong> a separate subtitle file viewers can turn on or off. Upload it next to the video on YouTube.</li>
+</ul>
+<p>More on this in <a href="import-srt-premiere-pro.html">import and export SRT files</a>.</p>
+
+<h2 id="subtitle-problems">Something looks wrong?</h2>
+<ul>
+<li><strong>No subtitle track appears:</strong> the file probably isn't a real SRT. Open it in a text editor and check.</li>
+<li><strong>Track is there, but no text:</strong> see <a href="premiere-pro-captions-not-showing.html">captions not showing</a>.</li>
+<li><strong>Font is gone after export:</strong> an SRT file doesn't carry fonts. The player picks its own look. Burn the subtitles in if the look matters.</li>
+</ul>
+<p>Want animated, word-by-word subtitles instead? <a href="/product.html">Captions Gen</a> makes them from the audio. It doesn't import SRT files, so keep the normal subtitle track if your client also needs one.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/import-caption-file-from-third-party-service.html">caption-file import</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/supported-file-formats-for-captions.html">supported formats</a>, <a href="https://support.google.com/youtube/answer/2734698?hl=en">basic SRT structure and UTF-8 support</a>, and <a href="/product.html">plugin output limits</a>.</p>
 
 
