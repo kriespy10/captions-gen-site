@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Premiere Pro speech to text not working", "description": "Premiere Pro not transcribing your audio? Check the transcript type, language pack, the audio being analysed and your version, then run a short test.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-11-09", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/premiere-pro-speech-to-text-not-working.html", "image": "https://captionsgen.com/img/guides/native-transcription-diagnosis.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Premiere Pro speech to text not working", "item": "https://captionsgen.com/blog/premiere-pro-speech-to-text-not-working.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Premiere Pro speech to text not working", "description": "Premiere Pro not transcribing your audio? Check the transcript type, language pack, the audio being analysed and your version, then run a short test.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/premiere-pro-speech-to-text-not-working.html", "image": "https://captionsgen.com/img/guides/native-transcription-diagnosis.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Premiere Pro speech to text not working", "item": "https://captionsgen.com/blog/premiere-pro-speech-to-text-not-working.html"}]}]</script>
 <style>
   :root { --bg:#070708; --card:#151517; --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.14);
     --text:#f4f4f5; --muted:#8e8e93; --muted2:#b5b5ba; --blue:#0a84ff; --blue2:#3395ff; --yellow:#ffeb3b;
@@ -281,40 +281,59 @@
   </div>
 </div></nav>
 <main id="guide-content" tabindex="-1"><article><div class="col has-toc">
-<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#context">1. Confirm which transcript you are creating</a></li><li><a href="#language-pack">2. Check the spoken language and pack</a></li><li><a href="#audio-source">3. Listen to the audio source being analysed</a></li><li><a href="#short-test">4. Isolate a short test</a></li><li><a href="#recognition-quality">5. Separate a completed bad transcript from a failed job</a></li><li><a href="#version-issues">6. Check the installed version and known issues</a></li><li><a href="#cache-support">7. Use broader troubleshooting after basic checks</a></li></ol></aside></div>
+<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#context">1. Check what you're transcribing</a></li><li><a href="#language-pack">2. Install the language pack</a></li><li><a href="#audio-source">3. Check the audio has speech</a></li><li><a href="#short-test">4. Test a short part first</a></li><li><a href="#recognition-quality">5. It finished, but the words are wrong</a></li><li><a href="#version-issues">6. Check your Premiere version</a></li><li><a href="#cache-support">7. Still not working?</a></li></ol></aside></div>
 <script>(function(){function f(){var l=[].slice.call(document.querySelectorAll('.toc-side a')),i=0;
 l.forEach(function(a,k){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<140)i=k});
 l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
 addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();</script>
 <p class="breadcrumbs"><a href="https://captionsgen.com/">Home</a> / <a href="https://captionsgen.com/blog/">Caption guides</a><span class="here"> / Premiere Pro speech to text not working</span></p>
 <h1>Premiere Pro speech to text not working</h1>
-<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-11-09">9 November 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
+<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-12-08">8 December 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
 <p class="app-guide"><strong>Premiere Pro guide.</strong> Using After Effects? <a href="how-to-add-captions-in-after-effects.html">Install its panel and create your first captions</a>.</p>
+<div class="quick"><p class="t">Quick answer</p><p class="a">Check three things first: that you're transcribing the right clip or sequence, that the language pack for your language is installed, and that the selected audio actually has speech in it. Then test a short 20-second part before you try the whole video.</p><ul><li>Words appear in the Text panel but not on the video? That's not a transcription problem. <a href="#context">Create captions from the transcript</a>.</li><li>Text panel blank or stuck loading? Check your Premiere version (<a href="#version-issues">fix 6</a>).</li></ul></div>
+<p>Premiere's speech-to-text can fail at a few different points. Find the one that broke before you delete anything or switch tools.</p>
+<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-transcription-diagnosis.svg"><img src="/img/guides/native-transcription-diagnosis.svg" width="960" height="1000" loading="lazy" alt="Check transcript context and speech source, then language/model readiness, then isolate a short test before broader troubleshooting"/></a><figcaption>Change one thing at a time, so you know what fixed it. <a href="/img/guides/native-transcription-diagnosis.svg">Open full-size diagram</a>.</figcaption></figure>
 
-<p><strong>When Premiere Pro Speech to Text fails, first check the transcript context, language pack and selected audio.</strong> A source-clip transcript, a static sequence transcript and an existing caption track are different items. Diagnose the failed step before deleting captions, replacing a reviewed transcript or switching tools.</p>
-<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#context">1. Confirm which transcript you are creating</a></li><li><a href="#language-pack">2. Check the spoken language and pack</a></li><li><a href="#audio-source">3. Listen to the audio source being analysed</a></li><li><a href="#short-test">4. Isolate a short test</a></li><li><a href="#recognition-quality">5. Separate a completed bad transcript from a failed job</a></li><li><a href="#version-issues">6. Check the installed version and known issues</a></li><li><a href="#cache-support">7. Use broader troubleshooting after basic checks</a></li></ol></details>
-<h2 id="context">1. Confirm which transcript you are creating</h2>
-<p>Open Window &gt; Text and identify the source clip or sequence you intend to transcribe. If you need a transcript of the sequence audio, Adobe documents Generate static transcript and its audio-analysis options. A source transcript is not automatically proof that the intended sequence mix was analysed.</p>
-<p>Words already visible in Transcript are also different from visible caption clips. If recognition succeeded but no text appears in the picture, <a href="how-to-add-captions-in-premiere-pro.html">create captions from that transcript</a> rather than treating it as a transcription failure.</p>
-<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-transcription-diagnosis.svg"><img src="/img/guides/native-transcription-diagnosis.svg" width="960" height="1000" loading="lazy" alt="Check transcript context and speech source, then language/model readiness, then isolate a short test before broader troubleshooting"/></a><figcaption>Diagnostic illustration. Change one condition at a time so a successful test is useful. <a href="/img/guides/native-transcription-diagnosis.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="language-pack">2. Check the spoken language and pack</h2>
-<p>In the transcript creation options, open Language and install a missing language pack using its download icon. English is included with Premiere; other packs may need downloading first. Wait for completion before retrying.</p>
-<p>If auto-detection selected the wrong language, check Media Analysis &amp; Transcription preferences. Disable language auto-detection when you need a known language manually. Test a short spoken passage and inspect the actual words. See the <a href="premiere-pro-captions-language.html">language guide</a> for detection, fallback and translation differences.</p>
-<h2 id="audio-source">3. Listen to the audio source being analysed</h2>
-<p>Confirm that the selected file contains audible speech. For sequence transcription, choose the relevant dialogue or audio track in the transcription options rather than an unrelated music track.</p>
-<p>Check disabled clips, track output and the actual sequence mix when that is the chosen source. Keep this distinct from source-file transcription, which can inspect underlying media rather than the playback mix you expected.</p>
-<h2 id="short-test">4. Isolate a short test</h2>
-<p>Mark a clear spoken passage and use the In-to-Out option where available in the static sequence-transcription dialog. Keep the chosen language and source explicit. Wait for the model download and transcription progress rather than judging solely from a paused interface.</p>
-<p>If a short passage works but the full edit does not, test another section to locate the difference. A long job taking time does not by itself prove that Premiere is frozen. Avoid starting repeated duplicate jobs while the first is still running.</p>
-<h2 id="recognition-quality">5. Separate a completed bad transcript from a failed job</h2>
-<p>Wrong words in a completed transcript can come from the language setting, unfamiliar names, unclear speech or overlapping dialogue. Correct names and numbers manually and compare a clearer source where available. Repeating the same settings is not a guaranteed accuracy improvement.</p>
-<p>For a decoding check, export a short dialogue passage as a suitable audio file, import it separately and test transcription. A successful result can narrow the problem to the original source or workflow; it does not establish a single cause.</p>
-<h2 id="version-issues">6. Check the installed version and known issues</h2>
-<p>If the Text panel itself is blank or stuck loading, Adobe lists a Premiere 25.6.1 empty-Text/UXP-panel issue as fixed in 26.0. Check whether the documented version and symptom match your case before applying that diagnosis.</p>
-<p>Save projects before updating through Creative Cloud and review compatibility with installed plugins. An update is a version-specific troubleshooting step, not a promise that every language or audio problem will disappear.</p>
-<h2 id="cache-support">7. Use broader troubleshooting after basic checks</h2>
-<p>If the source, pack, language and short test do not resolve the issue, follow Adobe's current cache and application troubleshooting for the installed version. Keep a saved project and record the exact error, source type and failed step before contacting support. Do not delete arbitrary project or model folders.</p>
-<p>Captions Gen uses a separate local CPU speech engine and its own downloaded models. It can be an alternative workflow on supported Windows systems, but it does not repair Adobe's transcript or import its native caption track. Check its <a href="free-caption-plugin-premiere-pro.html">setup and output limits</a> before switching.</p>
+<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#context">1. Check what you're transcribing</a></li><li><a href="#language-pack">2. Install the language pack</a></li><li><a href="#audio-source">3. Check the audio has speech</a></li><li><a href="#short-test">4. Test a short part first</a></li><li><a href="#recognition-quality">5. It finished, but the words are wrong</a></li><li><a href="#version-issues">6. Check your Premiere version</a></li><li><a href="#cache-support">7. Still not working?</a></li></ol></details>
+<h2 id="context">1. Check what you're transcribing</h2>
+<p>Open <kbd>Window &gt; Text</kbd>. Premiere can transcribe a single source clip or your whole sequence. These are different. A transcript of one clip doesn't cover the sequence you edited.</p>
+<p>To transcribe what you hear in your edit, transcribe the <strong>sequence</strong>. Adobe calls this <strong>Generate static transcript</strong>.</p>
+<p>Already see words in the Transcript tab? Then transcription worked. Those words just aren't captions yet. <a href="how-to-add-captions-in-premiere-pro.html">Turn the transcript into captions</a>.</p>
+
+<h2 id="language-pack">2. Install the language pack</h2>
+<p>Premiere needs a language pack for each spoken language. English comes with Premiere. Other languages need a download.</p>
+<ol class="steps"><li>In the transcription options, open <strong>Language</strong>.</li><li>If your language shows a download icon, click it and wait until the download finishes.</li><li>Try transcribing again.</li></ol>
+<p>Premiere guessed the wrong language? Turn off automatic language detection in <strong>Preferences &gt; Media Analysis &amp; Transcription</strong> and pick the language yourself. The <a href="premiere-pro-captions-language.html">captions language guide</a> has more on this.</p>
+
+<h2 id="audio-source">3. Check the audio has speech</h2>
+<p>Premiere can only transcribe what it hears. Make sure:</p>
+<ul>
+<li>The selected clip actually contains talking, not just music.</li>
+<li>In the transcription options, the <strong>dialogue track</strong> is selected, not a music track.</li>
+<li>The clip isn't disabled and the track isn't muted.</li>
+</ul>
+
+<h2 id="short-test">4. Test a short part first</h2>
+<p>Set In and Out points around 20 seconds of clear speech. In the transcription options, choose <strong>In to Out</strong> and start. Give it time: the first run may download a speech model.</p>
+<p>The short part works but the full video doesn't? Test another short part to find where it goes wrong. A long video simply takes a while, so don't start the job again while it's still running.</p>
+
+<h2 id="recognition-quality">5. It finished, but the words are wrong</h2>
+<p>That's a different problem from a job that fails. Wrong words usually come from:</p>
+<ul>
+<li>the wrong language setting,</li>
+<li>names or brand words Premiere doesn't know,</li>
+<li>mumbling, noise, or people talking over each other.</li>
+</ul>
+<p>Fix names and numbers by hand. Running the same settings again rarely gives better results.</p>
+<details class="more"><summary>Check whether the audio file itself is the problem</summary><div><p>Export a short dialogue part as an audio file, import that file and transcribe it on its own. If that works, the problem is in the original file or your sequence setup, not in Premiere's speech engine. It narrows the cause down, but doesn't prove a single reason.</p></div></details>
+
+<h2 id="version-issues">6. Check your Premiere version</h2>
+<p>Is the Text panel empty or stuck loading? Adobe lists this as a known problem in Premiere 25.6.1, fixed in 26.0. Check that your version and your problem match first.</p>
+<p>Save your project before updating through Creative Cloud. Updating helps with known bugs, but it won't fix a missing language pack or silent audio.</p>
+
+<h2 id="cache-support">7. Still not working?</h2>
+<p>Follow Adobe's cache and app troubleshooting for your Premiere version. Before you contact support, write down the exact error message, the kind of file and the step that failed. Don't delete random project or model folders.</p>
+<p>Need captions today? Captions Gen uses its own speech engine that runs on your computer. It's free for Premiere Pro on Windows. It doesn't repair Premiere's transcript, but it's a separate way to get captions. Check its <a href="free-caption-plugin-premiere-pro.html">setup and limits</a> first.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/auto-transcribe-video-using-speech-to-text.html">static sequence-transcription options</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/download-language-packs-from-within-premiere.html">language-pack steps</a>, <a href="https://helpx.adobe.com/premiere/desktop/get-started/preferences-and-settings/transcription-preferences.html">detection preferences</a>, and <a href="https://helpx.adobe.com/premiere/desktop/troubleshooting/limitations-and-known-issues/known-and-fixed-issues.html">version-specific panel issue</a>.</p>
 
 

@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to change the caption font in Premiere Pro", "description": "Select a caption, open Window > Properties and pick a font. Use a Track Style to change every caption at once, and fix missing or substituted fonts.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-11-09", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/change-caption-font-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-caption-font.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to change the caption font in Premiere Pro", "item": "https://captionsgen.com/blog/change-caption-font-premiere-pro.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to change the caption font in Premiere Pro", "description": "Select a caption, open Window > Properties and pick a font. Use a Track Style to change every caption at once, and fix missing or substituted fonts.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/change-caption-font-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-caption-font.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to change the caption font in Premiere Pro", "item": "https://captionsgen.com/blog/change-caption-font-premiere-pro.html"}]}]</script>
 <style>
   :root { --bg:#070708; --card:#151517; --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.14);
     --text:#f4f4f5; --muted:#8e8e93; --muted2:#b5b5ba; --blue:#0a84ff; --blue2:#3395ff; --yellow:#ffeb3b;
@@ -281,42 +281,50 @@
   </div>
 </div></nav>
 <main id="guide-content" tabindex="-1"><article><div class="col has-toc">
-<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#identify-text">Identify the text before changing it</a></li><li><a href="#change-font">Change one native caption</a></li><li><a href="#whole-track">Apply the look across a track</a></li><li><a href="#missing-font">If the font is missing or substituted</a></li><li><a href="#font-changed-one">If only one caption changed</a></li><li><a href="#plugin-fonts">Fonts in Captions Gen</a></li></ol></aside></div>
+<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#identify-text">First: is it a caption or a graphic?</a></li><li><a href="#change-font">Change the font of one caption</a></li><li><a href="#whole-track">Change every caption at once</a></li><li><a href="#missing-font">The font is missing or looks wrong</a></li><li><a href="#font-changed-one">Only one caption changed</a></li><li><a href="#plugin-fonts">Fonts in Captions Gen</a></li></ol></aside></div>
 <script>(function(){function f(){var l=[].slice.call(document.querySelectorAll('.toc-side a')),i=0;
 l.forEach(function(a,k){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<140)i=k});
 l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
 addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();</script>
 <p class="breadcrumbs"><a href="https://captionsgen.com/">Home</a> / <a href="https://captionsgen.com/blog/">Caption guides</a><span class="here"> / How to change the caption font in Premiere Pro</span></p>
 <h1>How to change the caption font in Premiere Pro</h1>
-<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-11-09">9 November 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
+<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-12-08">8 December 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
 <p class="app-guide"><strong>Premiere Pro guide.</strong> Using After Effects? <a href="how-to-add-captions-in-after-effects.html">Install its panel and create your first captions</a>.</p>
+<div class="quick"><p class="t">Quick answer</p><p class="a">Select a caption on the timeline, open <kbd>Window &gt; Properties</kbd> and pick a new font. To change every caption at once, save that look as a <strong>Track Style</strong> and apply it to the caption track.</p><ul><li>Font missing from the list? Install it or turn it on in Adobe Fonts, then restart Premiere.</li><li>Only one caption changed? You edited that caption alone. Update the Track Style instead.</li></ul></div>
+<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#identify-text">First: is it a caption or a graphic?</a></li><li><a href="#change-font">Change the font of one caption</a></li><li><a href="#whole-track">Change every caption at once</a></li><li><a href="#missing-font">The font is missing or looks wrong</a></li><li><a href="#font-changed-one">Only one caption changed</a></li><li><a href="#plugin-fonts">Fonts in Captions Gen</a></li></ol></details>
+<h2 id="identify-text">First: is it a caption or a graphic?</h2>
+<p>Premiere has different kinds of text, and each has its own font settings. Click the text on your timeline and check where it sits:</p>
+<ul>
+<li><strong>On a caption track</strong> (the track above your video): a normal caption. This guide is for you.</li>
+<li><strong>On a video track</strong>: a graphic, such as text from the Type tool, converted captions or captions from a plugin like Captions Gen. Change its font in that graphic's own controls. For Captions Gen, see <a href="#plugin-fonts">fonts in Captions Gen</a>.</li>
+</ul>
+<p>No captions yet? Start with <a href="how-to-add-captions-in-premiere-pro.html">how to add captions</a> or <a href="how-to-add-subtitles-in-premiere-pro.html">how to add subtitles</a>, then come back.</p>
+<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-caption-font.svg"><img src="/img/guides/native-caption-font.svg" width="960" height="1000" loading="lazy" alt="Identify a caption track or graphic, change its text appearance, then review long lines and the exported result"/></a><figcaption>What you select on the timeline decides which font controls you get. <a href="/img/guides/native-caption-font.svg">Open full-size diagram</a>.</figcaption></figure>
 
-<p><strong>Select a native caption clip, open Window &gt; Properties, and change its font in the text controls.</strong> To reuse that appearance across the caption track, create or update a Track Style. If you selected a title or a Captions Gen graphic instead, use that graphic's controls; it is not a native caption track.</p>
-<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#identify-text">Identify the text before changing it</a></li><li><a href="#change-font">Change one native caption</a></li><li><a href="#whole-track">Apply the look across a track</a></li><li><a href="#missing-font">If the font is missing or substituted</a></li><li><a href="#font-changed-one">If only one caption changed</a></li><li><a href="#plugin-fonts">Fonts in Captions Gen</a></li></ol></details>
-<h2 id="identify-text">Identify the text before changing it</h2>
-<p>Native captions live on a caption track. Type-tool titles and converted captions live on video tracks. Captions Gen also puts editable Motion Graphics clips on Premiere video tracks. A font control found in one workflow does not automatically change the other kinds of text.</p>
-<p>If you need native subtitles first, follow <a href="how-to-add-subtitles-in-premiere-pro.html">adding prepared subtitles</a> or the main <a href="how-to-add-captions-in-premiere-pro.html">speech-to-text guide</a>. You can style their caption track after it exists.</p>
-<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-caption-font.svg"><img src="/img/guides/native-caption-font.svg" width="960" height="1000" loading="lazy" alt="Identify a caption track or graphic, change its text appearance, then review long lines and the exported result"/></a><figcaption>Workflow illustration. The selected timeline item determines which text controls apply. <a href="/img/guides/native-caption-font.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="change-font">Change one native caption</h2>
-<ol>
-<li>Place the playhead over an affected caption and select its caption clip on the timeline.</li>
-<li>Open Properties and choose the intended font family and weight. Check that the typeface contains the characters used by the subtitle language.</li>
-<li>Adjust size, fill, stroke, shadow or background to suit the footage. Avoid judging only against a paused dark frame if the next shot is bright.</li>
-<li>Review a longer caption and the actual delivery framing. A wider font may wrap or extend beyond the picture.</li>
-</ol>
-<p>For a 1080 x 1920 edit, 55 to 75 pixels can be a starting experiment, not a required size. Different fonts have different visible heights. Review an exported sample at phone size and adjust to your text and viewing distance.</p>
-<h2 id="whole-track">Apply the look across a track</h2>
-<p>Use the plus control beside Track style to create a named style, then save it to the Project or Local styles as appropriate. Choose it for the caption track. The <a href="premiere-pro-caption-presets.html">Track Style guide</a> explains those save locations and reuse.</p>
-<p>When changing a style already in use, edit a linked caption and choose Redefine Style. Read the dialog before confirming: Premiere distinguishes applying the edit across the track from overwriting the stored style. Check the intended track and inspect any captions with individual formatting.</p>
-<h2 id="missing-font">If the font is missing or substituted</h2>
-<p>Make sure the family and required weight are installed on the computer or activated through Adobe Fonts. Wait for activation to finish, reopen the font menu and restart Premiere if it still does not appear. Test a short phrase containing the actual accented or non-Latin characters you need.</p>
-<p>For a project with several graphic fonts, Adobe also provides Graphics and Titles &gt; Replace Fonts in Project. Save a copy before making a project-wide substitution. It is broader than styling one caption track; do not use it casually when a client needs different fonts in titles and subtitles.</p>
-<h2 id="font-changed-one">If only one caption changed</h2>
-<p>Check whether you edited a single caption locally rather than its Track Style. Reapply the intended style or use Redefine Style for the appropriate scope. Do not select every unrelated video clip hoping the caption font will follow.</p>
-<p>If no text changes, confirm that the selected item is the one visible in the Program Monitor. An enabled second caption track or a duplicate graphic can make it look as though the edit did nothing.</p>
+<h2 id="change-font">Change the font of one caption</h2>
+<ol class="steps"><li>Move the playhead onto a caption and click that caption clip on the timeline.</li><li>Open <kbd>Window &gt; Properties</kbd> and pick a font and weight (for example Bold).</li><li>Adjust the size, color, outline, shadow or background so it reads well on your footage.</li><li>Play a long caption and a bright shot. Wide fonts can wrap onto extra lines or run off the screen.</li></ol><p class="tip"><b>Tip:</b> Making a vertical video (1080 x 1920)? Try a size between 55 and 75 pixels as a starting point, then check it on your phone. Every font looks a bit different at the same size.</p>
+<p>Writing in another language? Test a line with its accents or special characters. Not every font has them.</p>
+
+<h2 id="whole-track">Change every caption at once</h2>
+<p>Changing captions one by one takes forever. A <strong>Track Style</strong> saves your look and applies it to the whole track.</p>
+<ol class="steps"><li>Style one caption the way you like it.</li><li>In Properties, click the <strong>+</strong> next to <strong>Track style</strong> and give the style a name.</li><li>Save it to your project (or locally, to reuse it in other projects).</li><li>Pick that style for the caption track. All captions on the track update.</li></ol>
+<p>Want to tweak a style you already use? Edit one caption, then choose <strong>Redefine Style</strong>. Read the dialog before you confirm: it can update the whole track or overwrite the saved style. The <a href="premiere-pro-caption-presets.html">caption presets guide</a> explains saving and reusing styles in more detail.</p>
+
+<h2 id="missing-font">The font is missing or looks wrong</h2>
+<ul>
+<li>Check the font is installed on your computer, or turned on in Adobe Fonts. Wait until it's fully activated.</li>
+<li>Reopen the font menu. Still not there? Restart Premiere.</li>
+<li>Need the bold or black version? Make sure that exact weight is installed, not only the regular one.</li>
+</ul>
+<details class="more"><summary>Replacing a font across the whole project</summary><div><p>Premiere also has <strong>Graphics and Titles &gt; Replace Fonts in Project</strong>. It swaps a font everywhere in the project, including titles, not only captions. Save a copy of your project first, and don't use it if your titles and subtitles should keep different fonts.</p></div></details>
+
+<h2 id="font-changed-one">Only one caption changed</h2>
+<p>You probably changed that single caption instead of the Track Style. Apply your style to the track again, or use <strong>Redefine Style</strong> so the change covers every caption.</p>
+<p>Nothing changed at all? Check that the caption you edited is the one you see in the preview. A second caption track, or a copy of the same text, can make it look like your edit did nothing.</p>
+
 <h2 id="plugin-fonts">Fonts in Captions Gen</h2>
-<p>In the current Windows plugin, choose a preset, open Customize and set the design before generating. Use Apply style to restyle the generated batch. Saved .cgpreset files carry font identity and design settings, not the font files themselves, so check fonts when sharing a custom look.</p>
-<p>After changing caption words, review timing and use Update animation where offered. A font change is a style operation; changing the words can also affect highlights and grouping. After Effects users have a different editing surface, covered in the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
+<p>In the Captions Gen panel, pick a preset, open <strong>Customize</strong> and choose your font before you click Generate. Already made captions? Use <strong>Apply style</strong> to change the font of the whole batch at once.</p>
+<p>Sharing a custom look with someone? A saved <code>.cgpreset</code> file stores the font name and settings, but not the font itself. They need the same font installed. Using After Effects instead? See the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-styles-for-captions.html">caption appearance controls</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/redefine-linked-and-track-styles.html">Redefine Style</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/replace-fonts.html">Replace Fonts in Project</a>, and <a href="/product.html">Captions Gen features</a>.</p>
 
 
