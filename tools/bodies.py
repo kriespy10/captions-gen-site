@@ -9,7 +9,7 @@ desc='Create native captions in Premiere Pro: transcribe the sequence, style a c
 h1='How to add captions in Premiere Pro, step by step',
 modified='2026-12-08',
 body=quick(
-    "Open <kbd>Window &gt; Text</kbd>, transcribe your sequence, then click <strong>Create captions from transcript</strong>. Style the captions in <kbd>Window &gt; Properties</kbd>, and when you export, choose <strong>Burn Captions Into Video</strong> so everyone sees them.",
+    "To add captions to a video in Premiere Pro, open <kbd>Window &gt; Text</kbd>, transcribe your sequence, then click <strong>Create captions from transcript</strong>. Style the captions in <kbd>Window &gt; Properties</kbd>, and when you export, choose <strong>Burn Captions Into Video</strong> so everyone sees them.",
     "Premiere does this on its own. You don't need a plugin for normal subtitles.",
     "Want words that light up as they're spoken? See <a href=\"animated-captions-premiere-pro.html\">animated captions</a>.",
 ) + """
@@ -87,7 +87,7 @@ desc='Use Speech to Text for Premiere Pro auto captions. Check the audio source,
 h1='Generate auto captions in Premiere Pro, then check them',
 modified='2026-12-08',
 body=quick(
-    "Premiere makes auto captions in two steps. First <strong>Speech to Text</strong> writes a transcript. Then <strong>Create captions from transcript</strong> turns it into timed captions on your video. Both are built into Premiere and free to use.",
+    "Yes, Premiere Pro has auto captions, made in two steps. First <strong>Speech to Text</strong> writes a transcript. Then <strong>Create captions from transcript</strong> turns it into timed captions on your video. Both are built into Premiere and free to use.",
     "A transcript alone shows nothing on the video. You have to create the captions too.",
     "Always read the result before you export. Names and numbers are often wrong.",
 ) + """
@@ -101,7 +101,7 @@ body=quick(
 </ul>
 <p>First time making captions? The <a href="how-to-add-captions-in-premiere-pro.html">step-by-step captions guide</a> goes slower and covers styling and export choices.</p>
 
-<h2 id="generate">Make auto captions in 4 steps</h2>
+<h2 id="generate">How to auto generate captions in Premiere Pro</h2>
 """ + steps(
     "<strong>Transcribe.</strong> Open <kbd>Window &gt; Text</kbd>, go to <strong>Transcript</strong> and click Transcribe. Pick the spoken language and the dialogue audio. Download the language pack if Premiere asks.",
     "<strong>Create the captions.</strong> In the <strong>Captions</strong> tab, click <strong>Create captions from transcript</strong>. Pick <strong>Subtitle</strong>, set line length and timing, and click Create.",
@@ -164,7 +164,7 @@ faq=[('Can Premiere Pro make animated captions automatically?', "Partly. Premier
 ('Is there a free way to make animated captions in Premiere Pro?', "Yes. The native Single Word layout and manual keyframes are included with Premiere. Captions Gen is free for Premiere Pro 25.6 or newer on supported 64-bit Windows, with no watermark and no transcription time cap. Adobe Premiere Pro is a separate paid application."),
 ('Are animated captions the same as animated subtitles?', "People use both names for the same look. In Premiere the difference that matters is the output: a native caption track can be exported as a subtitle file such as SRT, while animated graphics are rendered into the picture.")],
 body=quick(
-    "There are three ways, all inside Premiere, no After Effects needed: Premiere's own <strong>Single Word</strong> captions, animating text graphics <strong>by hand</strong> with keyframes, or a free plugin like <strong>Captions Gen</strong> that highlights each word as it's spoken.",
+    "There are three ways to make animated captions (or animated subtitles) in Premiere Pro, no After Effects needed: Premiere's own <strong>Single Word</strong> captions, animating text graphics <strong>by hand</strong> with keyframes, or a free plugin like <strong>Captions Gen</strong> that highlights each word as it's spoken.",
     "<a href=\"#native\">Single Word captions</a>: one word at a time. Built into Premiere.",
     "<a href=\"#manual\">By hand</a>: full control, but a lot of clicking.",
     "<a href=\"#plugin\">Captions Gen</a>: CapCut-style word highlights, made for you. Free, Windows.",
