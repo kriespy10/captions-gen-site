@@ -4,6 +4,14 @@
 
 NEWS = [
   {
+    "slug": "captions-gen-1-1-18",
+    "date": "2026-12-08",
+    "version": "1.1.18",
+    "title": "Captions Gen 1.1.18: smaller caption files",
+    "desc": "Smooth playback caption clips now use about 5x less disk space: a 30-minute video went from about 6.7 GB to about 1.2 GB. Clips you no longer use are cleaned up automatically, and the last 2 versions stay for Undo and Revert. Existing projects shrink when their captions are redrawn. Preset previews no longer flicker.",
+    "body": "<p>Captions Gen 1.1.18 makes Smooth playback much lighter on your disk. Caption clips now use about 5x less space. The captions for a 30-minute video went from about 6.7 GB to about 1.2 GB. They look and play the same.</p>\n<h2>Automatic clean-up</h2>\n<p>When you change captions, the clips you no longer use are cleaned up for you. The last 2 versions are kept, so <strong>Undo</strong> and <strong>Revert</strong> still work. Removed clips wait in a holding folder for up to 7 days, and that folder never grows past 2 GB.</p>\n<h2>Existing projects</h2>\n<p>Captions you made before this update shrink when they are redrawn, for example after you change them in the <strong>Captions</strong> tab.</p>\n<h2>Also fixed</h2>\n<p>Preset previews no longer flicker.</p>\n<h2>Download or update</h2>\n<p><a href=\"https://api.captionsgen.com/api/download/windows\">Download the Windows setup</a> or open <strong>Settings &gt; Check for updates</strong> in Captions Gen. Save your work and close the Adobe apps when the installer asks.</p>"
+  },
+  {
     "slug": "captions-gen-1-1-17",
     "date": "2026-12-07",
     "version": "1.1.17",
