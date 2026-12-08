@@ -1,13 +1,13 @@
 {
-  "version": "1.1.17",
+  "version": "1.1.18",
   "panels": {
-    "premiere": "1.1.17",
-    "aftereffects": "1.1.17"
+    "premiere": "1.1.18",
+    "aftereffects": "1.1.18"
   },
-  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.17.exe",
-  "sha256": "51f27d9dc30f3b4dae7b1cc3f63de57b24ce79d86816bd7b42c78f087977721a",
-  "size": 35185805,
-  "notes": "Captions can now be short video clips that Premiere plays as easily as your footage, even hundreds of them. Change words and timing in the Captions tab. Prefer editing text right on the timeline? Turn off Smooth playback in Settings anytime. Also new: vertical videos keep every line inside the frame, and Free up disk space clears captions from old sequences.",
-  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.17/CaptionsGen-Setup-1.1.17.exe",
-  "date": "2026-12-07"
+  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.18.exe",
+  "sha256": "0da4a0e124acc04d2ec7281de2838806bca6cd6128301c273d7ddfbdae8d774b",
+  "size": 35195602,
+  "notes": "Smooth playback caption clips now use about 5x less disk space: a 30-minute video went from about 6.7 GB to about 1.2 GB. Clips you no longer use are cleaned up automatically, and the last 2 versions stay for Undo and Revert. Existing projects shrink when their captions are redrawn. Preset previews no longer flicker.",
+  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.18/CaptionsGen-Setup-1.1.18.exe",
+  "date": "2026-12-08"
 }
