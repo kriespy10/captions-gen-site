@@ -332,7 +332,7 @@ faq=[
  "The current free Captions Gen release has no watermark or transcription time limit. The direct installer download needs no email address or payment card. Paid features are planned for the future."),
 ],
 body=quick(
-"Yes, there are free caption templates for Premiere Pro. Captions Gen has 18 free animated presets (karaoke highlights, pill boxes, comic and glow looks) that write the captions for you from your audio. Premiere's own Track Styles are free too, but they don't animate.",
+"Yes, there are free caption templates (also called subtitle presets or caption styles) for Premiere Pro. Captions Gen is a free download with 18 animated presets (karaoke highlights, pill boxes, comic and glow looks) that write the captions for you from your audio. Premiere's own Track Styles are free too, but they don't animate.",
 "<strong>MOGRT templates</strong> look nice but you type and time every caption yourself.",
 "<strong>Track Styles</strong> change how Premiere's normal captions look. No animation.",
 "<strong>Captions Gen presets</strong> do both: the words, the timing and the animation. Free on Windows, no watermark.",

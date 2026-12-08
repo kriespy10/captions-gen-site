@@ -216,7 +216,7 @@ desc='Select captions and choose Graphics and Titles > Upgrade Caption to Graphi
 h1="Convert captions to graphics in Premiere Pro",
 rel=["animated-captions-premiere-pro","word-by-word-captions-premiere-pro","how-to-add-captions-in-premiere-pro"],
 body=quick(
-    "Select your caption clips on the timeline and choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>. Premiere turns them into graphics on a video track, with the same text and timing. Now you can animate them.",
+    "To turn captions (or subtitles) into graphics, select the caption clips on the timeline and choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>. Premiere turns them into graphics on a video track, with the same text and timing. Now you can animate them.",
     "Need an SRT file too? <strong>Duplicate the sequence first.</strong> Graphics can't be exported as a subtitle file.",
     "Upgrading doesn't add a word-by-word highlight. You still animate that yourself, or use a plugin.",
 ) + """
@@ -696,7 +696,7 @@ desc='Premiere Pro not transcribing your audio? Check the transcript type, langu
 h1="Premiere Pro speech to text not working",
 rel=["auto-captions-premiere-pro","premiere-pro-captions-language","premiere-pro-captions-not-showing"],
 body=quick(
-    "Check three things first: that you're transcribing the right clip or sequence, that the language pack for your language is installed, and that the selected audio actually has speech in it. Then test a short 20-second part before you try the whole video.",
+    "Premiere Pro not transcribing audio? Check three things first: that you're transcribing the right clip or sequence, that the language pack for your language is installed, and that the selected audio actually has speech in it. Then test a short 20-second part before you try the whole video.",
     "Words appear in the Text panel but not on the video? That's not a transcription problem. <a href=\"#context\">Create captions from the transcript</a>.",
     "Text panel blank or stuck loading? Check your Premiere version (<a href=\"#version-issues\">fix 6</a>).",
 ) + """
@@ -717,7 +717,7 @@ body=quick(
 ) + """
 <p>Premiere guessed the wrong language? Turn off automatic language detection in <strong>Preferences &gt; Media Analysis &amp; Transcription</strong> and pick the language yourself. The <a href="premiere-pro-captions-language.html">captions language guide</a> has more on this.</p>
 
-<h2 id="audio-source">3. Check the audio has speech</h2>
+<h2 id="audio-source">3. "No dialogue found"? Check the audio has speech</h2>
 <p>Premiere can only transcribe what it hears. Make sure:</p>
 <ul>
 <li>The selected clip actually contains talking, not just music.</li>

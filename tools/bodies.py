@@ -184,7 +184,7 @@ desc="Turn on the caption track's eye icon, create captions from the transcript 
 h1='Premiere Pro captions not showing: preview and export fixes',
 modified='2026-12-08',
 body=quick(
-    "Turn on the eye icon of the caption track and put the playhead on a caption. If you only have a transcript, click <strong>Create captions</strong> first: a transcript alone shows nothing. Missing in the exported file? Set <strong>Captions &gt; Burn Captions Into Video</strong> when you export.",
+    "Turn on the eye icon of the caption track and put the playhead on a caption. If you only have a transcript, click <strong>Create captions</strong> first: a transcript alone shows nothing. Captions not showing after export? Set <strong>Captions &gt; Burn Captions Into Video</strong> when you export.",
     "<a href=\"#create-track\">No caption clips on the timeline?</a> Create captions from the transcript.",
     "<a href=\"#track-visibility\">Clips are there, but the preview is empty?</a> Check the eye icon, timing and text color.",
     "<a href=\"#export-captions\">Preview works, but the export has no text?</a> Check the export setting and your video player.",
@@ -224,7 +224,7 @@ body=quick(
 </ul>
 <p>More help: <a href="fix-caption-timing-premiere-pro.html">fix caption timing</a> or <a href="change-caption-font-premiere-pro.html">change the caption font</a>.</p>
 
-<h2 id="export-captions">4. Pick how captions leave Premiere</h2>
+<h2 id="export-captions">4. Captions not showing after export</h2>
 <p>When you export, open the <strong>Captions</strong> section. The choice decides whether people see the text:</p>
 <table>
 <thead><tr><th scope="col">Setting</th><th scope="col">What you get</th></tr></thead>
