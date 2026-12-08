@@ -1,10 +1,11 @@
-"""After Effects guides checked against the frozen public 1.1.9 Windows panel."""
+"""After Effects guides for the public Windows panel."""
+from guidekit import quick
 
 AE_POSTS = {
     "how-to-add-captions-in-after-effects": dict(
         app="After Effects",
         published="2026-11-08",
-        modified="2026-11-09",
+        modified="2026-12-08",
         title="How to Add Captions in After Effects | Captions Gen",
         desc="Install Captions Gen, choose the right speech source and create editable animated captions in After Effects. Includes model setup, editing and export limits.",
         h1="How to add animated captions in After Effects",
@@ -22,9 +23,12 @@ AE_POSTS = {
             ("Can this After Effects workflow export SRT or selectable subtitles?",
              "No. It creates editable animated caption layers that render into the picture. Keep a separate subtitle workflow when delivery needs SRT files, selectable subtitles or broadcast closed captions."),
         ],
-        body="""
-<p><strong>To add animated captions in After Effects with Captions Gen, install its Windows panel, select a supported audio or video layer, choose a look and press Generate Captions.</strong> The panel transcribes the selected speech locally and places editable caption layers in your composition. The animation becomes part of the video image when you render it.</p>
-<p>I make Captions Gen. These instructions cover the <a href="/news/captions-gen-1-1-9.html">public 1.1.9 release</a>, tested with After Effects 2026 on Windows 11.</p>
+        body=quick(
+"To add animated captions in After Effects, install the free Captions Gen panel (Windows), open <strong>Window &gt; Extensions &gt; Captions Gen</strong>, select a layer with speech, pick a look and click <strong>Generate Captions</strong>. It writes the captions from the audio and places editable, animated caption layers in your composition.",
+"Transcription runs on your own computer. Nothing is uploaded.",
+"Tested with After Effects 2026 on Windows 11. No Mac version yet.",
+) + """
+<p>I make Captions Gen. The steps below take you from install to your first rendered captions.</p>
 <figure class="caption-example"><img src="/img/guides/ae-first-captions-workflow.svg" alt="Illustrated After Effects workflow: select speech footage, transcribe locally on the CPU, create editable caption precomposition layers, then render captions into the picture." width="960" height="860" loading="lazy"><figcaption>Workflow illustration. The selected media supplies the speech; the generated caption layers stay editable in the project. <a href="/img/guides/ae-first-captions-workflow.svg">Open full size</a>.</figcaption></figure>
 <div class="tldr"><p class="t">Before your first caption</p><ul>
 <li>Use After Effects 2026 on Windows 11 for the tested public configuration.</li>
@@ -87,7 +91,7 @@ AE_POSTS = {
     "edit-captions-in-after-effects": dict(
         app="After Effects",
         published="2026-11-09",
-        modified="2026-11-09",
+        modified="2026-12-08",
         title="Edit Captions in After Effects | Captions Gen",
         desc="Correct caption text, use whole-word find and replace, and repair highlights after manual Source Text edits in the Captions Gen After Effects panel.",
         h1="Edit caption text and update timing in After Effects",
@@ -99,13 +103,16 @@ AE_POSTS = {
             ("When should I use Update animation?",
              "Use it when offered after manually changing Source Text inside a supported generated caption. Return to the parent composition and select that caption. This is different from saving through the panel's caption editor."),
             ("Can I replace a repeated word across a composition?",
-             "The AE Captions tab has whole-word, case-insensitive find and replace, with previews before Replace all. It works on the generated captions listed for the current composition. The public 1.1.9 panel marks this feature free during early access."),
+             "The AE Captions tab has whole-word, case-insensitive find and replace, with previews before Replace all. It works on the generated captions listed for the current composition."),
             ("Does Apply style change the caption wording?",
              "Use Apply style for the current batch's look. Use the caption editor or find/replace for text corrections. Grouping changes can regenerate captions, so check the result and keep a saved project before wider changes."),
         ],
-        body="""
-<p><strong>To correct a Captions Gen caption in After Effects, open the panel's Captions tab, choose the caption, change its text and press Save caption.</strong> The save updates text and animation together. Use the separate Update animation action after a manual Source Text edit, when the panel offers it.</p>
-<p>This guide covers the public <a href="/news/captions-gen-1-1-9.html">1.1.9 Windows panel</a>. It assumes you already have generated captions. For installation and your first batch, start with <a href="how-to-add-captions-in-after-effects.html">adding captions in After Effects</a>.</p>
+        body=quick(
+"To fix a caption in After Effects, open the Captions Gen panel's <strong>Captions</strong> tab, pick the caption, change the words and click <strong>Save caption</strong>. The text and the word animation update together.",
+"Same mistake everywhere? Use <a href=\"#replace\">find and replace</a>.",
+"Edited Source Text by hand? Select that caption and click <strong>Update animation</strong>.",
+) + """
+<p>This guide assumes you already have generated captions. For installation and your first batch, start with <a href="how-to-add-captions-in-after-effects.html">adding captions in After Effects</a>.</p>
 <figure class="caption-example"><img src="/img/guides/ae-caption-editing-routes.svg" alt="Two illustrated correction routes: the Captions tab's Save caption writes text and animation together; manual Source Text editing requires returning to the parent composition and using Update animation when offered." width="960" height="900" loading="lazy"><figcaption>Editing illustration. A normal panel save and a manual Source Text change follow different timing paths. <a href="/img/guides/ae-caption-editing-routes.svg">Open full size</a>.</figcaption></figure>
 
 <h2 id="panel-edit">Correct a caption in the panel</h2>
@@ -148,7 +155,7 @@ AE_POSTS = {
     "after-effects-captions-not-showing": dict(
         app="After Effects",
         published="2026-11-09",
-        modified="2026-11-09",
+        modified="2026-12-08",
         title="After Effects Captions Not Showing: Fixes | Captions Gen",
         desc="Find why the Captions Gen panel, generated layers or exported captions are missing in After Effects. Check installation, speech source, visibility and range.",
         h1="After Effects captions not showing: find the failed step",
@@ -164,9 +171,11 @@ AE_POSTS = {
             ("Why does the work area not limit caption generation?",
              "Captions Gen reads supported selected source layers and their visible ranges. The composition work area is not its transcription selector. Render time-span settings control a separate stage of output."),
         ],
-        body="""
-<p><strong>When captions do not show in After Effects, first identify what is missing: the Captions Gen extension, a generated caption layer, or the captions in the exported file.</strong> Reinstalling the panel will not fix a layer excluded by Solo, and generating again will not fix an export that uses the wrong composition or time range.</p>
-<p>This checklist covers Captions Gen's public <a href="/news/captions-gen-1-1-9.html">1.1.9 Windows release</a>, tested with AE 2026 on Windows 11. It does not treat an SRT file as a generated Captions Gen layer. For the complete first-use procedure, follow <a href="how-to-add-captions-in-after-effects.html">the setup and first-captions guide</a>.</p>
+        body=quick(
+"First find out what's missing. <strong>The panel</strong> isn't in Window &gt; Extensions? Reinstall with After Effects selected. <strong>The caption layers</strong> are there but invisible? Check Solo, the eye icon and the layer's time range. <strong>Fine in AE but not in the export?</strong> Check the render's composition and time range.",
+"Reinstalling won't fix a hidden layer, and generating again won't fix a wrong render range.",
+) + """
+<p>This checklist is for the Captions Gen Windows panel, tested with AE 2026 on Windows 11. It does not treat an SRT file as a generated Captions Gen layer. For the complete first-use procedure, follow <a href="how-to-add-captions-in-after-effects.html">the setup and first-captions guide</a>.</p>
 <figure class="caption-example"><img src="/img/guides/ae-captions-troubleshooting.svg" alt="Troubleshooting illustration with three branches: missing extension means check installation; no generated layer means check engine, model and source; an existing invisible layer means check time, visibility, Solo and render range." width="960" height="880" loading="lazy"><figcaption>Troubleshooting illustration. Choose the branch that matches the failure. <a href="/img/guides/ae-captions-troubleshooting.svg">Open full size</a>.</figcaption></figure>
 
 <h2 id="panel">The extension is missing from the menu</h2>
@@ -212,7 +221,7 @@ AE_POSTS = {
     "word-by-word-captions-after-effects": dict(
         app="After Effects",
         published="2026-11-09",
-        modified="2026-11-25",
+        modified="2026-12-08",
         title="Word-by-Word Captions in After Effects | Captions Gen",
         desc="Choose one word at a time or a phrase with moving highlights in After Effects. Set caption grouping, karaoke color or pills, then check speech timing.",
         h1="Word-by-word captions in After Effects: layout or highlight?",
@@ -228,8 +237,10 @@ AE_POSTS = {
             ("Do I need a separate layer for every highlighted word?",
              "Not in this generated workflow. Captions Gen creates editable phrase precompositions and animates their words. A one-word layout instead makes individual words the grouping units."),
         ],
-        body="""
-<p><strong>For one word on screen at a time, set Captions Gen's Min words and Max words to 1. For a phrase that stays visible while the spoken word changes color or gains a pill, keep several words per caption and enable Highlight words as spoken.</strong> Both can look like word-by-word captions, but grouping and highlighting solve different problems.</p>
+        body=quick(
+"For word-by-word captions in After Effects with Captions Gen: <strong>one word at a time</strong>, set Min words and Max words to 1. <strong>Whole phrase visible with the spoken word lighting up</strong>, keep several words and turn on <strong>Highlight words as spoken</strong>.",
+"Both are set in the panel's Customize tab before you generate.",
+) + """
 <p>Captions Gen is a free, Windows-only plugin for Premiere Pro and After Effects. In After Effects it creates editable caption precompositions. To install the panel and select your footage, follow the <a href="how-to-add-captions-in-after-effects.html">After Effects setup guide</a>.</p>
 <h2 id="native-example">Watch the highlight move in After Effects</h2>
 <figure class="caption-example"><video controls playsinline preload="none" width="1280" height="720" style="display:block;max-width:100%;height:auto" poster="/img/guides/after-effects-word-highlights.png" aria-label="After Effects render of a spoken sentence with a yellow word highlight"><source src="/samples/after-effects-word-highlights.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/samples/after-effects-word-highlights.vtt"></video><figcaption>Rendered in After Effects 26.5 on Windows with Captions Gen 1.1.14. The Base speech model supplied the word timings. The project contains five caption precompositions with editable text. <a href="/samples/after-effects-word-highlights.mp4">Open the finished video</a>.</figcaption></figure>
