@@ -574,15 +574,19 @@ body=quick(
 """)
 
 P["free-caption-plugin-premiere-pro"] = dict(
-modified='2026-11-25',
+modified='2026-12-08',
 title="Free Caption Plugin for Premiere Pro: Auto Captions, No Watermark",
 desc="Yes: Captions Gen is free for Premiere Pro 25.6+ on Windows. Check no-watermark limits, local transcription, direct download and setup steps.",
 h1="Free caption plugins for Premiere Pro",
 rel=["best-caption-plugin-premiere-pro","free-caption-templates-premiere-pro","hormozi-style-captions-premiere-pro"],
 faq=[('Is there a free animated caption plugin for Premiere Pro?', 'Yes. Captions Gen is free for Premiere Pro 25.6 or newer on 64-bit Windows supported by your Premiere version. It creates editable animated captions with local transcription, no watermark and no transcription time cap. Adobe Premiere Pro is a separate paid subscription.'), ('Is Captions Gen a 15-minute trial?', 'No. The 15-minute limit was removed in <a href="/news/captions-gen-1-1-0.html">version 1.1.0 on 21 October 2026</a>. The current release has no transcription time cap, watermark or subscription. Paid features are planned for the future.'), ('Do I need a card to download Captions Gen?', 'No. The current installer downloads directly, without an email address or payment card. Newsletter signup is optional. See <a href="/product.html">current product facts and download details</a>.'), ('Does Captions Gen upload my footage for transcription?', 'No. Transcription processes your audio locally on your CPU. Initial speech-model downloads and update checks use the internet. Local transcription does not mean the plugin makes no network requests.'), ('Does Captions Gen work on Mac or older Premiere versions?', "The current public release supports Windows and Premiere Pro 25.6 or newer. Mac and Premiere versions before 25.6 are not supported. Your computer must also meet Adobe's requirements for its installed Premiere version."), ('Does the free release also support After Effects?', 'Yes. The <a href="/product.html">current Windows setup</a> offers Premiere Pro, After Effects, or Both. The panel has been tested with After Effects 2026 on Windows 11; earlier After Effects versions are not certified. Both panels share the engine and Models folder.'), ('Can Captions Gen export SRT or translate captions?', "The public release creates editable animated graphics. It does not provide native subtitle-track conversion or translation. Use Premiere's native caption workflow when you need an SRT sidecar or selectable captions.")],
 body="""
-<p><strong>Yes. <a href="/product.html">Captions Gen</a> is a free animated caption plugin for Adobe Premiere Pro 25.6 or newer on Windows, with no watermark and no transcription time cap.</strong> It uses local CPU transcription and places editable, word-timed Motion Graphics clips on your timeline. Download the installer directly without an email address or payment card. Adobe Premiere Pro is a separate paid application.</p>
-<p>I make Captions Gen. I checked the <a href="/news/captions-gen-1-1-14.html">1.1.14 Windows release</a> for this guide on 25 November 2026. Paid features are planned for the future; the current offer is not a promise that every future feature will remain free.</p>
+""" + quick(
+"Yes. <a href=\"/product.html\">Captions Gen</a> is a free caption plugin for Premiere Pro 25.6 or newer on Windows. It listens to your audio, writes the captions and animates them (the spoken word lights up). No watermark, no time limit, and no email or card to download.",
+"Want normal subtitles or an SRT file? Premiere's own <a href=\"how-to-add-captions-in-premiere-pro.html\">Speech to Text</a> already does that, included with Premiere.",
+"On a Mac? Look at <a href=\"#free-plugin-shortlist\">Cueline or Sylba</a> below.",
+) + """
+<p>I make Captions Gen. Transcription runs on your own computer, and the captions land on your timeline as light video clips (Smooth playback, the default) or as editable Motion Graphics. The basics, transcription and captioning, always stay free; paid extras are planned for later.</p>
 <h2 id="free-options">Choose a free workflow by output</h2>
 <p>Premiere's built-in Speech to Text is included with a paid Premiere plan and can make native caption tracks. Current versions offer Track Styles and a Single Word layout. That is the starting point when you need native subtitles, SRT or specified closed-caption delivery.</p>
 <p>Captions Gen is the graphics route for a moving highlight, pill background or animated caption design. Its 18 built-in presets and saved custom designs do not turn into a native subtitle track. Use the <a href="best-caption-plugin-premiere-pro.html">ten-option comparison</a> if you also want to compare other plugins, trials and paid plans.</p>
@@ -591,7 +595,7 @@ body="""
 <table class="spec"><thead><tr><th>Plugin</th><th>Documented free workflow</th><th>Compatibility and download</th></tr></thead><tbody>
 <tr><td><a href="https://conformlabs.co/cueline/">Cueline Captions</a></td><td>Local transcription to native Premiere caption tracks; free and MIT open source</td><td>Premiere 2022+; macOS and Windows; direct GitHub installers</td></tr>
 <tr><td><a href="https://sylba.app/en/premiere-pro-auto-captions/">Sylba</a></td><td>Free Captions section with animated graphics and SRT; no time cap or watermark; other sections have an optional Pro plan</td><td>Premiere 2022+; macOS and Windows; free sections require sign-in</td></tr>
-<tr><td><a href="/product.html">Captions Gen</a></td><td>Local CPU transcription to editable animated graphics; currently no time cap or watermark</td><td>Premiere 25.6+ on supported Windows; direct download, no email or card; no public Mac installer</td></tr>
+<tr><td><a href="/product.html">Captions Gen</a></td><td>Local CPU transcription to animated captions (smooth video clips or editable graphics); no time cap or watermark</td><td>Premiere 25.6+ on supported Windows; direct download, no email or card; no public Mac installer</td></tr>
 </tbody></table>
 <p>For native subtitle tracks, compare Cueline with Premiere's included tools. For animated captions on a Mac, check Sylba's current installer and terms. For Windows editors who also need composition layers, Captions Gen's same free setup includes an <a href="/after-effects.html">After Effects captions panel</a>. The Cueline and Sylba caption pages linked here describe Premiere workflows; they do not establish After Effects caption support.</p>
 <p class="sources">Competitor documentation checked 9 November 2026: <a href="https://conformlabs.co/cueline/">Cueline output, platforms and MIT licence</a>; <a href="https://sylba.app/en/premiere-pro-auto-captions/">Sylba captions, free limits and SRT</a>; <a href="https://sylba.app/en/">Sylba sign-in and Free/Pro sections</a>. Check those sources before installing; published capabilities are not test results.</p>
@@ -620,8 +624,8 @@ body="""
 <li>Play the sequence. Each word should turn yellow as you hear it. The preset supplies the highlights automatically.</li>
 </ol>
 <h3 id="edit-generated-words">Change one word after the captions are on the timeline</h3>
-<p>Pause the practice clip and select the generated graphic containing “yellow.” In the Captions Gen panel, change “yellow” to “gold” in <strong>Caption text</strong>, then click <strong>Apply caption</strong>. Play the line again. You should see “gold” light up when the voice says “yellow.” Change it back to “yellow” and click <strong>Apply caption</strong> to restore the original line.</p>
-<p>A one-word replacement keeps the existing highlight times. If you add or remove words, play the line back to check the new timing. If an older graphic has no Caption text field, edit it in Premiere's Properties panel and use <strong>Update animation</strong> if offered. To change the appearance of the whole batch, use <strong>Apply style</strong>.</p>
+<p>Open the panel's <strong>Captions</strong> tab. It lists every caption with its time. Click the line with “yellow,” change it to “gold” and click <strong>Update captions</strong>. Play the line again: “gold” lights up when the voice says “yellow.” Change it back the same way.</p>
+<p>A one-word swap keeps the existing highlight times. If you add or remove words, play the line back to check the timing. To change the look of all captions, use <strong>Apply style</strong>.</p>
 <p>Prefer to watch someone use it? Maradesa Oluwatobi Joel walks through Captions Gen in this <a href="https://www.youtube.com/watch?v=XloRduAn7oo">Premiere Pro video tutorial</a>.</p>
 <p>The <a href="/#custom">browser caption designer</a> lets you explore prepared sample text and designs. It does not transcribe files or place graphics into an Adobe project.</p>
 <h2 id="after-effects-free">The same free setup also offers After Effects</h2>
@@ -629,18 +633,22 @@ body="""
 <p>See the <a href="/after-effects.html">free After Effects captions plugin and output examples</a> before choosing it. After Effects uses Window &gt; Extensions &gt; Captions Gen. Follow the <a href="how-to-add-captions-in-after-effects.html">After Effects setup and first-caption guide</a> for supported source layers and composition-specific steps.</p>
 <h2 id="free-output-limit">Keep subtitle delivery separate</h2>
 <p>The plugin does not import SRT, convert native subtitle tracks, translate speech or add automatic B-roll in this public release. If the client needs selectable subtitles or a caption file, keep the <a href="how-to-add-captions-in-premiere-pro.html">native Premiere caption workflow</a> alongside the animated picture.</p>
-<p class="sources">Product references: <a href="/product.html">current facts and compatibility</a>, <a href="/news/captions-gen-1-1-0.html">removal of the trial cap</a>, <a href="/news/captions-gen-1-1-14.html">1.1.14 release notes</a>, and <a href="https://www.adobe.com/products/premiere/speech-to-text.html">Adobe's native Speech to Text</a>.</p>
+<p class="sources">Product references: <a href="/product.html">current facts and compatibility</a>, <a href="/news/captions-gen-1-1-0.html">removal of the trial cap</a>, <a href="/news/captions-gen-1-1-17.html">1.1.17 release notes (Smooth playback)</a>, and <a href="https://www.adobe.com/products/premiere/speech-to-text.html">Adobe's native Speech to Text</a>.</p>
 """)
 
 
 P["best-caption-plugin-premiere-pro"] = dict(
-modified='2026-11-25',
+modified='2026-12-08',
 title='Best Caption Plugins for Premiere Pro (2026): 10 Compared',
 desc="Compare ten Premiere Pro caption tools, including Cueline, Sylba and Captions Gen. Check free limits, platform support and how to edit the captions.",
 h1="Best caption plugins for Premiere Pro in 2026, compared",
 rel=["free-caption-plugin-premiere-pro","animated-captions-premiere-pro","capcut-vs-premiere-pro-captions"],
 body="""
-<p><strong>For free animated captions on Windows, Captions Gen is a suitable starting point. For native subtitles or SRT, start with Premiere's built-in caption tracks.</strong> For a Mac or a broader editing suite, compare the other tools below against the output and revision workflow you actually need.</p>
+""" + quick(
+"It depends on what you need. <strong>Normal subtitles or an SRT file:</strong> Premiere's built-in captions (free with Premiere). <strong>Free animated captions on Windows:</strong> Captions Gen. <strong>Free on a Mac:</strong> Cueline (subtitle tracks) or Sylba (animated). <strong>Already pay for AutoCut, FireCut or Premiere Assistant:</strong> try their captions first.",
+"The table below compares 10 options on output, price and platform.",
+"Test any of them on the same 30-second clip before you pay.",
+) + """
 <p>I make Captions Gen. This compares nine plugins and Premiere's native captions. I checked the vendor documentation on 9 November 2026 and revisited Smart Captions and Captions Gen on 25 November. I have not run a controlled accuracy or speed benchmark across them. Published features, pricing and trial terms are not proof that one engine will recognize your footage better.</p>
 <h2 id="choose-output">Choose the output before the subscription</h2>
 <p>A native caption track, editable title/MOGRT and rendered PNG animation support different correction steps. If a client changes a name after delivery, check whether you edit the timeline text, reopen the plugin's transcript or regenerate rendered media.</p>
@@ -649,7 +657,7 @@ body="""
 <p>Quoted amounts below are vendor-listed US dollar prices before applicable tax, checked on the stated date. Annual monthly equivalents require annual billing. Where a current amount or mode is unclear, follow the source rather than treating a missing figure as free.</p>
 <div class="ptable-wrap"><table class="ptable">
 <thead><tr><th>Tool</th><th>Output or workflow</th><th>Price and free entry</th><th>Important check</th></tr></thead><tbody>
-<tr class="pick"><td>Captions Gen<br>Made by me</td><td>Editable Premiere Motion Graphics; local CPU transcription</td><td>Free; direct download without an email or card</td><td>Windows, Premiere 25.6+; no native SRT conversion or public Mac installer</td></tr>
+<tr class="pick"><td>Captions Gen<br>Made by me</td><td>Animated captions as smooth video clips or editable Motion Graphics; local CPU transcription</td><td>Free; direct download without an email or card</td><td>Windows, Premiere 25.6+; no native SRT conversion or public Mac installer</td></tr>
 <tr><td>Premiere Pro built-in</td><td>Native caption track, Track Styles and Single Word layout</td><td>Included with paid Premiere</td><td>Use supported sidecar/embedded options when delivery requires them</td></tr>
 <tr><td>Cueline Captions</td><td>Native Premiere caption tracks; local whisper.cpp transcription</td><td>Free and MIT open source</td><td>Premiere 2022+ on macOS/Windows; choose it for subtitle tracks rather than assuming an animated-graphics output</td></tr>
 <tr><td>Sylba</td><td>Animated graphics, SRT or Dynamic Text; local transcription</td><td>Captions section: no time cap or watermark; free sign-in; optional Pro for other sections</td><td>Premiere 2022+ on macOS/Windows; check the Free/Pro split for other editing features</td></tr>
@@ -684,7 +692,7 @@ body="""
 <p>Local recognition processes audio on the computer; server recognition sends required data to the provider. A tool offering both can behave differently by mode. Read the current policy for client footage and check whether a model download, account or cloud API is needed.</p>
 <p>Keep the billing term explicit. An annual monthly equivalent is not a monthly cancellable charge. Usage can be shared with other AI features, so a quoted allowance is not automatically that many complete captioned projects.</p>
 <h2 id="captions-gen-fit">Captions Gen's scope</h2>
-<p>Captions Gen 1.1.14 has 18 built-in designs, saved presets and a preview. Use Apply style to change the look of a generated batch. To fix one word, select its graphic, edit Caption text in the plugin and click Apply caption. <a href="free-caption-plugin-premiere-pro.html#edit-generated-words">Try the correction on a six-second sample</a>. The current release has no watermark or transcription time cap.</p>
+<p>Captions Gen has 18 built-in designs, your own saved presets and a live preview. Captions play back as light video clips by default (<a href="smooth-caption-playback-premiere-pro.html">Smooth playback</a>), or as editable Motion Graphics if you prefer. Fix words in its Captions tab and click Update captions; <a href="free-caption-plugin-premiere-pro.html#edit-generated-words">try it on a six-second sample</a>. No watermark or time limit.</p>
 <p>One Windows setup offers Premiere Pro 25.6+ and an After Effects panel tested with After Effects 2026 on Windows 11, sharing the engine and Models folder. It does not include translation, native subtitle-track conversion or a public Mac installer. Paid features are planned. Check <a href="/product.html">current product facts</a> and the separate <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
 <p class="sources">Sources for the comparison: <a href="https://www.captionplug.com/">Caption Plug</a>; <a href="https://cutback.video/premiere-assistant/pricing">Premiere Assistant plans</a>; <a href="https://www.premierecopilot.com/en/pricing">PremiereCopilot limits</a> and <a href="https://www.premierecopilot.com/en/smart-captions">output</a>; <a href="https://aescripts.com/submachine/">SubMachine</a>; <a href="https://www.autocut.com/en/pricing/">AutoCut plans</a> and <a href="https://www.autocut.com/en/updates/">Advanced Mode notes</a>; <a href="https://firecut.ai/pricing/premiere-pro/">FireCut plans</a> and <a href="https://learn.firecut.ai/overview-premiere-pro/faq">caption editing/Mac FAQ</a>; <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html">Adobe Single Word captions</a>.</p>
 """)
@@ -940,13 +948,17 @@ body=quick(
 """)
 
 P["capcut-vs-premiere-pro-captions"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="CapCut vs Premiere Pro Captions: Which Should You Use?",
 desc="Choose CapCut or Premiere captions by editing workflow, export entitlement, subtitle handoff and correction steps. Compare SRT with burned-in animated video.",
 h1="CapCut vs Premiere Pro captions",
 rel=["animated-captions-premiere-pro","best-caption-plugin-premiere-pro","captions-for-tiktok-reels-shorts-premiere-pro"],
 body="""
-<p><strong>Use the caption workflow that keeps your text, timing and revisions manageable.</strong> If the edit already lives in Premiere, its native captions or an in-app graphics workflow can avoid a rendered round trip. If you edit in CapCut, check the caption tools and export entitlement in the actual account and platform before moving the project.</p>
+""" + quick(
+"Caption where you edit. <strong>Editing in Premiere?</strong> Use Premiere's own captions (included) or a Premiere plugin, so you never export to CapCut and back. <strong>Editing in CapCut?</strong> Its Auto Captions are quick, but check that your plan lets you export the caption style you picked.",
+"Moving captions from CapCut to Premiere? An SRT brings the words and timing, not the animated look.",
+"Want CapCut-style animated captions inside Premiere? See <a href=\"#captions-gen-route\">the in-Premiere option</a>.",
+) + """
 <p>This is a workflow comparison, not a controlled test of recognition accuracy or speed. I make Captions Gen, the Premiere/After Effects plugin discussed below.</p>
 <h2 id="capcut-or-premiere">Choose by what needs to stay editable</h2>
 <p>Premiere native captions remain a caption track and support suitable subtitle-file delivery. An animated graphic is a designed picture treatment. A video exported with CapCut captions burned in brings the visible words back as pixels; editing those words later requires returning to the source project or replacing that rendered treatment.</p>
@@ -972,8 +984,8 @@ body="""
 <p>Adobe's local Speech to Text and its cloud Translate captions are separate processing choices. Check the current upload behavior for the other tool and selected feature before using client footage. The presence of a desktop app alone does not establish that every operation is local.</p>
 <p>Premiere captions are included in a paid Adobe application. CapCut plans and export entitlements vary; use the price shown for the actual account rather than a general dollar figure from a different region. A plugin can have another billing model on top of its Adobe requirement.</p>
 <h2 id="captions-gen-route">An in-Premiere graphics option</h2>
-<p>Captions Gen 1.1.9 generates word-timed editable Motion Graphics with local CPU transcription on supported Windows systems. It has its own 18 built-in designs, customization and Apply style for a generated batch. These can provide bold highlights, pill backgrounds and animation without claiming to duplicate every CapCut template.</p>
-<p>The current plugin is free without a watermark or transcription time cap; Adobe Premiere is separate. It has no SRT import/conversion or translation feature. One installer also offers an <a href="how-to-add-captions-in-after-effects.html">After Effects panel</a>. Check <a href="/product.html">compatibility and output limits</a> before choosing the workflow.</p>
+<p>Captions Gen is a free Premiere panel for Windows that makes word-timed animated captions from your audio, on your own computer. It has 18 built-in designs (bold highlights, pill backgrounds, bounce) and your own presets. It doesn't copy CapCut's templates, but gives you that kind of look without leaving Premiere.</p>
+<p>It's free, with no watermark or time limit; Adobe Premiere is separate. It has no SRT import/conversion or translation feature. One installer also offers an <a href="how-to-add-captions-in-after-effects.html">After Effects panel</a>. Check <a href="/product.html">compatibility and output limits</a> before choosing the workflow.</p>
 <p class="sources">Checked 9 November 2026: CapCut's <a href="https://www.capcut.com/help/how-to-recognise-subtitles">desktop Auto Captions help</a>, <a href="https://www.capcut.com/help/difference-between-standard-and-pro-subscription">Standard/Pro distinction</a>, <a href="https://www.capcut.com/help/join-capcut-pro-for-exporting">export entitlement</a>, and <a href="https://www.capcut.com/help/captions-fail-to-export">caption export help</a>; Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/import-caption-file-from-third-party-service.html">SRT handoff</a>.</p>
 """)
 
