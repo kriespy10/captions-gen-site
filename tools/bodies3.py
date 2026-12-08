@@ -52,7 +52,7 @@ INSTALL = """<ol>
 
 # ---------------------------------------------------------------- Hormozi
 P3["hormozi-style-captions-premiere-pro"] = dict(
-published="2026-10-22", modified="2026-11-09",
+published="2026-10-22", modified='2026-12-08',
 image="/img/guides/hormozi-anatomy.png",
 title="Hormozi Style Captions in Premiere Pro: Font, Settings and Free Preset",
 desc="Recreate Hormozi style captions in Premiere Pro with bold fonts, a yellow word highlight and readable placement. Follow manual steps or use the free Bold Impact preset.",
@@ -68,14 +68,15 @@ faq=[
 ("Can I change the yellow to green?",
  "Yes. In Captions Gen, open the Customize tab and pick a different highlight color. Save it as your own preset so every video uses it."),
 ("Can I still edit the captions after generating them?",
- "Yes. Captions Gen places editable Motion Graphics clips on the Premiere timeline. In 1.1.9, correct the words in the caption editor and use Update animation when offered. Direct Properties text edits also need the animation update. New word timings can be estimated, so review the highlight against the voice."),
+ "Yes. Open the Captions tab in Captions Gen, fix any word, and click Update captions. New word timings can be estimated, so play the highlight back against the voice."),
 ("Does it work on Mac or in CapCut?",
  "This public Captions Gen release is for Windows, with Premiere Pro and After Effects panels. There is no public Mac installer or CapCut plugin. The manual Premiere method in this guide can also be used on a Mac."),
 ],
 body="""
 <p>To recreate Hormozi style captions in Premiere Pro, use heavy white caps, a dark outline and a yellow highlight that follows the spoken word. Keep the phrases short enough to read at phone size.</p>
 <p>You can build the highlight by hand with graphics, or start from Captions Gen's free Bold Impact preset on Windows. The settings below are a starting point for the look, not a claim about every caption in Alex Hormozi's videos.</p>
-""" + tldr(
+""" + quick(
+"Hormozi style captions are two or three words in heavy white caps, a thick black outline, and a yellow highlight on the word being spoken. In Premiere Pro you can build them by hand with graphics, or use the free <strong>Bold Impact</strong> preset in Captions Gen.",
 "Font: Montserrat Black or ExtraBold, all caps.",
 "Style: white text, thick black outline, a soft shadow.",
 "Highlight: the spoken word turns yellow (or green) and pops a little.",
@@ -168,12 +169,12 @@ body="""
 <p>On vertical video, the app's buttons cover parts of the frame. Put your captions a little below the middle, away from the bottom and the right edge.</p>
 """ + SAFE + """
 <h2 id="review">Fix words without losing the rhythm</h2>
-<p>In 1.1.9, a text correction and a style change are different jobs. Use this order rather than regenerating everything for every small change:</p>
-<ol>
-<li><strong>Correct the words.</strong> Use the caption editor. If you edit a graphic's text through Premiere's Properties instead, the existing animation does not automatically know the new wording.</li>
-<li><strong>Update animation.</strong> Use the panel's update action when offered, then listen to the affected phrase. Replacement words can receive estimated timing, so check the first and last highlighted word.</li>
-<li><strong>Restyle separately.</strong> Choose a look and use <strong>Apply style</strong> for appearance changes. Changing grouping can require transcription again; it is not just a color change.</li>
-</ol>
+<p>Fixing words and changing the look are two different jobs. You don't need to regenerate for a small fix:</p>
+""" + steps(
+"<strong>Fix the words</strong> in the panel's <strong>Captions</strong> tab, not in Premiere's Properties.",
+"<strong>Click Update captions.</strong> Then listen to that phrase: new words can get estimated timing.",
+"<strong>Change the look separately</strong> with <strong>Apply style</strong>. Changing how many words show at once may need a new Generate.",
+) + """
 <p>Need the same broad look in an After Effects composition? Use the separate <a href="word-by-word-captions-after-effects.html">After Effects word-by-word workflow</a>. Its native layers have a different editing workflow from Premiere graphics.</p>
 <h2 id="mistakes">Common mistakes</h2>
 <ul>
@@ -188,7 +189,7 @@ body="""
 
 # ---------------------------------------------------------------- MrBeast
 P3["mrbeast-style-captions-premiere-pro"] = dict(
-published="2026-10-22", modified="2026-11-09",
+published="2026-10-22", modified='2026-12-08',
 image="/img/guides/mrbeast-anatomy.png",
 title="MrBeast Style Captions in Premiere Pro: Font, Bounce and Free Preset",
 desc="Make MrBeast style captions in Premiere Pro with a comic font, thick outline and bouncing word highlight. Follow manual steps or try the free Beast Comic preset.",
@@ -211,12 +212,12 @@ faq=[
 body="""
 <p>For a MrBeast style caption look in Premiere Pro, start with a bold comic font, a thick outline and short phrases. A bright spoken-word highlight and a quick bounce give the text more movement.</p>
 <p>The settings below are a recipe you can adjust, rather than an exact match for every MrBeast video. Build it with graphic keyframes or try Captions Gen's free Beast Comic preset on Windows.</p>
-""" + tldr(
+""" + quick(
+"MrBeast style captions use a bold comic font, a very thick black outline, a bright green (or yellow) highlight on the spoken word and a quick bounce. Build it by hand with keyframed graphics in Premiere Pro, or use the free <strong>Beast Comic</strong> preset in Captions Gen.",
 "Font: a comic font like Bangers or Luckiest Guy, all caps.",
 "Style: a very thick black outline and a dark, short shadow.",
 "Highlight: the spoken word in neon green, yellow or cyan.",
 "Motion: distinguish the caption group's entrance from the spoken word's size and bounce.",
-"Free option: the Beast Comic preset in <a href=\"https://captionsgen.com/\">Captions Gen</a>.",
 ) + toc(
 ("what-it-is", "What MrBeast style captions are"),
 ("font", "The font"),
@@ -301,7 +302,7 @@ body="""
 <li><strong>Keep meaning together.</strong> A number without its unit, or a name split across cuts, can be harder to follow than a short phrase.</li>
 <li><strong>Watch the footage.</strong> If the shot already has a fast zoom or a reaction, try less caption movement. Compare with a still frame and normal-speed playback.</li>
 <li><strong>Check long words.</strong> A narrow comic font may fit a short English phrase but need a smaller size or different grouping in another language.</li>
-<li><strong>Correct, then update.</strong> After changing text, use <strong>Update animation</strong> when offered and check the active-word timing. Use <strong>Apply style</strong> for appearance; grouping changes can require another transcription.</li>
+<li><strong>Correct, then update.</strong> Fix words in the <strong>Captions</strong> tab, click <strong>Update captions</strong> and check the active-word timing. Use <strong>Apply style</strong> for appearance; grouping changes can require another transcription.</li>
 </ul>
 """ + SAFE + """
 <p>For native layers in a composition, follow <a href="word-by-word-captions-after-effects.html">word-by-word captions in After Effects</a>. Premiere's graphic keyframes and After Effects' layer controls are separate workflows.</p>

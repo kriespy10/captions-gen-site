@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to add text in Premiere Pro", "description": "Add titles and lower thirds with the Premiere Pro Type tool, style them in Properties, animate a simple fade and fix missing or covered text.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-11-09", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/how-to-add-text-in-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-title-workflow.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to add text in Premiere Pro", "item": "https://captionsgen.com/blog/how-to-add-text-in-premiere-pro.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to add text in Premiere Pro", "description": "Add titles and lower thirds with the Premiere Pro Type tool, style them in Properties, animate a simple fade and fix missing or covered text.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/how-to-add-text-in-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-title-workflow.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to add text in Premiere Pro", "item": "https://captionsgen.com/blog/how-to-add-text-in-premiere-pro.html"}]}]</script>
 <style>
   :root { --bg:#070708; --card:#151517; --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.14);
     --text:#f4f4f5; --muted:#8e8e93; --muted2:#b5b5ba; --blue:#0a84ff; --blue2:#3395ff; --yellow:#ffeb3b;
@@ -281,45 +281,48 @@
   </div>
 </div></nav>
 <main id="guide-content" tabindex="-1"><article><div class="col has-toc">
-<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#title-or-caption">Choose a title, subtitle or animated speech graphic</a></li><li><a href="#create-title">Create the text graphic</a></li><li><a href="#style-title">Style a title or lower third</a></li><li><a href="#animate-title">Animate a simple fade</a></li><li><a href="#text-problems">If the text is missing or uneditable</a></li><li><a href="#speech-text">For text that follows speech</a></li></ol></aside></div>
+<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#title-or-caption">Title or caption?</a></li><li><a href="#create-title">How to add a title</a></li><li><a href="#style-title">Style a title or lower third</a></li><li><a href="#animate-title">Make text fade in</a></li><li><a href="#text-problems">Text not showing or can't edit it</a></li><li><a href="#speech-text">Text that follows speech</a></li></ol></aside></div>
 <script>(function(){function f(){var l=[].slice.call(document.querySelectorAll('.toc-side a')),i=0;
 l.forEach(function(a,k){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<140)i=k});
 l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
 addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();</script>
 <p class="breadcrumbs"><a href="https://captionsgen.com/">Home</a> / <a href="https://captionsgen.com/blog/">Caption guides</a><span class="here"> / How to add text in Premiere Pro</span></p>
 <h1>How to add text in Premiere Pro</h1>
-<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-11-09">9 November 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
+<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-12-08">8 December 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
 <p class="app-guide"><strong>Premiere Pro guide.</strong> Using After Effects? <a href="how-to-add-captions-in-after-effects.html">Install its panel and create your first captions</a>.</p>
+<div class="quick"><p class="t">Quick answer</p><p class="a">To add text in Premiere Pro, pick the <strong>Type tool</strong> (press <kbd>T</kbd>), click in the Program Monitor and type. Premiere adds it to the timeline as a graphic. Change the font, size and color in <kbd>Window &gt; Properties</kbd>, and drag its edges on the timeline to set how long it shows.</p><ul><li>Adding text for what people say? Use <a href="how-to-add-captions-in-premiere-pro.html">captions</a> instead. Premiere writes and times them for you.</li><li>Text not showing? Check the playhead is on the graphic and nothing covers it. <a href="#text-problems">More fixes</a>.</li></ul></div>
+<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#title-or-caption">Title or caption?</a></li><li><a href="#create-title">How to add a title</a></li><li><a href="#style-title">Style a title or lower third</a></li><li><a href="#animate-title">Make text fade in</a></li><li><a href="#text-problems">Text not showing or can't edit it</a></li><li><a href="#speech-text">Text that follows speech</a></li></ol></details>
+<h2 id="title-or-caption">Title or caption?</h2>
+<ul>
+<li><strong>Titles, name labels (lower thirds), chapter headings:</strong> use the Type tool. That's this guide.</li>
+<li><strong>What people say:</strong> use <a href="how-to-add-captions-in-premiere-pro.html">captions</a>. Typing every line by hand takes forever.</li>
+<li><strong>Animated speech captions</strong> (word highlights): see <a href="animated-captions-premiere-pro.html">animated captions</a>.</li>
+</ul>
+<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-title-workflow.svg"><img src="/img/guides/native-title-workflow.svg" width="960" height="1000" loading="lazy" alt="Create title text in the Program Monitor, style the selected graphic, then set its timing and review the export"/></a><figcaption>Type it, style it, time it, check it.</figcaption></figure>
 
-<p><strong>Select the Type tool, click in Premiere Pro's Program Monitor and type your title.</strong> The result is a graphic in the sequence. Select it to adjust text and appearance in Properties, then set its duration on the timeline. For speech subtitles or SRT delivery, use a native caption track instead.</p>
-<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#title-or-caption">Choose a title, subtitle or animated speech graphic</a></li><li><a href="#create-title">Create the text graphic</a></li><li><a href="#style-title">Style a title or lower third</a></li><li><a href="#animate-title">Animate a simple fade</a></li><li><a href="#text-problems">If the text is missing or uneditable</a></li><li><a href="#speech-text">For text that follows speech</a></li></ol></details>
-<h2 id="title-or-caption">Choose a title, subtitle or animated speech graphic</h2>
-<p>A name label, lower third or chapter heading can be a text graphic without transcription. Dialogue that needs selectable subtitles belongs in a caption workflow. A designed, animated speech treatment can use graphics, but the delivered picture alone does not supply a subtitle file.</p>
-<p>Knowing which you need prevents a long edit full of manually typed titles when a <a href="how-to-add-captions-in-premiere-pro.html">transcript-to-caption workflow</a> would be more suitable.</p>
-<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-title-workflow.svg"><img src="/img/guides/native-title-workflow.svg" width="960" height="1000" loading="lazy" alt="Create title text in the Program Monitor, style the selected graphic, then set its timing and review the export"/></a><figcaption>Title workflow illustration. The graphic is a designed example, not an Adobe interface capture. <a href="/img/guides/native-title-workflow.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="create-title">Create the text graphic</h2>
-<ol>
-<li>Open the intended sequence and place the playhead near the title's start.</li>
-<li>Select the Type tool from the toolbar. With the standard keyboard layout, T is its shortcut; custom shortcuts can differ.</li>
-<li>Click in the Program Monitor and enter the wording. Check spelling before duplicating the title across several shots.</li>
-<li>Select the graphic on the timeline and inspect its start and end. Drag its edges to cover the required part of the edit.</li>
-<li>Preview the title with the underlying footage and audio, rather than judging only the text in isolation.</li>
-</ol>
-<p>Adobe's current instructions use the Properties panel. If an older tutorial sends you to Essential Graphics for editing text, look for the equivalent text and appearance controls in Properties in your installed version.</p>
+<h2 id="create-title">How to add a title</h2>
+<ol class="steps"><li>Put the playhead where the text should start.</li><li>Pick the <strong>Type tool</strong> in the toolbar (shortcut <kbd>T</kbd>).</li><li>Click in the Program Monitor and type. Check the spelling now, before you copy it around.</li><li>On the timeline, drag the graphic's edges to set how long it stays.</li><li>Play it with the footage and sound.</li></ol>
+<p>Older tutorials say Essential Graphics. In current Premiere, the same controls are in <strong>Properties</strong>.</p>
+
 <h2 id="style-title">Style a title or lower third</h2>
-<p>With the intended text layer selected, choose its font, weight, size and fill. Add a stroke or background when the footage makes the words hard to see. Check the longest name or line you expect to use, including accented characters.</p>
-<p>Use alignment controls for deliberate placement and leave room for the destination's player interface. A lower third should not cover an important face, demonstration or existing subtitle. For a vertical crop, review the graphic after reframing.</p>
-<p>To reuse a design, save an appropriate text style or duplicate a correctly prepared title and replace its wording. For native subtitles, the corresponding reuse mechanism is a <a href="premiere-pro-caption-presets.html">Track Style</a>; the two jobs should remain identifiable.</p>
-<h2 id="animate-title">Animate a simple fade</h2>
-<p>Start with a short title before building a complex animation. Select the graphic, open Effect Controls and locate the opacity property for the item or layer you intend to animate. Set the playhead at the desired start and enable its stopwatch.</p>
-<p>Set opacity to zero at the first keyframe, move forward and set it to full visibility. Preview the change, then add an exit later if needed. Check which level you animated: changing a whole graphic can affect every layer inside it. Use the relevant layer controls when only one part should move.</p>
-<p>For position or scale animation, use the same keyframe process and review the complete title at normal speed. Adobe also provides keyframe interpolation controls. A fast entrance should still leave enough time to read the words.</p>
-<h2 id="text-problems">If the text is missing or uneditable</h2>
-<p>Confirm that the playhead is inside the graphic's duration and its video track is enabled. Check for an opaque clip above it, off-frame placement, zero opacity or an unexpected animation keyframe.</p>
-<p>If typing creates another title, select the intended graphic and text layer before editing. If a font is substituted, install or activate the required family and weight, then check line breaks again. See the <a href="change-caption-font-premiere-pro.html">font troubleshooting guide</a> for related checks.</p>
-<h2 id="speech-text">For text that follows speech</h2>
-<p>Premiere's native Single Word layout can show a timed word at a time. For a moving highlight across a phrase, use timed graphics or a plugin such as Captions Gen. The current Windows plugin transcribes locally on the CPU and creates editable graphics; it does not convert those graphics into a native subtitle file.</p>
-<p>For a composition-based version, follow the <a href="how-to-add-captions-in-after-effects.html">After Effects caption guide</a>. For either app, render a short final-size sample and check the actual file before applying the design throughout the project.</p>
+<p>Select the text and pick the font, weight, size and color in Properties. Footage too busy? Add an outline or a background box. Test the longest name you'll use.</p>
+<p>Keep text off faces and away from where YouTube or TikTok put their buttons. Reuse a design by saving a text style, or copy a finished title and change the words.</p>
+
+<h2 id="animate-title">Make text fade in</h2>
+<ol class="steps"><li>Select the graphic and open <strong>Effect Controls</strong>.</li><li>Put the playhead at the start, click the stopwatch next to <strong>Opacity</strong> and set it to 0%.</li><li>Move a few frames forward and set Opacity to 100%.</li><li>Play it back. Add a fade-out at the end the same way.</li></ol>
+<p>The same works for position and scale. Keep it quick, but leave enough time to read.</p>
+
+<h2 id="text-problems">Text not showing or can't edit it</h2>
+<ul>
+<li>Is the playhead inside the graphic, and is its video track on?</li>
+<li>Is another clip covering it on a track above?</li>
+<li>Is it outside the frame, or is Opacity at 0%?</li>
+<li>Typing makes a new title? Select the existing graphic and its text layer first.</li>
+<li>Font looks wrong? Install or turn on the font, then check line breaks. See <a href="change-caption-font-premiere-pro.html">change caption font</a>.</li>
+</ul>
+
+<h2 id="speech-text">Text that follows speech</h2>
+<p>Premiere's <a href="word-by-word-captions-premiere-pro.html">Single Word captions</a> show one word at a time. For a line where the spoken word lights up, use timed graphics or <a href="/product.html">Captions Gen</a>, a free Windows panel that makes them from the audio. Using After Effects? See the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/stylize-text/create-titles.html">Type tool title workflow</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-images-and-graphics/animate-layers-using-the-effect-controls-panel.html">Effect Controls animation</a>, and <a href="/product.html">Captions Gen product facts</a>.</p>
 
 
