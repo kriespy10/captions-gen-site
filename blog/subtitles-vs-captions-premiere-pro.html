@@ -15,7 +15,7 @@
 <meta property="og:type" content="article">
 
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Subtitles vs captions in Premiere Pro", "description": "Choose Subtitle, CEA-608 or CEA-708 in Premiere Pro, then deliver burn-in, SRT or embedded captions. Learn which settings and files actually matter.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-11-09", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/subtitles-vs-captions-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-caption-delivery.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Subtitles vs captions in Premiere Pro", "item": "https://captionsgen.com/blog/subtitles-vs-captions-premiere-pro.html"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Subtitles vs captions in Premiere Pro", "description": "Choose Subtitle, CEA-608 or CEA-708 in Premiere Pro, then deliver burn-in, SRT or embedded captions. Learn which settings and files actually matter.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-08-26", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/subtitles-vs-captions-premiere-pro.html", "image": "https://captionsgen.com/img/guides/native-caption-delivery.svg"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Subtitles vs captions in Premiere Pro", "item": "https://captionsgen.com/blog/subtitles-vs-captions-premiere-pro.html"}]}]</script>
 <style>
   :root { --bg:#070708; --card:#151517; --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.14);
     --text:#f4f4f5; --muted:#8e8e93; --muted2:#b5b5ba; --blue:#0a84ff; --blue2:#3395ff; --yellow:#ffeb3b;
@@ -281,41 +281,46 @@
   </div>
 </div></nav>
 <main id="guide-content" tabindex="-1"><article><div class="col has-toc">
-<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#two-decisions">Make two decisions before creating captions</a></li><li><a href="#subtitle-format">Use Subtitle for flexible native subtitles</a></li><li><a href="#closed-caption-format">Use the requested closed-caption format</a></li><li><a href="#choose-output">Match the exported result to the request</a></li><li><a href="#switching-format">If the format was wrong</a></li><li><a href="#animated-graphics">Where animated graphics fit</a></li></ol></aside></div>
+<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#two-decisions">Two questions to answer first</a></li><li><a href="#subtitle-format">The Subtitle format (most videos)</a></li><li><a href="#closed-caption-format">CEA-608 and CEA-708 (TV)</a></li><li><a href="#choose-output">How to export each one</a></li><li><a href="#switching-format">Picked the wrong format?</a></li><li><a href="#animated-graphics">Where animated captions fit</a></li></ol></aside></div>
 <script>(function(){function f(){var l=[].slice.call(document.querySelectorAll('.toc-side a')),i=0;
 l.forEach(function(a,k){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<140)i=k});
 l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
 addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();</script>
 <p class="breadcrumbs"><a href="https://captionsgen.com/">Home</a> / <a href="https://captionsgen.com/blog/">Caption guides</a><span class="here"> / Subtitles vs captions in Premiere Pro</span></p>
 <h1>Subtitles vs captions in Premiere Pro</h1>
-<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-11-09">9 November 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
+<div class="meta">Published <time datetime="2026-08-26">26 August 2026</time> · Updated <time datetime="2026-12-08">8 December 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
 <p class="app-guide"><strong>Premiere Pro guide.</strong> Using After Effects? <a href="how-to-add-captions-in-after-effects.html">Install its panel and create your first captions</a>.</p>
+<div class="quick"><p class="t">Quick answer</p><p class="a">Subtitles show what people say, often in another language. Captions also describe sounds and who's speaking, for viewers who can't hear the audio. In Premiere Pro, both start the same way: you pick a <strong>format</strong> when you create them (Subtitle, CEA-608 or CEA-708), and later choose how to <strong>export</strong> them (burned in, a separate file, or inside the video).</p><ul><li>For YouTube, TikTok and most online video: use the <strong>Subtitle</strong> format.</li><li>For TV: use what the station asks for, usually <a href="closed-captions-premiere-pro.html">CEA-608 or CEA-708</a>.</li></ul></div>
+<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#two-decisions">Two questions to answer first</a></li><li><a href="#subtitle-format">The Subtitle format (most videos)</a></li><li><a href="#closed-caption-format">CEA-608 and CEA-708 (TV)</a></li><li><a href="#choose-output">How to export each one</a></li><li><a href="#switching-format">Picked the wrong format?</a></li><li><a href="#animated-graphics">Where animated captions fit</a></li></ol></details>
+<h2 id="two-decisions">Two questions to answer first</h2>
+<ol class="steps"><li><strong>What should the text say?</strong> Just the dialogue, a translation, or also speakers and sounds like [laughs]?</li><li><strong>What file does the viewer or client need?</strong> Words in the picture, an SRT file, or a TV caption stream?</li></ol>
+<p>The format doesn't fix the words for you. Always read the captions through.</p>
+<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-caption-delivery.svg"><img src="/img/guides/native-caption-delivery.svg" width="960" height="1000" loading="lazy" alt="Choose a caption format first, then choose visible burn-in, a sidecar subtitle file or a supported embedded stream"/></a><figcaption>First the format, then how it leaves Premiere.</figcaption></figure>
 
-<p><strong>In Premiere Pro, Subtitle is a caption-track format; burn-in, sidecar and embedded captions are delivery choices.</strong> CEA-608 and CEA-708 are other caption formats used in specified workflows. A subtitle can be selectable in a player, and a closed-caption track can be burned into the picture. Pick the format and delivery separately.</p>
-<p>The words also describe different editorial jobs. Dialogue subtitles often reproduce or translate speech. Accessibility captions can also identify speakers and meaningful sounds. A format choice does not add missing information or make an unchecked transcript accurate.</p>
-<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#two-decisions">Make two decisions before creating captions</a></li><li><a href="#subtitle-format">Use Subtitle for flexible native subtitles</a></li><li><a href="#closed-caption-format">Use the requested closed-caption format</a></li><li><a href="#choose-output">Match the exported result to the request</a></li><li><a href="#switching-format">If the format was wrong</a></li><li><a href="#animated-graphics">Where animated graphics fit</a></li></ol></details>
-<h2 id="two-decisions">Make two decisions before creating captions</h2>
-<p>First ask what text the viewer needs: dialogue, another language, speaker identification or sound descriptions. Then ask what file the recipient needs. A client asking for an SRT and a client asking for a CEA-708 stream have different delivery requirements, even if the video picture is identical.</p>
-<figure class="caption-example"><a class="diagram-link" href="/img/guides/native-caption-delivery.svg"><img src="/img/guides/native-caption-delivery.svg" width="960" height="1000" loading="lazy" alt="Choose a caption format first, then choose visible burn-in, a sidecar subtitle file or a supported embedded stream"/></a><figcaption>Workflow illustration. Caption format and delivery method are separate decisions. <a href="/img/guides/native-caption-delivery.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="subtitle-format">Use Subtitle for flexible native subtitles</h2>
-<p>Choose Subtitle in Create captions for an ordinary native subtitle track. Use Properties and a <a href="premiere-pro-caption-presets.html">Track Style</a> to keep its appearance consistent. Review the recognized words and caption boundaries after creation.</p>
-<p>Choose burn-in if the picture must retain the design. Choose a supported sidecar such as SRT when the destination should receive text and timing separately. Do not expect an SRT upload to reproduce a Premiere font, background box or animation. YouTube, for example, accepts basic UTF-8 SRT without its style markup.</p>
-<h2 id="closed-caption-format">Use the requested closed-caption format</h2>
-<p>CEA-608 and CEA-708 have their own stream, channel and formatting constraints. Ask the recipient which standard, service and output container they accept. Choose that format when creating the track, and keep a copy before changing an existing delivery setup.</p>
-<p>The available export choices depend on the track and container. Adobe lists different supported tracks for SCC, MCC, XML and other sidecars. An MP4 with visible words is not equivalent to a separately specified caption stream. The <a href="closed-captions-premiere-pro.html">closed-caption delivery guide</a> covers those checks.</p>
-<h2 id="choose-output">Match the exported result to the request</h2>
-<ol>
-<li>For words that must be visible in the picture, open Export, expand Captions and choose Burn Captions Into Video for the intended native track.</li>
-<li>For a separate file, choose a supported sidecar format and confirm the selected language track. Keep the resulting caption file with the matching video version.</li>
-<li>For embedded captions, use a supported container and caption format, then test in a compatible player with captions enabled.</li>
-<li>Export a short sample and inspect the actual file or loaded sidecar. The Program Monitor alone does not prove the delivery is correct.</li>
-</ol>
-<h2 id="switching-format">If the format was wrong</h2>
-<p>Save the project before replacing a reviewed caption track. Create a new track from the checked transcript with the required format, or work from the appropriate caption file. Compare text, timing, supported characters and export settings before removing the old version.</p>
-<p>If another language is needed, separate transcription from translation. Premiere's current Translate captions workflow creates another track using cloud services. Review that translation and keep track names clear. Captions Gen's public release does not translate speech.</p>
-<h2 id="animated-graphics">Where animated graphics fit</h2>
-<p>Premiere's Single Word layout can create native one-word captions. For a moving highlight inside a phrase, use <a href="highlight-words-in-captions-premiere-pro.html">timed graphics</a>. Captions Gen 1.1.9 produces editable Premiere graphics or After Effects caption layers using local CPU transcription. Those designs render into the picture; they do not supply an SRT sidecar.</p>
-<p>Keep a native track when subtitle delivery is also required, and maintain consistent corrections in both versions. If a sidecar exists but you see no text, check whether the player loaded it before changing the captions themselves.</p>
+<h2 id="subtitle-format">The Subtitle format (most videos)</h2>
+<p>Choose <strong>Subtitle</strong> in Create captions. You can style it freely in Properties and save the look as a <a href="premiere-pro-caption-presets.html">Track Style</a>. Then:</p>
+<ul>
+<li><strong>Burn it in</strong> if the look must stay (social media).</li>
+<li><strong>Export an SRT</strong> if viewers should turn it on and off (YouTube). An SRT doesn't keep your font or colors.</li>
+</ul>
+
+<h2 id="closed-caption-format">CEA-608 and CEA-708 (TV)</h2>
+<p>These are TV closed-caption standards, with stricter rules for fonts and characters. Ask the station which one, and which file type, they accept. Steps in the <a href="closed-captions-premiere-pro.html">closed captions guide</a>.</p>
+<details class="more"><summary>Which file types go with which format?</summary><div><p>Adobe lists different tracks per file type: SCC holds 608, MCC holds 608 and 708, XML and STL have their own sets. A video with words burned in is not the same as a separate caption stream a TV station asked for.</p></div></details>
+
+<h2 id="choose-output">How to export each one</h2>
+<ul>
+<li><strong>Words in the picture:</strong> Export &gt; Captions &gt; <strong>Burn Captions Into Video</strong>. See <a href="burn-in-captions-premiere-pro.html">burn in captions</a>.</li>
+<li><strong>Separate file:</strong> Export &gt; Captions &gt; <strong>Create Sidecar File</strong>. See <a href="import-srt-premiere-pro.html">SRT files</a>.</li>
+<li><strong>Inside the video:</strong> only with some formats and file types. Test in a player with captions turned on.</li>
+</ul>
+<p>Always open the exported file to check. Premiere's preview alone doesn't prove the export worked.</p>
+
+<h2 id="switching-format">Picked the wrong format?</h2>
+<p>Save the project, then create a new track from your checked transcript in the right format. Compare it with the old one before deleting anything. Need another language? Premiere's <strong>Translate captions</strong> makes a new track. See <a href="premiere-pro-captions-language.html">caption language</a>.</p>
+
+<h2 id="animated-graphics">Where animated captions fit</h2>
+<p>Animated captions, like word highlights, are graphics in the picture, not subtitles or closed captions. Premiere's <a href="word-by-word-captions-premiere-pro.html">Single Word layout</a> does one word at a time. For a moving highlight, see <a href="highlight-words-in-captions-premiere-pro.html">highlight words</a>. <a href="/product.html">Captions Gen</a> makes these automatically, but no SRT file, so keep a normal track if you need subtitles too.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html">caption formats and creation settings</a>, <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-caption-tracks.html">export choices</a>, <a href="https://support.google.com/youtube/answer/2734698?hl=en">YouTube caption-file support</a>, and <a href="/product.html">Captions Gen product facts</a>.</p>
 
 

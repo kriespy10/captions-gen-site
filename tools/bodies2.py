@@ -4,36 +4,48 @@ from guidekit import quick, stats, steps, more, tip, note
 P = {}
 
 P["subtitles-vs-captions-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="Subtitles vs Captions in Premiere Pro: What's the Difference?",
 desc="Choose Subtitle, CEA-608 or CEA-708 in Premiere Pro, then deliver burn-in, SRT or embedded captions. Learn which settings and files actually matter.",
 h1="Subtitles vs captions in Premiere Pro",
 rel=["how-to-add-captions-in-premiere-pro","closed-captions-premiere-pro","how-to-add-subtitles-in-premiere-pro"],
-body="""
-<p><strong>In Premiere Pro, Subtitle is a caption-track format; burn-in, sidecar and embedded captions are delivery choices.</strong> CEA-608 and CEA-708 are other caption formats used in specified workflows. A subtitle can be selectable in a player, and a closed-caption track can be burned into the picture. Pick the format and delivery separately.</p>
-<p>The words also describe different editorial jobs. Dialogue subtitles often reproduce or translate speech. Accessibility captions can also identify speakers and meaningful sounds. A format choice does not add missing information or make an unchecked transcript accurate.</p>
-<h2 id="two-decisions">Make two decisions before creating captions</h2>
-<p>First ask what text the viewer needs: dialogue, another language, speaker identification or sound descriptions. Then ask what file the recipient needs. A client asking for an SRT and a client asking for a CEA-708 stream have different delivery requirements, even if the video picture is identical.</p>
-<figure class="caption-example"><img src="/img/guides/native-caption-delivery.svg" width="960" height="1000" loading="lazy" alt="Choose a caption format first, then choose visible burn-in, a sidecar subtitle file or a supported embedded stream"/><figcaption>Workflow illustration. Caption format and delivery method are separate decisions. <a href="/img/guides/native-caption-delivery.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="subtitle-format">Use Subtitle for flexible native subtitles</h2>
-<p>Choose Subtitle in Create captions for an ordinary native subtitle track. Use Properties and a <a href="premiere-pro-caption-presets.html">Track Style</a> to keep its appearance consistent. Review the recognized words and caption boundaries after creation.</p>
-<p>Choose burn-in if the picture must retain the design. Choose a supported sidecar such as SRT when the destination should receive text and timing separately. Do not expect an SRT upload to reproduce a Premiere font, background box or animation. YouTube, for example, accepts basic UTF-8 SRT without its style markup.</p>
-<h2 id="closed-caption-format">Use the requested closed-caption format</h2>
-<p>CEA-608 and CEA-708 have their own stream, channel and formatting constraints. Ask the recipient which standard, service and output container they accept. Choose that format when creating the track, and keep a copy before changing an existing delivery setup.</p>
-<p>The available export choices depend on the track and container. Adobe lists different supported tracks for SCC, MCC, XML and other sidecars. An MP4 with visible words is not equivalent to a separately specified caption stream. The <a href="closed-captions-premiere-pro.html">closed-caption delivery guide</a> covers those checks.</p>
-<h2 id="choose-output">Match the exported result to the request</h2>
-<ol>
-<li>For words that must be visible in the picture, open Export, expand Captions and choose Burn Captions Into Video for the intended native track.</li>
-<li>For a separate file, choose a supported sidecar format and confirm the selected language track. Keep the resulting caption file with the matching video version.</li>
-<li>For embedded captions, use a supported container and caption format, then test in a compatible player with captions enabled.</li>
-<li>Export a short sample and inspect the actual file or loaded sidecar. The Program Monitor alone does not prove the delivery is correct.</li>
-</ol>
-<h2 id="switching-format">If the format was wrong</h2>
-<p>Save the project before replacing a reviewed caption track. Create a new track from the checked transcript with the required format, or work from the appropriate caption file. Compare text, timing, supported characters and export settings before removing the old version.</p>
-<p>If another language is needed, separate transcription from translation. Premiere's current Translate captions workflow creates another track using cloud services. Review that translation and keep track names clear. Captions Gen's public release does not translate speech.</p>
-<h2 id="animated-graphics">Where animated graphics fit</h2>
-<p>Premiere's Single Word layout can create native one-word captions. For a moving highlight inside a phrase, use <a href="highlight-words-in-captions-premiere-pro.html">timed graphics</a>. Captions Gen 1.1.9 produces editable Premiere graphics or After Effects caption layers using local CPU transcription. Those designs render into the picture; they do not supply an SRT sidecar.</p>
-<p>Keep a native track when subtitle delivery is also required, and maintain consistent corrections in both versions. If a sidecar exists but you see no text, check whether the player loaded it before changing the captions themselves.</p>
+body=quick(
+    "Subtitles show what people say, often in another language. Captions also describe sounds and who's speaking, for viewers who can't hear the audio. In Premiere Pro, both start the same way: you pick a <strong>format</strong> when you create them (Subtitle, CEA-608 or CEA-708), and later choose how to <strong>export</strong> them (burned in, a separate file, or inside the video).",
+    "For YouTube, TikTok and most online video: use the <strong>Subtitle</strong> format.",
+    "For TV: use what the station asks for, usually <a href=\"closed-captions-premiere-pro.html\">CEA-608 or CEA-708</a>.",
+) + """
+<h2 id="two-decisions">Two questions to answer first</h2>
+""" + steps(
+    "<strong>What should the text say?</strong> Just the dialogue, a translation, or also speakers and sounds like [laughs]?",
+    "<strong>What file does the viewer or client need?</strong> Words in the picture, an SRT file, or a TV caption stream?",
+) + """
+<p>The format doesn't fix the words for you. Always read the captions through.</p>
+<figure class="caption-example"><img src="/img/guides/native-caption-delivery.svg" width="960" height="1000" loading="lazy" alt="Choose a caption format first, then choose visible burn-in, a sidecar subtitle file or a supported embedded stream"/><figcaption>First the format, then how it leaves Premiere.</figcaption></figure>
+
+<h2 id="subtitle-format">The Subtitle format (most videos)</h2>
+<p>Choose <strong>Subtitle</strong> in Create captions. You can style it freely in Properties and save the look as a <a href="premiere-pro-caption-presets.html">Track Style</a>. Then:</p>
+<ul>
+<li><strong>Burn it in</strong> if the look must stay (social media).</li>
+<li><strong>Export an SRT</strong> if viewers should turn it on and off (YouTube). An SRT doesn't keep your font or colors.</li>
+</ul>
+
+<h2 id="closed-caption-format">CEA-608 and CEA-708 (TV)</h2>
+<p>These are TV closed-caption standards, with stricter rules for fonts and characters. Ask the station which one, and which file type, they accept. Steps in the <a href="closed-captions-premiere-pro.html">closed captions guide</a>.</p>
+""" + more("Which file types go with which format?", """<p>Adobe lists different tracks per file type: SCC holds 608, MCC holds 608 and 708, XML and STL have their own sets. A video with words burned in is not the same as a separate caption stream a TV station asked for.</p>""") + """
+
+<h2 id="choose-output">How to export each one</h2>
+<ul>
+<li><strong>Words in the picture:</strong> Export &gt; Captions &gt; <strong>Burn Captions Into Video</strong>. See <a href="burn-in-captions-premiere-pro.html">burn in captions</a>.</li>
+<li><strong>Separate file:</strong> Export &gt; Captions &gt; <strong>Create Sidecar File</strong>. See <a href="import-srt-premiere-pro.html">SRT files</a>.</li>
+<li><strong>Inside the video:</strong> only with some formats and file types. Test in a player with captions turned on.</li>
+</ul>
+<p>Always open the exported file to check. Premiere's preview alone doesn't prove the export worked.</p>
+
+<h2 id="switching-format">Picked the wrong format?</h2>
+<p>Save the project, then create a new track from your checked transcript in the right format. Compare it with the old one before deleting anything. Need another language? Premiere's <strong>Translate captions</strong> makes a new track. See <a href="premiere-pro-captions-language.html">caption language</a>.</p>
+
+<h2 id="animated-graphics">Where animated captions fit</h2>
+<p>Animated captions, like word highlights, are graphics in the picture, not subtitles or closed captions. Premiere's <a href="word-by-word-captions-premiere-pro.html">Single Word layout</a> does one word at a time. For a moving highlight, see <a href="highlight-words-in-captions-premiere-pro.html">highlight words</a>. <a href="/product.html">Captions Gen</a> makes these automatically, but no SRT file, so keep a normal track if you need subtitles too.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html">caption formats and creation settings</a>, <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-caption-tracks.html">export choices</a>, <a href="https://support.google.com/youtube/answer/2734698?hl=en">YouTube caption-file support</a>, and <a href="/product.html">Captions Gen product facts</a>.</p>
 """)
 
@@ -405,42 +417,54 @@ body=quick(
 """)
 
 P["highlight-words-in-captions-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="How to Highlight Words in Captions in Premiere Pro",
 desc="Make a karaoke-style moving word highlight in Premiere Pro with timed graphics, or generate it with Captions Gen. Manual steps, edit checks and output limits.",
 h1="How to highlight words in captions in Premiere Pro",
 rel=["word-by-word-captions-premiere-pro","animated-captions-premiere-pro","premiere-pro-captions-to-graphics"],
-body="""
-<p><strong>To highlight the word being spoken while a whole phrase stays visible, use timed graphics.</strong> You can build a sequence of highlighted states manually or generate word-timed graphics with a plugin. Premiere's native Single Word layout is a different look: it shows one word at a time.</p>
-<h2 id="choose-highlight">Choose the effect before building it</h2>
-<p>A permanently yellow keyword, one word on screen, and a highlight moving through a sentence require different timing. A native Track Style keeps a caption's appearance consistent; it does not automatically move a colored word through the line as the voice changes.</p>
-<p>For a static emphasis, select the relevant text and change its appearance. For one word at a time, use the <a href="word-by-word-captions-premiere-pro.html">Single Word workflow</a>. The rest of this guide covers a multi-word phrase with an active spoken word.</p>
-<figure class="caption-example"><img src="/img/guides/native-word-highlight.svg" width="960" height="1000" loading="lazy" alt="The same phrase stays visible across three timed states while its active highlighted word moves with speech"/><figcaption>Timing illustration. The sample states explain a moving highlight; they are not Premiere screenshots or measured audio alignment. <a href="/img/guides/native-word-highlight.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="manual-highlight">Build a short moving highlight manually</h2>
-<ol>
-<li>Create and proofread the native captions. Save a duplicate sequence if you will also deliver SRT or closed captions.</li>
-<li>Select the phrase you want to animate and choose Graphics and Titles &gt; Upgrade Caption to Graphic. See the <a href="premiere-pro-captions-to-graphics.html">conversion guide</a> for the full preparation.</li>
-<li>Work on a short phrase first. In the graphic's text controls, select its first spoken word and change its fill color while leaving the other words readable.</li>
-<li>Locate the next word's onset by listening and scrubbing. Split the graphic there, then edit the next piece so the previous word returns to its normal appearance and the new word is highlighted.</li>
-<li>Repeat for the phrase. Keep the base font, position and line breaks consistent so the phrase does not jump between states.</li>
-<li>Play with sound at normal speed, then inspect the word changes frame by frame where they look early or late.</li>
-</ol>
-<p>This method creates a timed state for each word. A cut in the audio, a different reading or newly inserted words can require retiming those states. Adding a colored box introduces another layer to position and animate; it is not supplied automatically by the conversion command.</p>
-<h2 id="plugin-highlight">Generate word highlights with Captions Gen</h2>
-<p>I make Captions Gen. Its current 1.1.9 Windows release transcribes selected speech locally on the CPU and places editable Motion Graphics clips in Premiere. It offers color swaps, active-word size changes and pill backgrounds through its own designs.</p>
-<ol>
-<li>Install the supported panel using the <a href="free-caption-plugin-premiere-pro.html">setup guide</a>, then wait until the chosen speech model is ready.</li>
-<li>Select a suitable speech clip, choose a preset and adjust its design in Customize. Use the preview to check readability.</li>
-<li>Generate captions and review names, numbers, phrase breaks and highlight timing against the source audio.</li>
-<li>Use Apply style for changes to the generated batch's appearance. After changing words, use Update animation where offered and review timing again.</li>
-</ol>
-<p>Automatic transcription still needs review. Available timing can be retained after an edit, and added words can be aligned to source audio where possible. Estimated timing is not proof that the highlighted word matches the voice.</p>
-<h2 id="highlight-problems">Fix distracting highlight behavior</h2>
-<p>If the highlight is early throughout, compare it with the actual audio and check for a constant offset. If it changes after an edit, review the affected section rather than moving every caption. The <a href="fix-caption-timing-premiere-pro.html">timing guide</a> separates those cases.</p>
-<p>If the line moves when a word grows, reduce the active-word size change or use color alone. If the phrase is too dense, shorten the grouping and test another line break. A highlight should leave the rest of the phrase readable, including over a bright shot.</p>
-<h2 id="highlight-delivery">Export and retain subtitle delivery</h2>
-<p>These graphics render into the picture through video tracks. Keep their tracks enabled and test a short export. Keep a separate native caption track or sequence when SRT, selectable subtitles or broadcast captions are required.</p>
-<p>Captions Gen is free without a watermark or transcription time cap on supported Windows systems. Premiere Pro is separate and paid, and the plugin has no public Mac installer or translation feature. The <a href="how-to-add-captions-in-after-effects.html">After Effects panel</a> creates caption layers in a composition rather than using this Premiere graphic-splitting workflow.</p>
+body=quick(
+    "To highlight the word being spoken in Premiere Pro captions (the karaoke or CapCut look), you need timed graphics. Premiere's normal captions can't do it. Either <a href=\"#manual-highlight\">build it by hand</a> by converting captions to graphics and coloring each word in turn, or let a plugin like <a href=\"#plugin-highlight\">Captions Gen</a> do it for you.",
+    "Want one word on screen at a time instead? That's built in: <a href=\"word-by-word-captions-premiere-pro.html\">Single Word captions</a>.",
+    "Just one word always yellow? Select it and change its color. No timing needed.",
+) + """
+<h2 id="choose-highlight">Which highlight do you want?</h2>
+<ul>
+<li><strong>One word always colored</strong> (a keyword): select it in the caption and change the color.</li>
+<li><strong>One word on screen at a time:</strong> Premiere's <a href="word-by-word-captions-premiere-pro.html">Single Word layout</a>.</li>
+<li><strong>Whole line visible, the spoken word lights up:</strong> that's this guide.</li>
+</ul>
+<figure class="caption-example"><img src="/img/guides/native-word-highlight.svg" width="960" height="1000" loading="lazy" alt="The same phrase stays visible across three timed states while its active highlighted word moves with speech"/><figcaption>The line stays put. Only the highlight moves with the voice.</figcaption></figure>
+
+<h2 id="manual-highlight">Highlight words by hand</h2>
+""" + steps(
+    "Create and fix your captions first. Need an SRT too? Duplicate the sequence before the next step.",
+    "Select one caption and choose <strong>Graphics and Titles &gt; Upgrade Caption to Graphic</strong>. More in <a href=\"premiere-pro-captions-to-graphics.html\">convert captions to graphics</a>.",
+    "Select the first word in the graphic and give it a highlight color.",
+    "Find where the next word starts (listen and scrub), cut the graphic there, and move the color to the next word.",
+    "Repeat for the line. Keep the font and position the same so nothing jumps.",
+    "Play it with sound. Fix any word that changes too early or late.",
+) + """
+<p>It works, but it's slow: every word is a cut. And when you change the edit, you redo the timing. Fine for one hook line, painful for a whole video.</p>
+
+<h2 id="plugin-highlight">Highlight words automatically with Captions Gen</h2>
+<p>I make <a href="/product.html">Captions Gen</a>, a free Premiere panel for Windows. It listens to the audio and makes captions where the spoken word lights up: color swaps, bigger active words or pill backgrounds.</p>
+""" + steps(
+    "Install it with the <a href=\"free-caption-plugin-premiere-pro.html\">setup guide</a> and wait until the speech model is ready.",
+    "Select a clip with speech and pick a preset. Change colors and fonts in <strong>Customize</strong>.",
+    "Click <strong>Generate</strong>.",
+    "Read through the <strong>Captions</strong> tab: fix names and numbers, then click <strong>Update captions</strong>.",
+) + more("How accurate is the word timing?", """<p>The timing comes from the speech recognition, done on your own computer. It's usually close, but always play it back, especially after you change words. Edited words keep their timing where possible; new words are lined up with the audio where possible, otherwise estimated.</p>""") + """
+
+<h2 id="highlight-problems">The highlight looks off</h2>
+<ul>
+<li><strong>Always a bit early or late:</strong> check for a constant delay. See <a href="fix-caption-timing-premiere-pro.html">fix caption timing</a>.</li>
+<li><strong>Off after an edit:</strong> fix only that section.</li>
+<li><strong>The line jumps when a word grows:</strong> use a smaller size change, or color only.</li>
+<li><strong>Too many words:</strong> use shorter lines so the highlight is easy to follow.</li>
+</ul>
+
+<h2 id="highlight-delivery">Exporting highlighted captions</h2>
+<p>Highlighted captions are part of the picture, so they export with the video. They don't give you an SRT file. If a client needs subtitles too, keep a normal caption track. Using After Effects? See the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html">native Single Word layout</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-images-and-graphics/animate-layers-using-the-effect-controls-panel.html">graphics animation controls</a>, and <a href="/product.html">Captions Gen features and limits</a>.</p>
 """)
 
@@ -648,77 +672,93 @@ body="""
 """)
 
 P["word-by-word-captions-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="Word by Word Captions in Premiere Pro (One Word at a Time)",
 desc="Create one-word-at-a-time captions with Premiere Single Word layout, or use timed graphics for karaoke highlights. Setup, timing, styling and export checks.",
 h1="Word by word captions in Premiere Pro",
 rel=["highlight-words-in-captions-premiere-pro","animated-captions-premiere-pro","captions-for-tiktok-reels-shorts-premiere-pro"],
-body="""
-<p><strong>For one word at a time, choose Layout &gt; Single Word in Premiere Pro's Create Captions dialog.</strong> For a complete phrase with a moving spoken-word highlight, use timed graphics. These looks have different reading behavior and editing requirements.</p>
-<h2 id="two-word-looks">Choose which word-by-word look you mean</h2>
-<p>Single Word places each word in its own native caption clip. A karaoke-style graphic keeps several words visible and changes the active one. Reducing a phrase's character limit is not the same as choosing Premiere's dedicated Single Word layout.</p>
-<figure class="caption-example"><img src="/img/guides/native-single-word-layout.svg" width="960" height="1000" loading="lazy" alt="Single Word displays one word per native caption, while karaoke graphics retain a phrase and highlight its active word"/><figcaption>Concept illustration showing two different word-by-word treatments. <a href="/img/guides/native-single-word-layout.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="native-single-word">Create native Single Word captions</h2>
-<ol>
-<li>Open the intended sequence and switch to Window &gt; Workspaces &gt; Captions and Graphics if helpful.</li>
-<li>In the Text panel, transcribe the sequence if no appropriate transcript exists. Review spelling and names before creating captions.</li>
-<li>Open the Captions tab and choose Create captions from transcript.</li>
-<li>Expand Captioning Preferences. Under Layout, choose Single Word.</li>
-<li>Check the caption format, style and other timing settings, then create the captions.</li>
-<li>Play the new caption track with the audio. Inspect fast speech, pauses, names and word boundaries rather than assuming every generated word is correct.</li>
-</ol>
-<p>These steps follow Adobe's current Single Word instructions. If the option is absent, inspect the layouts supported by your installed version. Do not assume that an older Premiere version has the same dialog just because it can create ordinary captions.</p>
-<h2 id="style-single-word">Style and check the result</h2>
-<p>Select a caption and adjust it in Properties. Save and apply a <a href="premiere-pro-caption-presets.html">Track Style</a> for consistent appearance. Check both a short word and a long one so the selected font size works across the passage.</p>
-<p>Keep a word on screen for its intended speech moment, and inspect awkward gaps or flashes. A phrase-caption duration rule does not necessarily work for individual word clips. If fast dialogue is uncomfortable to read this way, try a short phrase layout instead of enlarging every word further.</p>
-<p>After changing the edit or source timing, review the affected captions. A previously aligned word track does not remain correct automatically after an unrelated audio trim or speed change.</p>
-<h2 id="karaoke-phrase">Keep a phrase visible with a moving highlight</h2>
-<p>For this look, retain the surrounding words while timing each highlight to the voice. You can <a href="premiere-pro-captions-to-graphics.html">upgrade native captions to graphics</a> and build timed states manually, or generate graphics with word timestamps.</p>
-<p>Captions Gen 1.1.9 provides the latter workflow on supported Windows systems. Select a suitable speech clip, choose a preset, generate and review the text and timing. It places editable Motion Graphics clips in Premiere and uses local CPU transcription. The <a href="highlight-words-in-captions-premiere-pro.html">highlight guide</a> covers the manual and plugin routes in more detail.</p>
-<h2 id="after-word-edit">After editing a word</h2>
-<p>For a native caption, correct the text and inspect the clip's timing. If one clip now contains a different number of words, check whether the intended one-word presentation still holds.</p>
-<p>For Captions Gen graphics, use Update animation where offered after changing the words, then listen again. Added words may need original-audio alignment or estimated timing. Apply style changes the design; it does not replace checking an edited transcript.</p>
-<h2 id="word-delivery">Choose the output before delivery</h2>
-<p>Native caption tracks can be exported through supported sidecar or burn-in settings. A single-word SRT contains many short entries; test how the destination displays them. It does not carry a plugin's pill, bounce or animated design.</p>
-<p>Graphic animations render into the picture. Keep a separate native track when the job needs selectable subtitles or an SRT file too. Check the <a href="premiere-pro-captions-not-exporting.html">export guide</a> if the preview and delivery differ.</p>
-<p>For After Effects, use its <a href="how-to-add-captions-in-after-effects.html">separate panel workflow</a>. The native Premiere Layout option described here is not an After Effects menu step. Captions Gen is free without a watermark or transcription time cap; Adobe applications are separate paid products.</p>
+body=quick(
+    "For word by word captions in Premiere Pro (one word at a time), open the Text panel, click <strong>Create captions</strong>, expand <strong>Captioning Preferences</strong> and set <strong>Layout</strong> to <strong>Single Word</strong>. Premiere puts each word on screen by itself, timed to the voice.",
+    "Want the whole line visible with each word lighting up as it's spoken? That's a different look: <a href=\"highlight-words-in-captions-premiere-pro.html\">highlight words</a>.",
+    "No Single Word option? Update Premiere. Older versions don't have it.",
+) + """
+<h2 id="two-word-looks">Two kinds of word-by-word captions</h2>
+<ul>
+<li><strong>One word at a time:</strong> each word appears alone. Built into Premiere (Single Word).</li>
+<li><strong>Karaoke style:</strong> the line stays, the spoken word changes color. Needs graphics or a plugin.</li>
+</ul>
+<figure class="caption-example"><img src="/img/guides/native-single-word-layout.svg" width="960" height="1000" loading="lazy" alt="Single Word displays one word per native caption, while karaoke graphics retain a phrase and highlight its active word"/><figcaption>Left: one word at a time. Right: karaoke-style highlight.</figcaption></figure>
+
+<h2 id="native-single-word">How to make one-word-at-a-time captions</h2>
+""" + steps(
+    "Open the sequence. Choose <kbd>Window &gt; Text</kbd>.",
+    "Transcribe the sequence and fix names and spelling.",
+    "In the Captions tab, choose <strong>Create captions from transcript</strong>.",
+    "Expand <strong>Captioning Preferences</strong> and set <strong>Layout</strong> to <strong>Single Word</strong>.",
+    "Click Create. Play it back and check fast speech, pauses and names.",
+) + """
+
+<h2 id="style-single-word">Make them look good</h2>
+<p>Select a caption and set the font, size and color in <kbd>Window &gt; Properties</kbd>. Save it as a <a href="premiere-pro-caption-presets.html">Track Style</a> so every word matches. Check a short word and a long one: the size has to work for both.</p>
+<p>If fast talking feels like a strobe light, try short phrases instead of single words. Changed the edit later? Check the captions in that part again.</p>
+
+<h2 id="karaoke-phrase">Karaoke style: the whole line with a moving highlight</h2>
+<p>You can build it by hand by <a href="premiere-pro-captions-to-graphics.html">converting captions to graphics</a> and coloring each word in turn. Or use <a href="/product.html">Captions Gen</a>, a free Premiere panel for Windows: pick a preset, click Generate, and the spoken word lights up for you. Full steps in <a href="highlight-words-in-captions-premiere-pro.html">highlight words in captions</a>.</p>
+
+<h2 id="after-word-edit">After you fix a word</h2>
+<p><strong>Premiere captions:</strong> fix the text and check the timing of that caption. <strong>Captions Gen:</strong> fix the word in the Captions tab, click <strong>Update captions</strong> and play it back.</p>
+
+<h2 id="word-delivery">Exporting word-by-word captions</h2>
+<p>Premiere's own captions can be burned in or exported as an SRT. A single-word SRT has lots of tiny entries, so test it where you upload. Animated captions are part of the picture and export with the video, but they don't make an SRT. Problems? See <a href="premiere-pro-captions-not-exporting.html">captions not exporting</a>. Using After Effects? See the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html">Single Word instructions</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-styles-for-captions.html">caption appearance controls</a>, and <a href="/product.html">Captions Gen output and limits</a>.</p>
 """)
 
 P["captions-for-tiktok-reels-shorts-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="Captions for TikTok, Reels and Shorts in Premiere Pro",
 desc="Prepare Premiere captions for vertical video: frame size, interface-safe placement, readable line breaks, word timing and burn-in or subtitle-file delivery.",
 h1="Captions for TikTok, Reels and Shorts in Premiere Pro",
 rel=["word-by-word-captions-premiere-pro","best-fonts-for-captions","burn-in-captions-premiere-pro"],
-body="""
-<p><strong>Set the vertical sequence first, then style captions at the size people will actually watch.</strong> A 1080 x 1920 sequence is a common 9:16 starting point. Keep words clear of the destination app's interface, review line breaks and timing, and test an exported sample on a phone.</p>
-<p>The destination, frame crop and amount of text matter more than copying one fixed position. TikTok, Reels and Shorts can display different overlays across devices and viewing modes. This guide's placement example is an illustration, not a universal platform safe-zone template.</p>
-<h2 id="vertical-sequence">Set the sequence and framing before captions</h2>
-<ol>
-<li>Choose the delivery aspect ratio and frame size for this version of the edit. Keep a separate sequence when also delivering landscape video.</li>
-<li>Reframe the footage and check faces, demonstrations and other visual information. Avoid placing captions over the subject simply because the lower centre is available.</li>
-<li>Finish the main cut before creating a large caption batch, then review timing after any later change to the speech.</li>
-<li>Check graphics and subtitle placement again if the sequence is resized or cropped after styling.</li>
-</ol>
-<figure class="caption-example"><img src="/img/guides/native-vertical-safe-area.svg" width="960" height="1000" loading="lazy" alt="Vertical-video planning checks the frame, caption reading area and destination interface before final export"/><figcaption>Placement illustration. Shown clearances are conceptual, not official TikTok, Reels or Shorts measurements. <a href="/img/guides/native-vertical-safe-area.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="vertical-readability">Choose readable text and line breaks</h2>
-<p>Use a clear font, sufficient contrast and a line length that fits the frame. For a 1080 x 1920 sample, 55 to 75 pixels and short lines can be starting experiments. They are not platform requirements; font metrics and the actual words change the result.</p>
-<p>Preview the longest likely phrase. Break at a natural language boundary rather than isolating a small function word or splitting a name. If the caption covers too much of the video, shorten the phrase or reduce the treatment rather than pushing it into interface controls.</p>
-<p>Test the font over the brightest and busiest shots. A restrained stroke or background can help. See the <a href="best-fonts-for-captions.html">font and readability guide</a> for a practical comparison process.</p>
-<h2 id="vertical-timing">Choose phrases, single words or a moving highlight</h2>
-<p>Native phrase captions work when the viewer benefits from reading ahead. Current Premiere versions also offer Single Word layout. A moving active-word highlight keeps a phrase visible and uses a different graphics workflow.</p>
-<p>Play the passage at normal speed with sound, then muted. Check whether the text remains understandable rather than assuming a fast animation improves the edit. Do not use one minimum-duration rule for both full phrases and individual words.</p>
-<p>If the recognised text is correct but the timing is wrong, use the <a href="fix-caption-timing-premiere-pro.html">timing checks</a>. If phrase splitting is awkward, revise caption boundaries and review the result with the speech.</p>
-<h2 id="vertical-interface">Check placement in the destination app</h2>
-<p>Render a short sample containing the intended caption position and upload a private or draft version where the destination permits it. Inspect the actual viewing screen, including controls, title text and any automatically displayed subtitles. Do this on the device or viewing mode that matters for the delivery.</p>
-<p>Do not label a generic percentage inset as a guaranteed safe area for every app. Leave room to adjust per platform. If the same video is distributed in several places, prepare platform-specific placement versions when necessary.</p>
-<h2 id="vertical-export">Export the intended caption treatment</h2>
-<p>Burn native captions into the picture when the design must remain visible in the video. In Export, expand Captions and check the selected track and burn-in option. If delivering an SRT too, export it separately and keep its language and edit version clear.</p>
-<p>Type-tool graphics and Captions Gen animations render through video tracks. Their visibility is not controlled by the native Captions export section. Check track output, clip duration and covering layers, then watch the exported file.</p>
-<h2 id="vertical-plugin">Animated designs inside the Adobe edit</h2>
-<p>Captions Gen 1.1.9 creates word-timed editable graphics in Premiere using local CPU transcription. It has 18 built-in presets, custom styling and Apply style for a generated batch. Review spelling and highlights after generation and text edits.</p>
-<p>The public Windows release is free without a watermark or transcription time cap. It does not supply SRT conversion or translation. Its <a href="how-to-add-captions-in-after-effects.html">After Effects panel</a> creates composition layers, while native Premiere subtitles remain a separate delivery workflow. See the <a href="free-caption-plugin-premiere-pro.html">setup and compatibility guide</a> before choosing that route.</p>
+body=quick(
+    "For TikTok, Reels and Shorts captions in Premiere Pro, start with a vertical 1080 x 1920 sequence, use big, short lines (a few words each), keep them away from the app's buttons at the bottom and right side, and <a href=\"burn-in-captions-premiere-pro.html\">burn them into the video</a>.",
+    "Want the TikTok-style look where each word lights up? See <a href=\"#vertical-plugin\">animated captions</a>.",
+    "Always check an exported test on your phone, inside the app.",
+) + """
+<h2 id="vertical-sequence">Set up the vertical video first</h2>
+""" + steps(
+    "Make a 9:16 sequence (1080 x 1920 is the usual size). Keep a separate sequence for the landscape version.",
+    "Reframe your shots so faces and important things stay visible.",
+    "Finish the edit <strong>before</strong> you make captions. Re-check them after any later cut.",
+    "Resized or cropped the sequence after styling? Check caption position again.",
+) + """
+<figure class="caption-example"><img src="/img/guides/native-vertical-safe-area.svg" width="960" height="1000" loading="lazy" alt="Vertical-video planning checks the frame, caption reading area and destination interface before final export"/><figcaption>Keep captions clear of faces and app buttons. The margins shown are examples, not official numbers.</figcaption></figure>
+
+<h2 id="vertical-readability">Make captions easy to read on a phone</h2>
+<ul>
+<li><strong>Short lines.</strong> A few words per caption. Long lines get cut off or shrink.</li>
+<li><strong>Big text.</strong> For 1080 x 1920, start around 55 to 75 pixels and test.</li>
+<li><strong>Break at natural pauses.</strong> Don't split a name or leave "a" or "the" alone on a line.</li>
+<li><strong>Contrast.</strong> Check the brightest and busiest shots. A thin outline or a box helps.</li>
+</ul>
+<p>Font ideas: <a href="best-fonts-for-captions.html">best fonts for captions</a>.</p>
+
+<h2 id="vertical-timing">Phrases, single words or a highlight?</h2>
+<ul>
+<li><strong>Short phrases:</strong> easiest to read.</li>
+<li><strong>One word at a time:</strong> Premiere's <a href="word-by-word-captions-premiere-pro.html">Single Word layout</a>.</li>
+<li><strong>Whole line with the spoken word lit up:</strong> needs <a href="highlight-words-in-captions-premiere-pro.html">timed graphics</a>.</li>
+</ul>
+<p>Watch it once with sound and once muted. Lots of people watch muted. Timing off? See <a href="fix-caption-timing-premiere-pro.html">fix caption timing</a>.</p>
+
+<h2 id="vertical-interface">Check where the app's buttons are</h2>
+<p>TikTok, Instagram and YouTube put likes, comments, your name and the description over the video, mostly at the bottom and the right. Export a short test, upload it as private or a draft, and look on your phone. Every app is a bit different, so for the best result, make a version per app.</p>
+
+<h2 id="vertical-export">Export with the captions burned in</h2>
+<p>For Premiere's own captions: open Export, expand <strong>Captions</strong> and choose <strong>Burn Captions Into Video</strong>. Text graphics and animated captions are already part of the picture: just make sure their video track is on. More in <a href="burn-in-captions-premiere-pro.html">how to burn in captions</a>.</p>
+
+<h2 id="vertical-plugin">Animated TikTok-style captions</h2>
+<p><a href="/product.html">Captions Gen</a> is a free Premiere panel for Windows that makes animated captions from your audio: the spoken word lights up, pops or gets a pill background. 18 presets, all editable. In a vertical sequence it automatically puts <strong>fewer words in each caption</strong> so lines fit.</p>
+<p>It doesn't make SRT files or translate. Setup and requirements: <a href="free-caption-plugin-premiere-pro.html">free caption plugin</a>. Using After Effects? See the <a href="how-to-add-captions-in-after-effects.html">After Effects guide</a>.</p>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/edit-projects/intro-to-editing/set-the-aspect-ratio-of-a-sequence.html">sequence aspect-ratio controls</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html">Single Word captions</a>, <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-caption-tracks.html">caption delivery</a>, and <a href="/product.html">Captions Gen facts</a>.</p>
 """)
 
@@ -959,40 +999,49 @@ body="""
 """)
 
 P["burn-in-captions-premiere-pro"] = dict(
-modified='2026-11-09',
+modified='2026-12-08',
 title="How to Burn In Captions in Premiere Pro (Export Settings)",
 desc="Burn native captions into Premiere video through Export settings, verify the intended tracks and keep a clean master or separate subtitle file when needed.",
 h1="How to burn in captions in Premiere Pro",
 rel=["premiere-pro-captions-not-exporting","captions-for-tiktok-reels-shorts-premiere-pro","closed-captions-premiere-pro"],
-body="""
-<p><strong>For native captions, open Export, expand Captions and choose Burn Captions Into Video.</strong> Check the intended caption tracks and export range, then render a short sample. The words become part of the video picture, so a player does not need to load a separate subtitle file to display that text.</p>
-<p>Graphics are different: Type-tool titles, upgraded captions and Captions Gen output render through video tracks. The native caption burn-in setting does not control those graphic clips.</p>
-<h2 id="burn-in-choice">Decide whether burn-in fits the delivery</h2>
-<p>Use burn-in when the delivered picture should retain a fixed caption design or the destination cannot take the required caption file. Use a native sidecar or supported embedded stream when the viewer or recipient needs separately selectable captions.</p>
-<p>A client can request both a captioned video and a clean video with subtitle files. Label those versions clearly. Once words are burned into a delivered image, turning off a player's CC button will not remove them.</p>
-<figure class="caption-example"><img src="/img/guides/native-caption-burn-in.svg" width="960" height="1000" loading="lazy" alt="Keep a clean master, burn the intended native caption track into a delivery copy, and export a separate subtitle file when required"/><figcaption>Delivery illustration. A visible-text copy and a clean subtitle-file delivery serve different purposes. <a href="/img/guides/native-caption-burn-in.svg">Open full-size diagram</a>.</figcaption></figure>
-<h2 id="burn-in-steps">Burn a native caption track into the picture</h2>
-<ol>
-<li>Open the intended final sequence and save the project.</li>
-<li>Enable the caption track or tracks meant to appear in this picture version. Disable unintended alternative-language tracks so they do not appear together.</li>
-<li>Check the caption text and timing in the Program Monitor, including a long line and a bright background shot.</li>
-<li>Open Export and expand Captions. Choose Burn Captions Into Video and inspect the available Caption Tracks.</li>
-<li>Set the correct export range, format and destination filename. Follow the recipient's picture and audio requirements.</li>
-<li>Export a short passage and open that actual new file. Verify that the text is visible without loading an SRT.</li>
-</ol>
-<p>Adobe documents burn-in for active caption tracks. If no relevant track appears, check whether your text is native captions or graphics, and confirm you opened the correct sequence.</p>
-<h2 id="burn-in-graphics">If the captions are graphics</h2>
-<p>Keep the graphic clips inside the export range with their video-track output enabled. Check text-layer visibility, opacity, animation boundaries and any opaque layer above the graphic. Export through the ordinary video rendering workflow.</p>
-<p>Captions Gen's Premiere Motion Graphics and After Effects caption layers use this picture-based output. They do not create a selectable caption stream or SRT sidecar. If required, retain the <a href="how-to-add-captions-in-premiere-pro.html">native caption workflow</a> alongside the animation.</p>
-<h2 id="burn-in-quality">Check quality at delivery size</h2>
-<p>Caption pixels are compressed with the rest of the video. Inspect fine strokes, outlines and small letters in the actual export, especially after scaling or a low-quality encode. No universal bitrate or font size guarantees readable text for every codec and frame size.</p>
-<p>Choose an appropriate export preset for the destination, then test the longest caption over changing footage. For a vertical social version, check a phone and the app's interface. See <a href="captions-for-tiktok-reels-shorts-premiere-pro.html">vertical caption placement</a> and <a href="best-fonts-for-captions.html">font readability</a> for those design checks.</p>
-<h2 id="clean-master">Keep a clean master when later changes are likely</h2>
-<p>If a colourist, translator or client will create another version, keep a sequence or master without burned-in text. A burned-in typo cannot be removed by deleting an SRT. Return to the source project, correct the caption and export a new delivery.</p>
-<p>When also supplying subtitle files, export each required language track and keep it matched to the video version. The <a href="import-srt-premiere-pro.html">SRT guide</a> explains the separate file handoff. Burn-in alone does not replace specified broadcast closed-caption data.</p>
-<h2 id="burn-in-problems">If text is missing or duplicated</h2>
-<p>If it is absent in the preview, check track visibility and caption time ranges before export. If it appears in the preview but not the file, inspect the export source, chosen caption option and intended track. Use a new filename for the test so an older file is not mistaken for the corrected result.</p>
-<p>If words appear twice, check for both graphics and native burn-in, multiple enabled language tracks or a receiving app adding another subtitle layer. Inspect which text is already part of the video before changing the caption file.</p>
-<p>The <a href="premiere-pro-captions-not-exporting.html">missing-export guide</a> separates native burn-in, sidecar, embedded and graphic cases. Check the final delivered file after the full export, not only the short test.</p>
+body=quick(
+    "To burn in captions in Premiere Pro, open <strong>Export</strong>, expand <strong>Captions</strong> and set <strong>Export Options</strong> to <strong>Burn Captions Into Video</strong>. The words become part of the picture, so they show everywhere, with no subtitle file needed.",
+    "Burned-in captions can't be turned off by the viewer. Keep a clean copy if you might need changes later.",
+    "Animated captions (graphics, Captions Gen) are already part of the picture. <a href=\"#burn-in-graphics\">Nothing to burn in</a>.",
+) + """
+<h2 id="burn-in-choice">Burn in, or a separate subtitle file?</h2>
+<ul>
+<li><strong>Burn in</strong> when the look must stay the same everywhere, like on TikTok, Reels or Shorts.</li>
+<li><strong>Separate file (SRT)</strong> when viewers should be able to turn captions on and off, like on YouTube.</li>
+<li><strong>Both</strong> is common: one captioned video plus a clean video with an SRT. Name them clearly.</li>
+</ul>
+<figure class="caption-example"><img src="/img/guides/native-caption-burn-in.svg" width="960" height="1000" loading="lazy" alt="Keep a clean master, burn the intended native caption track into a delivery copy, and export a separate subtitle file when required"/><figcaption>A clean master, a burned-in copy and an optional subtitle file.</figcaption></figure>
+
+<h2 id="burn-in-steps">How to burn captions into the video</h2>
+""" + steps(
+    "Open the final sequence and save the project.",
+    "Turn on only the caption track you want in this video. Turn off other languages so they don't show up together.",
+    "Play through and check a long line and a bright shot in the Program Monitor.",
+    "Open <strong>Export</strong>, expand <strong>Captions</strong> and choose <strong>Burn Captions Into Video</strong>.",
+    "Pick the range, format and a new file name, then export a short test.",
+    "Open the new file. The words should show without loading any subtitle file.",
+) + """
+
+<h2 id="burn-in-graphics">Animated captions and text graphics</h2>
+<p>Text from the Type tool, converted captions and captions from <a href="/product.html">Captions Gen</a> sit on <strong>video tracks</strong>. They're exported like any other video, so the Captions setting doesn't apply. Just make sure the track is on, the captions are inside the export range and nothing covers them.</p>
+<p>These don't give you an SRT file. If a client needs one too, keep a <a href="how-to-add-captions-in-premiere-pro.html">normal caption track</a> as well.</p>
+
+<h2 id="burn-in-quality">Make sure the text looks sharp</h2>
+<p>Captions get compressed with the video. Thin outlines and small letters can turn blurry. Watch the actual export, especially the longest caption over busy footage. Making a vertical video? Check it on a phone. See <a href="captions-for-tiktok-reels-shorts-premiere-pro.html">captions for TikTok, Reels and Shorts</a> and <a href="best-fonts-for-captions.html">best fonts for captions</a>.</p>
+
+<h2 id="clean-master">Keep a clean copy</h2>
+<p>A typo that's burned in stays in. You can't fix it by swapping a subtitle file. Keep a version without burned-in captions, so you can fix the text in Premiere and export again. Need an SRT as well? See <a href="import-srt-premiere-pro.html">SRT files</a>. TV stations may need <a href="closed-captions-premiere-pro.html">closed captions</a> instead.</p>
+
+<h2 id="burn-in-problems">Captions missing or showing twice</h2>
+<ul>
+<li><strong>Missing in Premiere too:</strong> turn on the track and check the captions are in range. See <a href="premiere-pro-captions-not-showing.html">captions not showing</a>.</li>
+<li><strong>Missing only in the file:</strong> check the Captions setting and that you opened the new export. See <a href="premiere-pro-captions-not-exporting.html">captions not exporting</a>.</li>
+<li><strong>Showing twice:</strong> you may have graphics plus burned-in captions, two language tracks on, or an app adding its own subtitles.</li>
+</ul>
 <p class="sources">Checked 9 November 2026: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/export-caption-tracks.html">burn-in and Caption Tracks options</a>, <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/supported-file-formats-for-captions.html">supported caption formats</a>, and <a href="/product.html">Captions Gen output limits</a>.</p>
 """)
