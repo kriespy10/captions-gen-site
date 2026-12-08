@@ -715,145 +715,157 @@ GUIDE_SIZES.update({
     "smooth-playback-captions-tab.png": (1200, 1000),
     "smooth-playback-choice.png": (1200, 820),
 })
+
+def quick(answer, *points):
+    """Plain-English answer box right under the title."""
+    pts = "".join(f"<li>{p}</li>" for p in points)
+    return f'<div class="quick"><p class="t">Quick answer</p><p class="a">{answer}</p>' + (f"<ul>{pts}</ul>" if pts else "") + "</div>"
+
+def stats(*items):
+    """Big-number cards: stats(("648 &rarr; <em>0</em>", "dropped frames"), ...)."""
+    return '<div class="stats">' + "".join(f'<div class="stat"><b>{n}</b><span>{l}</span></div>' for n, l in items) + "</div>"
+
+def steps(*items):
+    return '<ol class="steps">' + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
+
+def more(summary, html):
+    """Fold-away extra detail. Stays in the HTML for search and AI readers."""
+    return f'<details class="more"><summary>{summary}</summary><div>{html}</div></details>'
+
 P3["smooth-caption-playback-premiere-pro"] = dict(
 published="2026-12-08",
 modified="2026-12-08",
 image="/img/guides/smooth-playback-dropped-frames.png",
 title="Premiere Pro Dropping Frames With Captions? Smooth Playback",
 h1="Smooth playback with hundreds of captions in Premiere Pro",
-desc="Animated caption graphics can make Premiere Pro drop frames. See why, what Smooth playback in Captions Gen changes, and our test: 648 dropped frames down to 0.",
+desc="Animated captions can make Premiere Pro stutter and drop frames. See why, what Smooth playback in Captions Gen changes, and our test: 648 dropped frames down to 0.",
 rel=["free-caption-plugin-premiere-pro", "faster-captions-slower-pcs", "fix-caption-timing-premiere-pro"],
 faq=[
-("Why does Premiere Pro drop frames when I add animated captions?",
- "Most animated caption graphics in Premiere are Motion Graphics templates (MOGRTs). Premiere draws each one live, frame by frame, while it plays. A short video has a handful of them, but a talking-head edit can have hundreds, and drawing them all adds up to more work than your PC can finish in real time."),
+("Why does Premiere Pro stutter when I add animated captions?",
+ "Animated captions are usually Premiere graphics (Motion Graphics templates, or MOGRTs). Premiere draws every one of them again on every frame while it plays. With hundreds of captions, that's more work than many computers can finish in time, so Premiere skips frames."),
 ("What is Smooth playback in Captions Gen?",
- "A way to make captions in Premiere Pro. Captions Gen draws every caption once, ahead of time, and puts the result on your timeline as transparent video clips. Premiere plays them like footage, so playback stays smooth even with hundreds of captions."),
+ "A way to add captions in Premiere Pro. Captions Gen draws each caption once and puts it on your timeline as a see-through video clip. Premiere plays those clips like normal footage, so playback stays smooth."),
 ("Can I still edit captions with Smooth playback?",
- "Yes. Change words or timing in the Captions tab of the panel and click Update captions. Only the clips you changed are made again, usually in a second or two. If you prefer to change text and style right on the timeline, switch a sequence to Editable in Premiere from the ⋯ menu."),
-("Does Smooth playback work on a slow PC?",
- "It is built for that. Playing the finished clips takes about as much effort as playing your footage. Making them takes some CPU time once, after Generate, and that takes longer on a slower processor. We measured on a fast desktop and haven't timed an older laptop yet."),
+ "Yes. Fix words and timing in the Captions tab of the panel, then click Update captions. Only the captions you changed are made again, usually in a second or two."),
+("Does Smooth playback help on a slow or older PC?",
+ "That's who it's for. Playing the caption clips takes about as much effort as playing your footage. Making them takes a little time once, after Generate, and a slower PC needs longer for that step. We tested on a fast desktop and haven't timed an older laptop yet."),
 ("Do captions look different with Smooth playback?",
- "No. Your presets, styles and animations look the same in both modes. In our export test the captions landed on the same frames, with no halo around the edges."),
+ "No. Your presets, colors and animations look the same. In our export test the captions sat on the same frames, with no ugly edges."),
 ("Is Smooth playback free?",
  "Yes. It's part of Captions Gen 1.1.17 for Premiere Pro on Windows, and Captions Gen is free. Transcription and captioning always stay free."),
 ("Does Smooth playback work in After Effects?",
- "No, it's for Premiere Pro. In After Effects, Captions Gen makes native text layers, which After Effects previews in its own way."),
+ "No, it's for Premiere Pro. In After Effects, Captions Gen makes normal text layers."),
 ],
-body=tldr(
-    "Animated caption graphics in Premiere are drawn live while you play. Hundreds of them can make Premiere drop frames.",
-    "<strong>Smooth playback</strong> in Captions Gen 1.1.17 draws each caption once and places it as a transparent video clip, so Premiere plays it like footage.",
-    "In our 60 fps test, 25 seconds with captions dropped <strong>648 frames</strong> with graphics and <strong>0</strong> with Smooth playback.",
-    "You still edit words and timing, in the panel's Captions tab. Prefer the timeline? <strong>Editable in Premiere</strong> is one click away.",
+body=quick(
+    "Premiere redraws every animated caption on every frame, and that makes it stutter. Smooth playback draws each caption once as a video clip, so Premiere plays it like normal footage.",
+    "In our test, Premiere skipped <strong>648 frames</strong> in 25 seconds with normal caption graphics, and <strong>0</strong> with Smooth playback.",
+    "You still fix words and timing, in the panel's <strong>Captions</strong> tab.",
+    "It's free, and it's on by default in Captions Gen 1.1.17 for Premiere Pro.",
 ) + toc(
-    ("why", "Why Premiere drops frames with animated captions"),
-    ("how", "How Smooth playback works"),
-    ("test", "The test: 648 dropped frames down to 0"),
-    ("render", "How long it takes to make the clips"),
-    ("turn-on", "How to turn Smooth playback on or off"),
-    ("edit", "Editing captions in the Captions tab"),
+    ("why", "Why captions make Premiere stutter"),
+    ("how", "What Smooth playback does differently"),
+    ("test", "Our test: 648 skipped frames down to 0"),
+    ("turn-on", "How to turn it on"),
+    ("edit", "How to fix a word"),
     ("disk", "Disk space"),
-    ("choose", "Which mode should you pick?"),
-    ("tips", "More ways to stop dropped frames in Premiere"),
+    ("choose", "Smooth playback or Editable in Premiere?"),
+    ("tips", "Still stuttering? Try these"),
 ) + """
-<p>You finish a 10-minute talking-head edit, add word-by-word captions, press play, and Premiere starts to stutter. The yellow dropped-frame indicator lights up, scrubbing feels heavy and the audio runs ahead of the picture. Your footage played fine a minute ago. The captions are the new load.</p>
-<p>We made <strong>Smooth playback</strong> for that moment. We wanted Captions Gen to run well on more editors' computers, not only on fast desktops. Here's why caption graphics are heavy, what Smooth playback changes, and what we measured.</p>
+<p class="lede">You add word-by-word captions to a 10-minute video, press play, and Premiere starts to stutter. The video played fine a minute ago. The captions are the problem.</p>
+<p>We built <strong>Smooth playback</strong> so captions don't slow down your edit, even on a normal laptop. Here's what's going on and how to fix it.</p>
 
-<h2 id="why">Why Premiere drops frames with animated captions</h2>
-<p>Most animated captions in Premiere, from Captions Gen and from other caption tools, are <strong>Motion Graphics templates</strong> (MOGRTs). A MOGRT is a small After Effects-style graphic. Premiere draws it live on every frame while it plays: the text, the stroke, the shadow, the pop-in, the moving highlight.</p>
-<p>One graphic is cheap. A talking-head video gets a new caption every second or two, so a 10-minute edit can easily have 300 or more. On a 60 fps sequence, Premiere has about 16 milliseconds to finish each frame. When it can't draw the footage, the effects and the caption graphic in that time, it skips frames to keep up with the audio.</p>
-<p>That's why the same project can play fine on a powerful workstation and stutter on a laptop. The graphics aren't broken. They just ask for a lot of work during playback.</p>
+<h2 id="why">Why captions make Premiere stutter</h2>
+<p>Most animated captions in Premiere are small graphics. Premiere calls them <strong>Motion Graphics templates</strong>, or MOGRTs for short. Captions Gen made these too, and so do most other caption tools.</p>
+<p>Premiere draws each graphic again on every single frame: the words, the outline, the shadow, the pop-in and the moving highlight. One caption is easy. But a talking video gets a new caption every second or two, so a 10-minute video can have 300 or more.</p>
+<p>Your video plays at 30 or 60 pictures (frames) per second. If Premiere can't draw everything in time for the next frame, it skips that frame to keep up with the sound. That's the stutter you see.</p>
+""" + note("Nothing is broken. The same project can play fine on a powerful computer and stutter on a laptop, because the laptop runs out of time on each frame.") + """
 
-<h2 id="how">How Smooth playback works</h2>
-<p>Smooth playback moves that work to <em>before</em> you press play. After Generate, Captions Gen draws every caption once on your computer, with the same preset, font and animation, and saves it as a <strong>transparent video clip</strong>. The clips go on the caption track above your footage.</p>
+<h2 id="how">What Smooth playback does differently</h2>
+<p>Smooth playback does the drawing <em>before</em> you press play. After you click Generate, Captions Gen draws every caption once and saves it as a <strong>see-through video clip</strong>. The clips go on the track above your footage.</p>
 <ul>
-<li><strong>Premiere plays them like footage.</strong> Playing a video clip is a job Premiere is built to do fast. It doesn't have to draw any text while it plays.</li>
-<li><strong>The look stays the same.</strong> Presets, colors, highlights and animations match the graphics version.</li>
-<li><strong>Captions come in 10-second parts.</strong> Each part is cut between captions. When you change a word, only the part with that caption is made again.</li>
-<li><strong>Everything stays organized.</strong> The clips go into a <strong>Captions Gen</strong> bin in your project, in a folder named after the sequence.</li>
+<li><strong>Premiere plays them like footage.</strong> Playing video is what Premiere is best at. It doesn't have to draw any text while it plays.</li>
+<li><strong>Your captions look the same.</strong> Same preset, colors, highlight and animation.</li>
+<li><strong>Your project stays tidy.</strong> The clips go into a <strong>Captions Gen</strong> folder in your project, in 10-second pieces.</li>
 </ul>
 
-<h2 id="test">The test: 648 dropped frames down to 0</h2>
-<p>We counted dropped frames with Premiere's own dropped-frame indicator. The sequence was 60 fps, played back at full resolution.</p>
-""" + gfig("smooth-playback-dropped-frames.png",
+<h2 id="test">Our test: 648 skipped frames down to 0</h2>
+<p>We played the same video in Premiere and counted the skipped frames that Premiere reports.</p>
+""" + stats(
+    ("648", "skipped frames in 25 seconds with normal caption graphics"),
+    ("<em>0</em>", "skipped frames with Smooth playback"),
+    ("4 = 4", "the same as no captions at all, over 1 min 45 s"),
+) + gfig("smooth-playback-dropped-frames.png",
     "Bar chart of dropped frames in Premiere Pro. 25 seconds with captions: Editable in Premiere 648, Smooth playback 0. 1 minute 45 seconds of the same sequence: no captions 4, Smooth playback 4.",
-    "Dropped frames during playback in Premiere Pro, 60 fps sequence at full resolution. Fewer is better.") + """
-<table>
-<caption>Dropped frames during playback</caption>
-<thead><tr><th scope="col">What we played</th><th scope="col">Editable in Premiere</th><th scope="col">Smooth playback</th><th scope="col">No captions</th></tr></thead>
-<tbody>
-<tr><th scope="row">25 seconds with captions</th><td>648</td><td>0</td><td>not measured</td></tr>
-<tr><th scope="row">1 min 45 s, same sequence</th><td>not measured</td><td>4</td><td>4</td></tr>
-</tbody></table>
-<p>The second row matters most. With Smooth playback, Premiere dropped the same 4 frames it dropped with <strong>no captions at all</strong>. The captions added nothing we could measure to playback.</p>
-<p><strong>The PC:</strong> Windows 11 Home with an AMD Ryzen 7 9800X3D and 61.6 GiB of RAM, in December 2026. That's a fast desktop, and it still dropped 648 frames in 25 seconds with caption graphics. A slower PC drops more. We haven't run this test on an older laptop yet. Because Smooth playback adds about as much work as the footage itself, we expect the gap to be at least as big there.</p>
-<p>We also checked exports. The captions land on the same frames as on the timeline, and the edges of the text have no dark or light halo.</p>
+    "Skipped (dropped) frames while playing in Premiere Pro. Fewer is better.") + """
+<p>The last number matters most. Over a longer stretch, Premiere skipped the same 4 frames with Smooth playback as it did with <strong>no captions at all</strong>. The captions added no extra work that we could measure.</p>
+<p>We also exported the video. The captions appeared at exactly the right moments, with clean edges.</p>
+""" + more("Test details: the computer and settings",
+"""<p>Windows 11 Home desktop with an AMD Ryzen 7 9800X3D processor and 61.6 GiB of memory, tested in December 2026. The sequence was 60 frames per second, played at full resolution. We used Premiere's dropped-frame indicator to count.</p>
+<p>That's a fast computer, and it still skipped 648 frames with caption graphics. A slower computer skips more. We haven't run this test on an older laptop yet. Because Smooth playback adds about as much work as your footage itself, we expect the difference to be at least as big there.</p>""") + """
 
-<h2 id="render">How long it takes to make the clips</h2>
-<p>Smooth playback doesn't remove the work, it does it once. After Generate, the panel shows progress while it makes the clips. These are times from the same PC:</p>
+<h3>How long does it take to make the clips?</h3>
+<p>Smooth playback doesn't skip the work, it does it once. After you click Generate, the panel shows a progress bar while it makes the clips. On the same computer:</p>
 <table>
-<caption>Time to make Smooth playback clips</caption>
-<thead><tr><th scope="col">Sequence</th><th scope="col">Time</th></tr></thead>
+<thead><tr><th scope="col">Video</th><th scope="col">Time</th></tr></thead>
 <tbody>
-<tr><th scope="row">5 minutes, 1080p, 30 fps, bold preset</th><td>about 40 to 80 seconds</td></tr>
-<tr><th scope="row">5 minutes, 9:16 vertical</th><td>33 seconds</td></tr>
+<tr><th scope="row">5 minutes, HD (1080p)</th><td>about 40 to 80 seconds</td></tr>
+<tr><th scope="row">5 minutes, vertical (9:16)</th><td>33 seconds</td></tr>
 <tr><th scope="row">5 minutes, 4K</th><td>68 seconds</td></tr>
-<tr><th scope="row">30 minutes, 1080p</th><td>3.5 minutes</td></tr>
-<tr><th scope="row">Change one word, then Update captions</th><td>about 2 seconds</td></tr>
+<tr><th scope="row">30 minutes, HD (1080p)</th><td>3.5 minutes</td></tr>
+<tr><th scope="row">Fix one word, then Update captions</th><td class="good">about 2 seconds</td></tr>
 </tbody></table>
-<p>Heavier looks with strokes, shadows and highlights take longer than plain text. On a slower processor, expect these times to grow. You wait once, after Generate. After that, every playback and every scrub is light.</p>
+<p>Styles with outlines, shadows and highlights take longer than plain text. A slower computer takes longer too. You wait once. After that, playing and scrubbing stay smooth.</p>
 
-<h2 id="turn-on">How to turn Smooth playback on or off</h2>
-<p>Smooth playback is in Captions Gen 1.1.17 and newer, for Premiere Pro 25.6 or newer on Windows.</p>
-<ol>
-<li><strong>New installs</strong> start with Smooth playback. Select your clip, pick a preset and click Generate.</li>
-<li><strong>If you updated</strong> from an older version, the panel shows what's new and asks how you like to work. Pick <strong>Smooth playback</strong> or <strong>Editable in Premiere</strong>.</li>
-<li><strong>To change it later</strong>, open <strong>Settings</strong> in the panel. New captions use the mode you pick.</li>
-<li><strong>To switch a sequence that already has captions</strong>, open the <strong>⋯</strong> menu and choose <strong>Make playback smooth</strong> or <strong>Make editable in Premiere</strong>. Your words and timing carry over.</li>
-</ol>
-""" + gfig("smooth-playback-choice.png",
+<h2 id="turn-on">How to turn it on</h2>
+<p>You need Captions Gen 1.1.17 or newer and Premiere Pro 25.6 or newer on Windows.</p>
+""" + steps(
+    "<strong>New to Captions Gen?</strong> Smooth playback is already on. Select your clip, pick a style and click Generate.",
+    "<strong>Updated from an older version?</strong> The panel asks once how you like to work. Pick <strong>Smooth playback</strong>.",
+    "<strong>Want to change it later?</strong> Open <strong>Settings</strong> in the panel. New captions use the mode you pick.",
+    "<strong>Already have captions on a video?</strong> Open the <strong>⋯</strong> menu and choose <strong>Make playback smooth</strong>. Your words and timing stay the same.",
+) + gfig("smooth-playback-choice.png",
     "The Captions Gen choice screen: Pick how you like to work. Smooth playback, marked recommended, or Editable in Premiere. You can switch anytime in Settings.",
     "After the update, the panel asks once how you like to work. You can switch anytime in Settings.") + """
 
-<h2 id="edit">Editing captions in the Captions tab</h2>
-<p>A video clip has no text field to click in Premiere. So with Smooth playback, you edit in the <strong>Captions</strong> tab of the panel:</p>
-<ul>
-<li>Every caption is listed with its start time. The caption under the playhead is highlighted.</li>
-<li>Click a caption to fix a word. A preview shows the new look while you type, and a play button shows it at its real length.</li>
-<li>Use <strong>Start here</strong> and <strong>End here</strong> to move a caption's timing to the playhead.</li>
-<li>Your changes wait until you click <strong>Update captions</strong>. Then only the changed parts are made again. <strong>Revert</strong> throws the changes away.</li>
-</ul>
-""" + gfig("smooth-playback-captions-tab.png",
+<h2 id="edit">How to fix a word</h2>
+<p>A video clip has no text to click on in Premiere. So you fix words in the <strong>Captions</strong> tab of the Captions Gen panel:</p>
+""" + steps(
+    "Open the <strong>Captions</strong> tab. Every caption is listed with its time. The one under the playhead is highlighted.",
+    "Click a caption and type the fix. A preview shows how it will look.",
+    "To change timing, move the playhead and click <strong>Start here</strong> or <strong>End here</strong>.",
+    "Click <strong>Update captions</strong>. Only the captions you changed are made again. Changed your mind? Click <strong>Revert</strong>.",
+) + gfig("smooth-playback-captions-tab.png",
     "The Captions tab in Captions Gen: a list of captions with times, one being edited, a live preview, Start here and End here buttons, and an Update captions button.",
-    "Edit words and timing in the Captions tab, then click Update captions. Only the captions you changed are made again.") + """
-<p>Premiere's Undo works too. If you undo an Update, the Captions tab follows the timeline.</p>
+    "Fix words and timing in the Captions tab, then click Update captions.") + """
+<p>Premiere's Undo works too. If you undo an update, the Captions tab follows along.</p>
 
 <h2 id="disk">Disk space</h2>
-<p>The caption clips are video files, so they use disk space on your computer. How much depends on the look. In 1.1.17, a bold preset with stroke and shadow uses about 200 MB per minute of video, and simpler looks use less. A 30-minute 1080p video with a heavy look came to about 6.7 GB.</p>
-<p>To clean up, open the <strong>⋯</strong> menu and choose <strong>Free up disk space</strong>. It clears clips from sequences you deleted or haven't opened in 30 days. Removed files wait in a holding folder for 30 days and come back on their own if you open that project again. Before it makes clips, the panel also checks that your drive has enough room.</p>
-""" + tip("Keep your projects on a fast drive with some free space. An SSD helps Premiere read the caption clips and your footage at the same time.") + """
+<p>The caption clips are video files, so they take up space on your computer. Bold styles with outlines and shadows use the most, about 200 MB for every minute of video. A 30-minute video with a bold style came to about 6.7 GB. Simpler styles use less.</p>
+<p>To clean up, open the <strong>⋯</strong> menu and choose <strong>Free up disk space</strong>. It removes clips from videos you deleted or haven't opened in 30 days. Removed files wait in a holding folder for 30 days and come back by themselves if you open that project again.</p>
+""" + tip("Keep your projects on a fast drive (an SSD) with some free space. Premiere can then read your footage and the caption clips at the same time.") + """
 
-<h2 id="choose">Which mode should you pick?</h2>
-<p>Both modes make the same captions. They differ in where you edit them.</p>
+<h2 id="choose">Smooth playback or Editable in Premiere?</h2>
+<p>Both make the same captions. The difference is where you edit them.</p>
 <table>
 <thead><tr><th scope="col"></th><th scope="col">Smooth playback</th><th scope="col">Editable in Premiere</th></tr></thead>
 <tbody>
-<tr><th scope="row">What goes on the timeline</th><td>Transparent video clips</td><td>Premiere graphics (MOGRTs)</td></tr>
-<tr><th scope="row">Playback</th><td>Plays like footage</td><td>Drawn live while playing</td></tr>
-<tr><th scope="row">Where you change words</th><td>Captions tab in the panel</td><td>Premiere's own panels, on the timeline</td></tr>
-<tr><th scope="row">Disk space</th><td>Uses some for the clips</td><td>Next to none</td></tr>
-<tr><th scope="row">A good fit for</th><td>Long videos, many captions, laptops and older PCs</td><td>Short videos and fine-tuning single captions by hand</td></tr>
+<tr><th scope="row">On your timeline</th><td>See-through video clips</td><td>Premiere graphics</td></tr>
+<tr><th scope="row">Playing back</th><td>Like normal footage</td><td>Drawn while playing</td></tr>
+<tr><th scope="row">Fix words in</th><td>The Captions tab</td><td>Premiere itself</td></tr>
+<tr><th scope="row">Disk space</th><td>Some, for the clips</td><td>Almost none</td></tr>
+<tr><th scope="row">Best for</th><td>Long videos, lots of captions, laptops</td><td>Short videos, hand-tuning single captions</td></tr>
 </tbody></table>
-<p>We recommend <strong>Smooth playback</strong> for most edits, especially long ones. <strong>Editable in Premiere</strong> is great when you want to change a caption's text or style right on the timeline with Premiere's own tools. You can use both: switch one sequence with the ⋯ menu and leave the other as it is.</p>
+<p>We recommend <strong>Smooth playback</strong> for most videos, especially long ones. <strong>Editable in Premiere</strong> is great when you like changing a caption's text or style right on the timeline with Premiere's own tools. You can switch any video with the ⋯ menu.</p>
 
-<h2 id="tips">More ways to stop dropped frames in Premiere</h2>
-<p>Captions are one load. If Premiere still drops frames, these settings help with any project:</p>
+<h2 id="tips">Still stuttering? Try these</h2>
+<p>Captions are one cause. These Premiere settings help with any project:</p>
 <ul>
-<li><strong>Lower the playback resolution.</strong> In the Program Monitor, set it to 1/2 or 1/4. Exports still use full resolution.</li>
-<li><strong>Render previews for a heavy section.</strong> Set In and Out points and choose <strong>Sequence &gt; Render In to Out</strong>. The bar above the timeline turns green where previews are ready.</li>
-<li><strong>Use proxies for 4K or camera files.</strong> Lighter copies of your footage play faster while you edit.</li>
-<li><strong>Close other heavy apps</strong>, such as browsers with many tabs, while you play back.</li>
-<li><strong>Check your drive.</strong> Footage and caption clips on a nearly full or slow drive can make playback stutter.</li>
+<li><strong>Lower the preview quality.</strong> Under the video preview, set the resolution to 1/2 or 1/4. Your export still uses full quality.</li>
+<li><strong>Pre-render a heavy part.</strong> Mark it with In and Out points and choose <strong>Sequence &gt; Render In to Out</strong>. The bar above the timeline turns green when it's ready.</li>
+<li><strong>Use proxies for 4K or camera files.</strong> Proxies are lighter copies of your footage that play faster while you edit.</li>
+<li><strong>Close heavy apps</strong>, like a browser with lots of tabs.</li>
+<li><strong>Check your drive.</strong> A nearly full or slow drive can make playback stutter.</li>
 </ul>
-<p>To try Smooth playback, <a href="https://api.captionsgen.com/api/download/windows">download the free Windows setup</a>, or open <strong>Settings &gt; Check for updates</strong> in Captions Gen. The <a href="/news/captions-gen-1-1-17.html">1.1.17 release notes</a> list everything else in the update.</p>
+<p><a href="https://api.captionsgen.com/api/download/windows">Download Captions Gen free for Windows</a>, or update it from <strong>Settings &gt; Check for updates</strong> in the panel. The <a href="/news/captions-gen-1-1-17.html">1.1.17 release notes</a> list everything else in the update.</p>
 """,
 )
