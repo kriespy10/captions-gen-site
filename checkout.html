@@ -132,7 +132,7 @@
   let current = plans.find((p) => p.id === params.get("plan")) || year || plans[0];
   let opened = false;
 
-  const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
 
   function renderSwitch() {
     if (!(month && year)) return;
@@ -166,7 +166,7 @@
         displayMode: "inline",
         variant: "one-page",
         theme: "dark",
-        frameTarget: "checkout",
+        frameTarget: "checkout-container",
         frameInitialHeight: 480,
         frameStyle: "width:100%; min-width:312px; background-color:transparent; border:none;",
         successUrl: location.origin + location.pathname + "?done=1",
