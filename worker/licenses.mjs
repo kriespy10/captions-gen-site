@@ -180,7 +180,7 @@ async function webhook(request, env, now, fetchImpl) {
   const customerId = String(sub.customer_id || "");
   let email = "";
   try { email = String((await paddle(env, `/customers/${encodeURIComponent(customerId)}`, {}, fetchImpl)).email || "").toLowerCase(); }
-  catch { return json({ ok: false, error: "customer lookup failed" }, 502); } // Paddle retries later
+  catch (e) { return json({ ok: false, error: "customer lookup failed", detail: String(e.message || "").slice(0, 80) }, 502); } // Paddle retries later
   const key = newKey();
   const kh = await keyHash(env, key);
   await db.batch([
