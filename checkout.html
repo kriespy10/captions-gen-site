@@ -9,67 +9,175 @@
 <title>Get Captions Gen Pro · Captions Gen</title>
 <link rel="canonical" href="https://captionsgen.com/checkout.html">
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #070708; color: #f4f4f5; font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif; }
-  main, footer { max-width: 640px; margin: auto; padding: 28px 24px; }
-  h1 { font-size: 32px; line-height: 1.2; margin: 24px 0 8px; }
-  p { color: #b5b5ba; }
-  a { color: #69b5ff; }
-  .plans { display: grid; gap: 12px; margin: 24px 0; }
-  .plan { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border: 1px solid #242428; border-radius: 12px; background: #0f0f11; }
-  .plan strong { font-size: 18px; }
-  .plan .price { color: #f4f4f5; font-size: 20px; font-weight: 600; }
-  .plan s { color: #6b6b70; font-weight: 400; margin-right: 6px; }
-  .plan small { display: block; color: #8b8b90; }
-  .tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #ffeb3b; color: #000; font-size: 12px; font-weight: 600; }
-  button.buy { font: inherit; font-weight: 600; padding: 10px 18px; border: 0; border-radius: 8px; background: #3b82f6; color: #fff; cursor: pointer; white-space: nowrap; }
-  button.buy:disabled { opacity: .5; cursor: default; }
-  .note { font-size: 14px; }
-  footer { border-top: 1px solid #242428; font-size: 14px; }
+  :root { color-scheme: dark; --bg: #070708; --card: #0f0f11; --line: #242428; --text: #f4f4f5; --muted: #a1a1a8; --dim: #7c7c83; --blue: #3b82f6; --yellow: #ffeb3b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #69b5ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { max-width: 960px; margin: auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; }
+  .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .back { font-size: 14px; color: var(--muted); }
+  main { max-width: 960px; margin: auto; padding: 8px 24px 40px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 10px; letter-spacing: -.02em; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  .switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 18px; }
+  .switch button { font: inherit; font-weight: 600; font-size: 15px; padding: 11px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: #1b1b1f; color: var(--text); box-shadow: 0 0 0 1px #34343a inset; }
+  .switch .save { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: var(--yellow); color: #000; font-size: 11px; font-weight: 700; vertical-align: 1px; }
+  .price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .price .now { font-size: 44px; font-weight: 700; letter-spacing: -.02em; }
+  .price s { color: var(--dim); font-size: 20px; }
+  .price .per { color: var(--muted); }
+  .deal { margin: 6px 0 0; font-size: 14px; color: var(--yellow); }
+  .features { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 12px; }
+  .features li { padding-left: 28px; position: relative; color: #dcdce0; }
+  .features li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+  .features small { display: block; color: var(--dim); font-size: 14px; }
+  .free { color: var(--muted); font-size: 14px; padding-top: 16px; border-top: 1px solid var(--line); margin: 0; }
+  .pay { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; min-height: 320px; position: sticky; top: 16px; }
+  @media (max-width: 820px) { .pay { position: static; } }
+  .pay .loading { color: var(--dim); text-align: center; padding: 90px 0; }
+  .checkout-container { width: 100%; }
+  .trust { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 4px 0; color: var(--dim); font-size: 13px; }
+  .state { max-width: 520px; margin: 60px auto; text-align: center; }
+  .state h1 { font-size: 30px; }
+  .steps { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px 18px 42px; margin: 22px 0; color: #dcdce0; }
+  .steps li { margin: 6px 0; }
+  .state p { color: var(--muted); }
+  footer { max-width: 960px; margin: auto; padding: 22px 24px 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); }
+  footer a { color: var(--muted); }
 </style>
 </head>
 <body>
-<main>
-  <a href="/">← Captions Gen</a>
-  <div id="buy">
-    <h1>Captions Gen Pro</h1>
-    <p>Extra tools in the Captions Gen panel for Premiere Pro and After Effects. Captioning and styling stay free.</p>
-    <div class="plans" id="plans"><p>Loading prices…</p></div>
-    <p class="note">One license key works on up to 3 computers. Cancel any time. Full refund within 14 days. Secure checkout by Paddle, who handles payment and tax.</p>
+<header>
+  <a class="brand" href="/"><img src="/img/captions-gen-logo.svg" alt="">Captions Gen</a>
+  <a class="back" href="/">← Back to captionsgen.com</a>
+</header>
+
+<main id="buy">
+  <div class="grid">
+    <section>
+      <h1>Captions Gen Pro</h1>
+      <p class="lead">Extra tools for editors who caption every week, in the same panel for Premiere Pro and After Effects.</p>
+      <div class="switch" id="switch" role="group" aria-label="Billing period" hidden></div>
+      <div id="priceBox"></div>
+      <ul class="features">
+        <li><strong>Profiles</strong><small>Names, brands and spellings come out right, with a word list per creator or client.</small></li>
+        <li><strong>Batch captions</strong><small>Caption several sequences in one go.</small></li>
+        <li><strong>Speaker colors</strong><small>Each speaker gets their own color.</small></li>
+        <li><strong>Word Emphasis</strong><small>Key words stand out, with optional emojis.</small></li>
+        <li><strong>Clean-up</strong><small>Remove ums and uhs, and hide swear words, in one click.</small></li>
+        <li><strong>Motion Tracking</strong><small>Captions follow a person or an object.</small></li>
+        <li><strong>Translate</strong><small>Captions in 14 languages, translated on your own computer.</small></li>
+      </ul>
+      <p class="free">Transcription and animated captions always stay free. Pro only adds the tools above. One license key works on up to 3 computers, and Pro tools need an internet connection.</p>
+    </section>
+
+    <section>
+      <div class="pay"><div class="checkout-container" id="checkout"><div class="loading">Loading secure checkout…</div></div></div>
+      <div class="trust">
+        <span>Cancel any time</span>
+        <span>14-day refund</span>
+        <span>Secure checkout by Paddle, who handles payment and tax</span>
+      </div>
+    </section>
   </div>
-  <div id="done" hidden>
-    <h1>Thank you!</h1>
-    <p>Your license key is on its way to the email address you used at checkout. Open the Captions Gen panel, go to <strong>Settings &gt; Pro</strong>, paste the key and press <strong>Activate</strong>.</p>
+</main>
+
+<main id="done" hidden>
+  <div class="state">
+    <h1>You're in. Thank you!</h1>
+    <p>Your license key is on its way to the email address you used at checkout.</p>
+    <ol class="steps">
+      <li>Open the Captions Gen panel.</li>
+      <li>Go to <strong>Settings &gt; Pro</strong>.</li>
+      <li>Paste your key and press <strong>Activate</strong>.</li>
+    </ol>
     <p>No email after a few minutes? Check your spam folder or write to <a href="mailto:business@captionsgen.com">business@captionsgen.com</a>.</p>
   </div>
 </main>
-<footer><a href="/">Home</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a></footer>
+
+<main id="off" hidden>
+  <div class="state">
+    <h1>Pro is not on sale yet</h1>
+    <p>Check back soon. Captioning and styling are free in the meantime.</p>
+    <p><a href="/">Back to captionsgen.com</a></p>
+  </div>
+</main>
+
+<footer><a href="/">Home</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:business@captionsgen.com">Contact</a></footer>
+
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
 (async () => {
+  const $ = (id) => document.getElementById(id);
+  const show = (id) => { for (const s of ["buy", "done", "off"]) $(s).hidden = s !== id; };
   const params = new URLSearchParams(location.search);
-  if (params.get("done")) { document.getElementById("buy").hidden = true; document.getElementById("done").hidden = false; return; }
-  const box = document.getElementById("plans");
+  if (params.get("done")) { show("done"); return; }
+
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   let offer;
   try { offer = await (await fetch("https://api.captionsgen.com/api/license/offer")).json(); } catch { offer = null; }
-  if (!offer || !offer.available) { box.innerHTML = "<p>Pro is not on sale yet. Check back soon.</p>"; return; }
+  if (!offer || !offer.available || !offer.plans || !offer.plans.length) { show("off"); return; }
+
   if (offer.env === "sandbox") Paddle.Environment.set("sandbox");
   Paddle.Initialize({ token: offer.clientToken });
-  const open = (plan) => Paddle.Checkout.open({
-    items: [{ priceId: plan.priceId, quantity: 1 }],
-    settings: { displayMode: "overlay", theme: "dark", successUrl: location.origin + location.pathname + "?done=1" },
-  });
-  box.innerHTML = offer.plans.map((p, i) => {
-    const per = p.period === "year" ? "year" : "month";
-    const price = p.launchPrice ? `<s>${esc(p.price)}</s>${esc(p.launchPrice)}` : esc(p.price);
-    const tag = p.launchPrice ? `<span class="tag">Launch price</span>` : "";
-    const until = p.launchPrice ? `<small>Launch price until ${new Date(p.launchUntil).toLocaleDateString(undefined, { day: "numeric", month: "long" })}, and you keep it at every renewal.</small>` : "";
-    return `<div class="plan"><div><strong>${per === "year" ? "Yearly" : "Monthly"}</strong>${tag}<div class="price">${price} <small style="display:inline">/ ${per}</small></div>${until}</div><button class="buy" data-i="${i}">Get Pro</button></div>`;
-  }).join("");
-  box.querySelectorAll("button.buy").forEach((b) => b.addEventListener("click", () => open(offer.plans[Number(b.dataset.i)])));
-  const wanted = offer.plans.find((p) => p.id === params.get("plan"));
-  if (wanted) open(wanted);
+
+  const plans = offer.plans;
+  const month = plans.find((p) => p.period === "month");
+  const year = plans.find((p) => p.period === "year");
+  let current = plans.find((p) => p.id === params.get("plan")) || year || plans[0];
+  let opened = false;
+
+  const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+
+  function renderSwitch() {
+    if (!(month && year)) return;
+    $("switch").hidden = false;
+    $("switch").innerHTML =
+      `<button type="button" data-id="${esc(month.id)}" aria-pressed="${current === month}">Monthly</button>` +
+      `<button type="button" data-id="${esc(year.id)}" aria-pressed="${current === year}">Yearly<span class="save">Best value</span></button>`;
+    $("switch").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      const p = plans.find((x) => x.id === b.dataset.id);
+      if (p && p !== current) { current = p; renderSwitch(); renderPrice(); startCheckout(); }
+    }));
+  }
+
+  function renderPrice() {
+    const per = current.period === "year" ? "year" : "month";
+    const now = current.launchPrice || current.price;
+    const was = current.launchPrice ? `<s>${esc(current.price)}</s>` : "";
+    const deal = current.launchPrice
+      ? `<p class="deal">Launch price until ${esc(fmtDate(current.launchUntil))}. You keep it at every renewal.</p>`
+      : "";
+    $("priceBox").innerHTML = `<div class="price"><span class="now">${esc(now)}</span>${was}<span class="per">/ ${per}</span></div>${deal}`;
+  }
+
+  function startCheckout() {
+    const items = [{ priceId: current.priceId, quantity: 1 }];
+    if (opened) { try { Paddle.Checkout.updateItems(items); return; } catch (e) { /* reopen below */ } }
+    $("checkout").innerHTML = "";
+    Paddle.Checkout.open({
+      items,
+      settings: {
+        displayMode: "inline",
+        variant: "one-page",
+        theme: "dark",
+        frameTarget: "checkout",
+        frameInitialHeight: 480,
+        frameStyle: "width:100%; min-width:312px; background-color:transparent; border:none;",
+        successUrl: location.origin + location.pathname + "?done=1",
+      },
+    });
+    opened = true;
+  }
+
+  renderSwitch();
+  renderPrice();
+  startCheckout();
 })();
 </script>
 </body>
