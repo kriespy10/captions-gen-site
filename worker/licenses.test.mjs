@@ -284,6 +284,7 @@ test("offer: not set -> unavailable; set -> public plans with launch price until
   assert.equal((await call("POST", "/api/licenses/offer", { ...cfg, clientToken: "nope" }, admin)).status, 400);
   assert.equal((await call("POST", "/api/licenses/offer", cfg, admin)).status, 200);
   const res = await call("GET", "/api/license/offer");
+  assert.equal(res.headers.get("access-control-allow-origin"), "*");
   assert.equal(res.headers.get("cache-control"), "public, max-age=60");
   assert.deepEqual(await res.json(), { ok: true, available: true, env: "sandbox", clientToken: "test_abc123", freeUntil: null, plans: [
     { id: "monthly", price: "$10", period: "month", priceId: P(1), checkoutUrl: "https://captionsgen.com/checkout.html?plan=monthly" },

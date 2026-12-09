@@ -490,6 +490,7 @@ export async function licenses(request, env, url, now = new Date(), fetchImpl = 
     if (p === "/api/license/offer" && request.method === "GET") {
       const res = json(await publicOffer(env, now));
       res.headers.set("cache-control", "public, max-age=60");
+      res.headers.set("access-control-allow-origin", "*");
       return res;
     }
     if (request.method === "POST") {
