@@ -232,3 +232,54 @@ into the new measurements.
 Run `node --test worker/growth-chart.test.mjs worker/worker.test.mjs worker/measurements.test.mjs worker/dashboard-browser.test.mjs`.
 Also execute `assertDashboardRenders()` against HTML generated from the actual Wrangler bundle;
 source-only checks cannot catch missing runtime helpers in serialized client functions.
+
+## Pro license keys (Paddle)
+
+`licenses.mjs` sells Captions Gen Pro as a Paddle subscription with our own keys
+(no Paddle or Lemon Squeezy license API involved). Not live until the steps below run.
+
+- `POST /api/paddle/webhook`: Paddle notification destination. Signature checked with
+  `PADDLE_WEBHOOK_SECRET` (`Paddle-Signature: ts=;h1=`, 5-minute window, each `event_id` once).
+  `subscription.created` makes a key `CG-XXXXX-XXXXX-XXXXX-XXXXX`, stores only an HMAC
+  of it plus an AES-GCM sealed copy, looks up the buyer's e-mail via the Paddle API and
+  e-mails the key through Resend. Later `subscription.*` events update the status; an
+  older event never overrides a newer one.
+- `POST /api/license/check {key, machine}`: called by the panel on every Pro use.
+  Pro is on while the status is `active`, `trialing` or `past_due` (Paddle still retrying
+  the card). Up to 3 computers per key; a 4th gets `reason: "seats_full"`.
+- `POST /api/license/deactivate {key, machine}`, `POST /api/license/resend {email}`
+  (always answers ok), `POST /api/license/portal {key}` (Paddle customer portal link).
+- Admin (`ADMIN_TOKEN`): `GET /api/licenses?email=`, `POST /api/licenses/revoke {key|subscriptionId}`,
+  `POST /api/licenses/import {licenses:[{key,email,status}]}` for the one-time
+  Lemon Squeezy import (before 2027-03-31).
+
+Free Pro period: `POST /api/licenses/free-period {"until":"2027-01-24T00:00:00Z"}` (admin)
+turns Pro on for everyone until that date; `{"until":null}` ends it at once. Stored in KV,
+so no deploy is needed. During it, `/api/license/check` answers
+`{ok:true, pro:true, status:"free_period", until}` (no seat taken; `keyReason` when a
+sent key is unknown, inactive or full), and a working key gets its normal answer plus
+`until`. The `FREE_PRO_UNTIL` var is a fallback when the KV key was never set.
+
+Per-computer trial (migration `0005_machine_trials.sql`): `POST /api/licenses/trial {"days":7}`
+(admin) gives each computer without a working key one 7-day trial, started by its first
+check after the free period and never restarted: `{ok:true, pro:true, status:"trial", until}`,
+afterwards `{ok:true, pro:false, reason:"trial_ended"}`. Off by default; `{"days":null}` turns it off.
+
+Offer: `POST /api/licenses/offer {env, clientToken, plans:[{id, price, period, priceId,
+launchPrice?, launchPriceId?, launchUntil?}]}` (admin, KV) sets what the public
+`GET /api/license/offer` returns to the panel and to `checkout.html` (Paddle.js overlay).
+The launch price id is used only until `launchUntil`. A computer checked during the free
+period has its trial recorded as used.
+
+Setup (sandbox first):
+1. `npx wrangler d1 migrations apply captions-gen-metrics --remote` (adds `0004_licenses.sql`).
+2. `npx wrangler secret put LICENSE_SECRET` (long random string; never change it, keys depend on it),
+   `PADDLE_WEBHOOK_SECRET` (from the Paddle notification destination),
+   `PADDLE_API_KEY` (permissions: customers read, customer portal sessions write).
+3. Var `PADDLE_ENV` = `sandbox` (default) or `live`. Optional `LICENSE_MAIL_FROM`; the
+   default sender `kris@updates.captionsgen.com` must be a verified domain in the Resend
+   account behind `RESEND_API_KEY`.
+4. In Paddle: notification destination `https://api.captionsgen.com/api/paddle/webhook`
+   with the `subscription.*` events.
+
+Checks: `node --test worker/licenses.test.mjs`.

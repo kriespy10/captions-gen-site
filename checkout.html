@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/analytics.css">
+<script defer src="/analytics.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Get Captions Gen Pro · Captions Gen</title>
+<link rel="canonical" href="https://captionsgen.com/checkout.html">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #070708; color: #f4f4f5; font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main, footer { max-width: 640px; margin: auto; padding: 28px 24px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 24px 0 8px; }
+  p { color: #b5b5ba; }
+  a { color: #69b5ff; }
+  .plans { display: grid; gap: 12px; margin: 24px 0; }
+  .plan { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border: 1px solid #242428; border-radius: 12px; background: #0f0f11; }
+  .plan strong { font-size: 18px; }
+  .plan .price { color: #f4f4f5; font-size: 20px; font-weight: 600; }
+  .plan s { color: #6b6b70; font-weight: 400; margin-right: 6px; }
+  .plan small { display: block; color: #8b8b90; }
+  .tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; background: #ffeb3b; color: #000; font-size: 12px; font-weight: 600; }
+  button.buy { font: inherit; font-weight: 600; padding: 10px 18px; border: 0; border-radius: 8px; background: #3b82f6; color: #fff; cursor: pointer; white-space: nowrap; }
+  button.buy:disabled { opacity: .5; cursor: default; }
+  .note { font-size: 14px; }
+  footer { border-top: 1px solid #242428; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <a href="/">← Captions Gen</a>
+  <div id="buy">
+    <h1>Captions Gen Pro</h1>
+    <p>Extra tools in the Captions Gen panel for Premiere Pro and After Effects. Captioning and styling stay free.</p>
+    <div class="plans" id="plans"><p>Loading prices…</p></div>
+    <p class="note">One license key works on up to 3 computers. Cancel any time. Full refund within 14 days. Secure checkout by Paddle, who handles payment and tax.</p>
+  </div>
+  <div id="done" hidden>
+    <h1>Thank you!</h1>
+    <p>Your license key is on its way to the email address you used at checkout. Open the Captions Gen panel, go to <strong>Settings &gt; Pro</strong>, paste the key and press <strong>Activate</strong>.</p>
+    <p>No email after a few minutes? Check your spam folder or write to <a href="mailto:business@captionsgen.com">business@captionsgen.com</a>.</p>
+  </div>
+</main>
+<footer><a href="/">Home</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a></footer>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+(async () => {
+  const params = new URLSearchParams(location.search);
+  if (params.get("done")) { document.getElementById("buy").hidden = true; document.getElementById("done").hidden = false; return; }
+  const box = document.getElementById("plans");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  let offer;
+  try { offer = await (await fetch("/api/license/offer")).json(); } catch { offer = null; }
+  if (!offer || !offer.available) { box.innerHTML = "<p>Pro is not on sale yet. Check back soon.</p>"; return; }
+  if (offer.env === "sandbox") Paddle.Environment.set("sandbox");
+  Paddle.Initialize({ token: offer.clientToken });
+  const open = (plan) => Paddle.Checkout.open({
+    items: [{ priceId: plan.priceId, quantity: 1 }],
+    settings: { displayMode: "overlay", theme: "dark", successUrl: location.origin + location.pathname + "?done=1" },
+  });
+  box.innerHTML = offer.plans.map((p, i) => {
+    const per = p.period === "year" ? "year" : "month";
+    const price = p.launchPrice ? `<s>${esc(p.price)}</s>${esc(p.launchPrice)}` : esc(p.price);
+    const tag = p.launchPrice ? `<span class="tag">Launch price</span>` : "";
+    const until = p.launchPrice ? `<small>Launch price until ${new Date(p.launchUntil).toLocaleDateString(undefined, { day: "numeric", month: "long" })}, and you keep it at every renewal.</small>` : "";
+    return `<div class="plan"><div><strong>${per === "year" ? "Yearly" : "Monthly"}</strong>${tag}<div class="price">${price} <small style="display:inline">/ ${per}</small></div>${until}</div><button class="buy" data-i="${i}">Get Pro</button></div>`;
+  }).join("");
+  box.querySelectorAll("button.buy").forEach((b) => b.addEventListener("click", () => open(offer.plans[Number(b.dataset.i)])));
+  const wanted = offer.plans.find((p) => p.id === params.get("plan"));
+  if (wanted) open(wanted);
+})();
+</script>
+</body>
+</html>
