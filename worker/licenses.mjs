@@ -273,11 +273,13 @@ async function portal(request, env, fetchImpl) {
   const r = await body(request);
   const lic = r && (await findLicense(env, r.key));
   if (!lic || !lic.customer_id) return json({ ok: false, error: "unknown key" }, 404);
+  const path = `/customers/${encodeURIComponent(lic.customer_id)}/portal-sessions`;
+  const open = (body) => paddle(env, path, { method: "POST", body: JSON.stringify(body) }, fetchImpl);
   try {
-    const data = await paddle(env, `/customers/${encodeURIComponent(lic.customer_id)}/portal-sessions`, {
-      method: "POST",
-      body: JSON.stringify(lic.subscription_id ? { subscription_ids: [lic.subscription_id] } : {}),
-    }, fetchImpl);
+    let data;
+    // Deep links for the subscription when Paddle accepts it, else the general portal.
+    try { data = lic.subscription_id ? await open({ subscription_ids: [lic.subscription_id] }) : await open({}); }
+    catch { data = await open({}); }
     return json({ ok: true, url: data?.urls?.general?.overview || null });
   } catch {
     return json({ ok: false, error: "portal unavailable" }, 502);
