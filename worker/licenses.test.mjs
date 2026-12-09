@@ -20,6 +20,7 @@ async function sign(raw, ts = Math.floor(NOW.getTime() / 1000), secret = SECRET)
 function setup() {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec(migration);
+  sqlite.exec(readFileSync(new URL("./migrations/0005_machine_trials.sql", import.meta.url), "utf8"));
   const prepare = (sql, values = []) => ({
     bind: (...args) => prepare(sql, args),
     execute() {
@@ -237,4 +238,26 @@ test("free period from the FREE_PRO_UNTIL var ends by itself when the date passe
   env.FREE_PRO_UNTIL = "2027-01-10T13:00:00Z";
   assert.equal((await (await call("POST", "/api/license/check", { machine: machine(1) })).json()).status, "free_period");
   assert.equal((await call("POST", "/api/licenses/free-period", { until: "x" }, { authorization: "Bearer admin" })).status, 400);
+});
+
+test("trial: off by default; once on, one trial per computer that never restarts; free period comes first", async () => {
+  const { call, sqlite } = setup();
+  const admin = { authorization: "Bearer admin" };
+  const check = async (m, now) => (await (await call("POST", "/api/license/check", { machine: machine(m) })).json());
+  assert.deepEqual(await check(1), { ok: true, pro: false, reason: "unknown_key" });
+  assert.equal(sqlite.prepare("SELECT COUNT(*) n FROM machine_trials").get().n, 0, "no trial rows while off");
+  assert.deepEqual(await (await call("POST", "/api/licenses/trial", { days: 7 }, admin)).json(), { ok: true, days: 7 });
+  const first = await check(1);
+  assert.deepEqual(first, { ok: true, pro: true, status: "trial", until: "2027-01-17T12:00:00.000Z" });
+  assert.deepEqual(await check(1), first, "same computer, same end date");
+  // Trial already ended for this computer: simulate by moving its end into the past.
+  sqlite.prepare("UPDATE machine_trials SET ends_at = '2027-01-01T00:00:00.000Z'").run();
+  assert.deepEqual(await check(1), { ok: true, pro: false, reason: "trial_ended" });
+  assert.equal((await check(2)).status, "trial", "another computer gets its own");
+  // A free period overrides trials and starts none.
+  await call("POST", "/api/licenses/free-period", { until: "2027-02-01T00:00:00Z" }, admin);
+  const before = sqlite.prepare("SELECT COUNT(*) n FROM machine_trials").get().n;
+  assert.equal((await check(3)).status, "free_period");
+  assert.equal(sqlite.prepare("SELECT COUNT(*) n FROM machine_trials").get().n, before);
+  assert.equal((await call("POST", "/api/licenses/trial", { days: 500 }, admin)).status, 400);
 });

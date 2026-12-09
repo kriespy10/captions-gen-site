@@ -260,6 +260,11 @@ so no deploy is needed. During it, `/api/license/check` answers
 sent key is unknown, inactive or full), and a working key gets its normal answer plus
 `until`. The `FREE_PRO_UNTIL` var is a fallback when the KV key was never set.
 
+Per-computer trial (migration `0005_machine_trials.sql`): `POST /api/licenses/trial {"days":7}`
+(admin) gives each computer without a working key one 7-day trial, started by its first
+check after the free period and never restarted: `{ok:true, pro:true, status:"trial", until}`,
+afterwards `{ok:true, pro:false, reason:"trial_ended"}`. Off by default; `{"days":null}` turns it off.
+
 Setup (sandbox first):
 1. `npx wrangler d1 migrations apply captions-gen-metrics --remote` (adds `0004_licenses.sql`).
 2. `npx wrangler secret put LICENSE_SECRET` (long random string; never change it, keys depend on it),

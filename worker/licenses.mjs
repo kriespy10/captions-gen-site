@@ -9,6 +9,7 @@
 //   POST /api/licenses/revoke    admin {key | subscriptionId}
 //   POST /api/licenses/import    admin {licenses:[{key,email,status}]}  one-time Lemon Squeezy import
 //   GET|POST /api/licenses/free-period  admin {until}  Pro free for everyone until that date
+//   GET|POST /api/licenses/trial         admin {days}   one N-day trial per computer after that
 //
 // Flow: Paddle sends subscription.created -> a random key is made, stored only as
 // an HMAC (plus an AES-GCM sealed copy for re-sending) and e-mailed to the buyer
@@ -208,6 +209,36 @@ export async function freeUntil(env, now) {
   return Number.isFinite(t) && now.getTime() < t ? new Date(t).toISOString() : null;
 }
 
+// ---------- per-computer trial ----------
+// After the free period, a computer without a working key gets one Pro trial of
+// N days, started by its first check and never restarted. Off unless KV
+// "license:trial-days" holds a number (admin route); "off" or empty disables it.
+const TRIAL_KEY = "license:trial-days";
+
+async function trialDays(env) {
+  const raw = env.REPORTS ? await env.REPORTS.get(TRIAL_KEY) : null;
+  const n = Number(raw);
+  return raw && raw !== "off" && Number.isInteger(n) && n > 0 && n <= 90 ? n : 0;
+}
+
+// Returns {until} while the trial runs, {ended:true} after it, or null when trials are off.
+async function machineTrial(env, machine, now) {
+  const days = await trialDays(env);
+  const db = env.METRICS;
+  const mh = await hmac(env.LICENSE_SECRET, "trial:" + machine);
+  const found = await rows(db.prepare("SELECT ends_at FROM machine_trials WHERE machine_hash = ?").bind(mh));
+  if (found.length) {
+    if (!days) return null;
+    return now.toISOString() < found[0].ends_at ? { until: found[0].ends_at } : { ended: true };
+  }
+  if (!days) return null;
+  const ends = new Date(now.getTime() + days * 86400000).toISOString();
+  await db.prepare("INSERT OR IGNORE INTO machine_trials (machine_hash, started_at, ends_at) VALUES (?, ?, ?)")
+    .bind(mh, now.toISOString(), ends).run();
+  const again = await rows(db.prepare("SELECT ends_at FROM machine_trials WHERE machine_hash = ?").bind(mh));
+  return now.toISOString() < again[0].ends_at ? { until: again[0].ends_at } : { ended: true };
+}
+
 // ---------- panel endpoints ----------
 
 async function body(request) {
@@ -245,7 +276,14 @@ async function check(request, env, now) {
   // works is still checked normally so buyers see their real status.
   const free = (extra) => json({ ok: true, pro: true, status: "free_period", until, ...extra });
   const lic = normalizeKey(r.key) ? await findLicense(env, r.key) : null;
-  if (!lic) return until ? free(normalizeKey(r.key) ? { keyReason: "unknown_key" } : {}) : json({ ok: true, pro: false, reason: "unknown_key" });
+  if (!lic) {
+    const keyReason = normalizeKey(r.key) ? { keyReason: "unknown_key" } : {};
+    if (until) return free(keyReason);
+    const trial = await machineTrial(env, r.machine, now);
+    if (trial?.until) return json({ ok: true, pro: true, status: "trial", until: trial.until, ...keyReason });
+    if (trial?.ended) return json({ ok: true, pro: false, reason: "trial_ended", ...keyReason });
+    return json({ ok: true, pro: false, reason: "unknown_key" });
+  }
   if (!VALID.has(lic.status))
     return until ? free({ keyReason: "inactive", keyStatus: lic.status }) : json({ ok: true, pro: false, reason: "inactive", status: lic.status });
   const db = env.METRICS;
@@ -379,6 +417,21 @@ async function adminFreePeriod(request, env, now) {
   return json({ ok: true, until: await freeUntil(env, now), stored, var: env.FREE_PRO_UNTIL || null });
 }
 
+// GET shows the trial length; POST {days: 1-90 | null} sets it (null/"off" disables new and running trials).
+async function adminTrial(request, env) {
+  if (request.method === "POST") {
+    const r = await body(request);
+    if (!r || !("days" in r)) return json({ ok: false, error: "invalid" }, 400);
+    if (r.days === null || r.days === "off") await env.REPORTS.put(TRIAL_KEY, "off");
+    else {
+      const n = Number(r.days);
+      if (!Number.isInteger(n) || n < 1 || n > 90) return json({ ok: false, error: "days must be 1-90" }, 400);
+      await env.REPORTS.put(TRIAL_KEY, String(n));
+    }
+  } else if (request.method !== "GET") return json({ ok: false, error: "not found" }, 404);
+  return json({ ok: true, days: await trialDays(env) || null });
+}
+
 // ---------- router ----------
 
 export async function licenses(request, env, url, now = new Date(), fetchImpl = fetch) {
@@ -399,6 +452,7 @@ export async function licenses(request, env, url, now = new Date(), fetchImpl = 
       if (p === "/api/licenses/revoke" && request.method === "POST") return await adminRevoke(request, env, now);
       if (p === "/api/licenses/import" && request.method === "POST") return await adminImport(request, env, now);
       if (p === "/api/licenses/free-period") return await adminFreePeriod(request, env, now);
+      if (p === "/api/licenses/trial") return await adminTrial(request, env);
     }
   } catch {
     return json({ ok: false, error: "license service error" }, 500);
