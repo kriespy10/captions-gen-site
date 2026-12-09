@@ -9,106 +9,117 @@
 <title>Get Captions Gen Pro · Captions Gen</title>
 <link rel="canonical" href="https://captionsgen.com/checkout.html">
 <style>
-  :root { color-scheme: dark; --bg: #070708; --card: #0f0f11; --line: #242428; --text: #f4f4f5; --muted: #a1a1a8; --dim: #7c7c83; --blue: #3b82f6; --yellow: #ffeb3b; }
+  :root { --ink: #1a1f36; --muted: #5b6478; --dim: #8792a2; --line: #e3e8ee; --soft: #f6f8fb; --yellow: #ffeb3b; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: #69b5ff; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  header { max-width: 960px; margin: auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; }
-  .brand img { width: 28px; height: 28px; border-radius: 8px; }
-  .back { font-size: 14px; color: var(--muted); }
-  main { max-width: 960px; margin: auto; padding: 8px 24px 40px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
-  h1 { font-size: 34px; line-height: 1.15; margin: 8px 0 10px; letter-spacing: -.02em; }
-  .lead { color: var(--muted); margin: 0 0 22px; }
-  .switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 18px; }
-  .switch button { font: inherit; font-weight: 600; font-size: 15px; padding: 11px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
-  .switch button[aria-pressed="true"] { background: #1b1b1f; color: var(--text); box-shadow: 0 0 0 1px #34343a inset; }
-  .switch .save { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: var(--yellow); color: #000; font-size: 11px; font-weight: 700; vertical-align: 1px; }
-  .price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .price .now { font-size: 44px; font-weight: 700; letter-spacing: -.02em; }
-  .price s { color: var(--dim); font-size: 20px; }
-  .price .per { color: var(--muted); }
-  .deal { margin: 6px 0 0; font-size: 14px; color: var(--yellow); }
-  .features { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 12px; }
-  .features li { padding-left: 28px; position: relative; color: #dcdce0; }
-  .features li::before { content: ""; position: absolute; left: 0; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
-  .features small { display: block; color: var(--dim); font-size: 14px; }
-  .free { color: var(--muted); font-size: 14px; padding-top: 16px; border-top: 1px solid var(--line); margin: 0; }
-  .pay { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; min-height: 320px; position: sticky; top: 16px; }
-  @media (max-width: 820px) { .pay { position: static; } }
-  .pay .loading { color: var(--dim); text-align: center; padding: 90px 0; }
-  .checkout-container { width: 100%; }
-  .trust { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 4px 0; color: var(--dim); font-size: 13px; }
-  .state { max-width: 520px; margin: 60px auto; text-align: center; }
-  .state h1 { font-size: 30px; }
-  .steps { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px 18px 42px; margin: 22px 0; color: #dcdce0; }
-  .steps li { margin: 6px 0; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: #fff; color: var(--ink); font: 16px/1.5 -apple-system, "Segoe UI", system-ui, Inter, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .left { background: var(--soft); border-right: 1px solid var(--line); display: flex; justify-content: flex-end; }
+  .right { display: flex; justify-content: flex-start; }
+  .col { width: 100%; max-width: 480px; padding: 44px 48px; display: flex; flex-direction: column; }
+  @media (max-width: 860px) {
+    .page { grid-template-columns: 1fr; }
+    .left { border-right: 0; border-bottom: 1px solid var(--line); }
+    .col { max-width: none; padding: 28px 22px; }
+  }
+  .top { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+  .top a { text-decoration: none; color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 10px; }
+  .top a:hover { color: var(--ink); }
+  .top img { width: 28px; height: 28px; border-radius: 8px; }
+  .top .brand { color: var(--ink); font-weight: 600; font-size: 15px; }
+  .top .arrow { font-size: 18px; line-height: 1; }
+  .label { color: var(--muted); font-size: 15px; margin: 0 0 6px; }
+  .amount { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .amount .now { font-size: 42px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+  .amount .was { color: var(--dim); text-decoration: line-through; font-size: 18px; }
+  .amount .per { color: var(--muted); font-size: 14px; line-height: 1.2; }
+  .deal { margin: 10px 0 0; display: inline-block; padding: 3px 10px; border-radius: 99px; background: var(--yellow); color: #000; font-size: 12.5px; font-weight: 600; }
+  .switch { display: inline-flex; margin: 22px 0 0; padding: 3px; background: #e9edf3; border-radius: 10px; align-self: flex-start; }
+  .switch button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 16px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(26,31,54,.12); }
+  .what { margin: 30px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); }
+  .what h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 0 0 14px; font-weight: 600; }
+  .what ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .what li { display: grid; grid-template-columns: 18px 1fr; gap: 12px; font-size: 15px; }
+  .what li::before { content: ""; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.4 2.4L13 6.3' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+  .what li span { display: block; color: var(--muted); font-size: 13.5px; }
+  .fine { margin: 24px 0 0; color: var(--muted); font-size: 13.5px; }
+  .spacer { flex: 1; }
+  .legal { margin-top: 28px; font-size: 13px; color: var(--dim); }
+  .legal a { color: var(--muted); text-decoration: none; margin-right: 14px; }
+  .legal a:hover { text-decoration: underline; }
+  .right .col { padding-top: 96px; }
+  @media (max-width: 860px) { .right .col { padding-top: 24px; } }
+  .right h1 { font-size: 20px; font-weight: 600; margin: 0 0 18px; }
+  #checkout { min-height: 360px; }
+  #checkout .loading { color: var(--dim); font-size: 14px; padding: 40px 0; }
+  .trust { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--dim); font-size: 13px; }
+  .state { max-width: 460px; margin: 0 auto; padding: 90px 22px; }
+  .state h1 { font-size: 28px; margin: 0 0 10px; }
   .state p { color: var(--muted); }
-  footer { max-width: 960px; margin: auto; padding: 22px 24px 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); }
-  footer a { color: var(--muted); }
+  .steps { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px 16px 40px; margin: 22px 0; color: var(--ink); }
+  .steps li { margin: 5px 0; }
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="/"><img src="/img/captions-gen-logo.svg" alt="">Captions Gen</a>
-  <a class="back" href="/">← Back to captionsgen.com</a>
-</header>
 
-<main id="buy">
-  <div class="grid">
-    <section>
-      <h1>Captions Gen Pro</h1>
-      <p class="lead">Extra tools for editors who caption every week, in the same panel for Premiere Pro and After Effects.</p>
-      <div class="switch" id="switch" role="group" aria-label="Billing period" hidden></div>
-      <div id="priceBox"></div>
-      <ul class="features">
-        <li><strong>Profiles</strong><small>Names, brands and spellings come out right, with a word list per creator or client.</small></li>
-        <li><strong>Batch captions</strong><small>Caption several sequences in one go.</small></li>
-        <li><strong>Speaker colors</strong><small>Each speaker gets their own color.</small></li>
-        <li><strong>Word Emphasis</strong><small>Key words stand out, with optional emojis.</small></li>
-        <li><strong>Clean-up</strong><small>Remove ums and uhs, and hide swear words, in one click.</small></li>
-        <li><strong>Motion Tracking</strong><small>Captions follow a person or an object.</small></li>
-        <li><strong>Translate</strong><small>Captions in 14 languages, translated on your own computer.</small></li>
-      </ul>
-      <p class="free">Transcription and animated captions always stay free. Pro only adds the tools above. One license key works on up to 3 computers, and Pro tools need an internet connection.</p>
-    </section>
-
-    <section>
-      <div class="pay"><div class="checkout-container" id="checkout"><div class="loading">Loading secure checkout…</div></div></div>
-      <div class="trust">
-        <span>Cancel any time</span>
-        <span>14-day refund</span>
-        <span>Secure checkout by Paddle, who handles payment and tax</span>
+<div class="page" id="buy">
+  <div class="left">
+    <div class="col">
+      <div class="top">
+        <a href="/"><span class="arrow">←</span><img src="/img/captions-gen-logo.svg" alt=""><span class="brand">Captions Gen</span></a>
       </div>
-    </section>
-  </div>
-</main>
 
-<main id="done" hidden>
-  <div class="state">
-    <h1>You're in. Thank you!</h1>
-    <p>Your license key is on its way to the email address you used at checkout.</p>
-    <ol class="steps">
-      <li>Open the Captions Gen panel.</li>
-      <li>Go to <strong>Settings &gt; Pro</strong>.</li>
-      <li>Paste your key and press <strong>Activate</strong>.</li>
-    </ol>
-    <p>No email after a few minutes? Check your spam folder or write to <a href="mailto:business@captionsgen.com">business@captionsgen.com</a>.</p>
-  </div>
-</main>
+      <p class="label">Subscribe to Captions Gen Pro</p>
+      <div class="amount" id="priceBox"></div>
+      <div id="dealBox"></div>
+      <div class="switch" id="switch" role="group" aria-label="Billing period" hidden></div>
 
-<main id="off" hidden>
-  <div class="state">
-    <h1>Pro is not on sale yet</h1>
-    <p>Check back soon. Captioning and styling are free in the meantime.</p>
-    <p><a href="/">Back to captionsgen.com</a></p>
-  </div>
-</main>
+      <div class="what">
+        <h2>Included</h2>
+        <ul>
+          <li><div>Profiles<span>Names, brands and spellings come out right.</span></div></li>
+          <li><div>Batch captions<span>Caption several sequences in one go.</span></div></li>
+          <li><div>Speaker colors<span>Each speaker gets their own color.</span></div></li>
+          <li><div>Word Emphasis<span>Key words stand out, with optional emojis.</span></div></li>
+          <li><div>Clean-up<span>Remove ums and uhs, and hide swear words.</span></div></li>
+          <li><div>Motion Tracking<span>Captions follow a person or an object.</span></div></li>
+          <li><div>Translate<span>14 languages, translated on your own computer.</span></div></li>
+        </ul>
+        <p class="fine">One license key works on up to 3 computers. Pro tools need an internet connection. Transcription and animated captions always stay free.</p>
+      </div>
 
-<footer><a href="/">Home</a> · <a href="/terms.html">Terms</a> · <a href="/refund.html">Refund policy</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:business@captionsgen.com">Contact</a></footer>
+      <div class="spacer"></div>
+      <div class="legal"><a href="/terms.html">Terms</a><a href="/refund.html">Refund policy</a><a href="/privacy.html">Privacy</a><a href="mailto:business@captionsgen.com">Contact</a></div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="col">
+      <h1>Payment details</h1>
+      <div id="checkout" class="checkout-container"><div class="loading">Loading secure checkout…</div></div>
+      <div class="trust"><span>Cancel any time</span><span>14-day refund</span><span>Payment and tax handled by Paddle</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="state" id="done" hidden>
+  <h1>You're in. Thank you!</h1>
+  <p>Your license key is on its way to the email address you used at checkout.</p>
+  <ol class="steps">
+    <li>Open the Captions Gen panel.</li>
+    <li>Go to <strong>Settings &gt; Pro</strong>.</li>
+    <li>Paste your key and press <strong>Activate</strong>.</li>
+  </ol>
+  <p>No email after a few minutes? Check your spam folder or write to <a href="mailto:business@captionsgen.com">business@captionsgen.com</a>.</p>
+</div>
+
+<div class="state" id="off" hidden>
+  <h1>Pro is not on sale yet</h1>
+  <p>Check back soon. Transcription and animated captions are free in the meantime.</p>
+  <p><a href="/">Back to captionsgen.com</a></p>
+</div>
 
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
@@ -139,7 +150,7 @@
     $("switch").hidden = false;
     $("switch").innerHTML =
       `<button type="button" data-id="${esc(month.id)}" aria-pressed="${current === month}">Monthly</button>` +
-      `<button type="button" data-id="${esc(year.id)}" aria-pressed="${current === year}">Yearly<span class="save">Best value</span></button>`;
+      `<button type="button" data-id="${esc(year.id)}" aria-pressed="${current === year}">Yearly</button>`;
     $("switch").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
       const p = plans.find((x) => x.id === b.dataset.id);
       if (p && p !== current) { current = p; renderSwitch(); renderPrice(); startCheckout(); }
@@ -149,11 +160,11 @@
   function renderPrice() {
     const per = current.period === "year" ? "year" : "month";
     const now = current.launchPrice || current.price;
-    const was = current.launchPrice ? `<s>${esc(current.price)}</s>` : "";
-    const deal = current.launchPrice
-      ? `<p class="deal">Launch price until ${esc(fmtDate(current.launchUntil))}. You keep it at every renewal.</p>`
+    const was = current.launchPrice ? `<span class="was">${esc(current.price)}</span>` : "";
+    $("priceBox").innerHTML = `<span class="now">${esc(now)}</span>${was}<span class="per">per<br>${per}</span>`;
+    $("dealBox").innerHTML = current.launchPrice
+      ? `<span class="deal">Launch price until ${esc(fmtDate(current.launchUntil))}, kept at every renewal</span>`
       : "";
-    $("priceBox").innerHTML = `<div class="price"><span class="now">${esc(now)}</span>${was}<span class="per">/ ${per}</span></div>${deal}`;
   }
 
   function startCheckout() {
@@ -165,7 +176,7 @@
       settings: {
         displayMode: "inline",
         variant: "one-page",
-        theme: "dark",
+        theme: "light",
         frameTarget: "checkout-container",
         frameInitialHeight: 480,
         frameStyle: "width:100%; min-width:312px; background-color:transparent; border:none;",
