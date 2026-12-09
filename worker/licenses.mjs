@@ -5,11 +5,13 @@
 //   POST /api/license/deactivate {key, machine}  frees that computer's seat
 //   POST /api/license/resend     {email}         e-mails active keys to that address again
 //   POST /api/license/portal     {key}           -> {ok, url}  Paddle page to cancel or change card
+//   GET  /api/license/offer                      -> prices, launch deal, checkout links, freeUntil
 //   GET  /api/licenses?email=    admin lookup (Bearer ADMIN_TOKEN)
 //   POST /api/licenses/revoke    admin {key | subscriptionId}
 //   POST /api/licenses/import    admin {licenses:[{key,email,status}]}  one-time Lemon Squeezy import
 //   GET|POST /api/licenses/free-period  admin {until}  Pro free for everyone until that date
 //   GET|POST /api/licenses/trial         admin {days}   one N-day trial per computer after that
+//   GET|POST /api/licenses/offer         admin {env, clientToken, plans}  what /api/license/offer shows
 //
 // Flow: Paddle sends subscription.created -> a random key is made, stored only as
 // an HMAC (plus an AES-GCM sealed copy for re-sending) and e-mailed to the buyer
@@ -239,6 +241,45 @@ async function machineTrial(env, machine, now) {
   return now.toISOString() < again[0].ends_at ? { until: again[0].ends_at } : { ended: true };
 }
 
+// ---------- offer (prices shown in the panel and on the checkout page) ----------
+// Stored in KV "license:offer" by the admin route, so prices and the launch deal
+// change without a deploy. Shape stored:
+//   {env:"sandbox"|"production", clientToken, plans:[{id, price, period, priceId,
+//    launchPrice?, launchPriceId?, launchUntil?}]}
+// Public answer: the launch price only while launchUntil is in the future.
+const OFFER_KEY = "license:offer";
+const CHECKOUT_PAGE = "https://captionsgen.com/checkout.html";
+
+export async function publicOffer(env, now) {
+  const raw = env.REPORTS ? await env.REPORTS.get(OFFER_KEY) : null;
+  let cfg = null;
+  try { cfg = raw ? JSON.parse(raw) : null; } catch { cfg = null; }
+  const freeUntilDate = await freeUntil(env, now);
+  if (!cfg || !Array.isArray(cfg.plans)) return { ok: true, available: false, freeUntil: freeUntilDate };
+  const plans = cfg.plans.map((p) => {
+    const launch = p.launchPrice && p.launchPriceId && p.launchUntil && now.getTime() < Date.parse(p.launchUntil);
+    return {
+      id: p.id, price: p.price, period: p.period,
+      priceId: launch ? p.launchPriceId : p.priceId,
+      ...(launch ? { launchPrice: p.launchPrice, launchUntil: new Date(Date.parse(p.launchUntil)).toISOString() } : {}),
+      checkoutUrl: `${CHECKOUT_PAGE}?plan=${encodeURIComponent(p.id)}`,
+    };
+  });
+  return { ok: true, available: true, env: cfg.env === "production" ? "production" : "sandbox", clientToken: cfg.clientToken || null, plans, freeUntil: freeUntilDate };
+}
+
+async function adminOffer(request, env, now) {
+  if (request.method === "POST") {
+    const r = await body(request);
+    const ok = r && Array.isArray(r.plans) && r.plans.length && r.plans.every((p) =>
+      p && typeof p.id === "string" && typeof p.price === "string" && /^(month|year)$/.test(p.period) && /^pri_[a-z\d]{26}$/.test(p.priceId) &&
+      (!p.launchPriceId || (/^pri_[a-z\d]{26}$/.test(p.launchPriceId) && Number.isFinite(Date.parse(p.launchUntil)) && typeof p.launchPrice === "string")));
+    if (!ok || !/^(test|live)_[A-Za-z0-9]+$/.test(String(r.clientToken || ""))) return json({ ok: false, error: "invalid offer" }, 400);
+    await env.REPORTS.put(OFFER_KEY, JSON.stringify({ env: r.env === "production" ? "production" : "sandbox", clientToken: r.clientToken, plans: r.plans }));
+  } else if (request.method !== "GET") return json({ ok: false, error: "not found" }, 404);
+  return json(await publicOffer(env, now));
+}
+
 // ---------- panel endpoints ----------
 
 async function body(request) {
@@ -274,18 +315,25 @@ async function check(request, env, now) {
   const until = await freeUntil(env, now);
   // During the free period Pro is on without a key and takes no seat; a key that
   // works is still checked normally so buyers see their real status.
-  const free = (extra) => json({ ok: true, pro: true, status: "free_period", until, ...extra });
+  const free = async (extra) => {
+    // A computer that used Pro in the free period gets no trial afterwards: its
+    // trial is recorded as already used. No seat is taken.
+    const mh = await hmac(env.LICENSE_SECRET, "trial:" + r.machine);
+    await env.METRICS.prepare("INSERT OR IGNORE INTO machine_trials (machine_hash, started_at, ends_at) VALUES (?, ?, ?)")
+      .bind(mh, now.toISOString(), now.toISOString()).run();
+    return json({ ok: true, pro: true, status: "free_period", until, ...extra });
+  };
   const lic = normalizeKey(r.key) ? await findLicense(env, r.key) : null;
   if (!lic) {
     const keyReason = normalizeKey(r.key) ? { keyReason: "unknown_key" } : {};
-    if (until) return free(keyReason);
+    if (until) return await free(keyReason);
     const trial = await machineTrial(env, r.machine, now);
     if (trial?.until) return json({ ok: true, pro: true, status: "trial", until: trial.until, ...keyReason });
     if (trial?.ended) return json({ ok: true, pro: false, reason: "trial_ended", ...keyReason });
     return json({ ok: true, pro: false, reason: "unknown_key" });
   }
   if (!VALID.has(lic.status))
-    return until ? free({ keyReason: "inactive", keyStatus: lic.status }) : json({ ok: true, pro: false, reason: "inactive", status: lic.status });
+    return until ? await free({ keyReason: "inactive", keyStatus: lic.status }) : json({ ok: true, pro: false, reason: "inactive", status: lic.status });
   const db = env.METRICS;
   const mh = await machineHash(env, lic.key_hash, r.machine);
   const seats = await rows(db.prepare("SELECT machine_hash FROM license_seats WHERE key_hash = ?").bind(lic.key_hash));
@@ -293,7 +341,7 @@ async function check(request, env, now) {
   if (seats.some((s) => s.machine_hash === mh)) {
     await db.prepare("UPDATE license_seats SET last_seen = ? WHERE key_hash = ? AND machine_hash = ?").bind(stamp, lic.key_hash, mh).run();
   } else if (seats.length >= lic.max_seats) {
-    if (until) return free({ keyReason: "seats_full", seatsUsed: seats.length, seatsMax: lic.max_seats });
+    if (until) return await free({ keyReason: "seats_full", seatsUsed: seats.length, seatsMax: lic.max_seats });
     return json({ ok: true, pro: false, reason: "seats_full", seatsUsed: seats.length, seatsMax: lic.max_seats });
   } else {
     await db.prepare("INSERT OR IGNORE INTO license_seats (key_hash, machine_hash, first_seen, last_seen) VALUES (?, ?, ?, ?)")
@@ -439,6 +487,11 @@ export async function licenses(request, env, url, now = new Date(), fetchImpl = 
   if (!p.startsWith("/api/paddle/") && !p.startsWith("/api/license")) return null;
   if (!env.METRICS || !env.LICENSE_SECRET) return json({ ok: false, error: "licensing not configured" }, 503);
   try {
+    if (p === "/api/license/offer" && request.method === "GET") {
+      const res = json(await publicOffer(env, now));
+      res.headers.set("cache-control", "public, max-age=60");
+      return res;
+    }
     if (request.method === "POST") {
       if (p === "/api/paddle/webhook") return await webhook(request, env, now, fetchImpl);
       if (p === "/api/license/check") return await check(request, env, now);
@@ -453,6 +506,7 @@ export async function licenses(request, env, url, now = new Date(), fetchImpl = 
       if (p === "/api/licenses/import" && request.method === "POST") return await adminImport(request, env, now);
       if (p === "/api/licenses/free-period") return await adminFreePeriod(request, env, now);
       if (p === "/api/licenses/trial") return await adminTrial(request, env);
+      if (p === "/api/licenses/offer") return await adminOffer(request, env, now);
     }
   } catch {
     return json({ ok: false, error: "license service error" }, 500);

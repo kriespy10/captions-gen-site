@@ -254,10 +254,43 @@ test("trial: off by default; once on, one trial per computer that never restarts
   sqlite.prepare("UPDATE machine_trials SET ends_at = '2027-01-01T00:00:00.000Z'").run();
   assert.deepEqual(await check(1), { ok: true, pro: false, reason: "trial_ended" });
   assert.equal((await check(2)).status, "trial", "another computer gets its own");
-  // A free period overrides trials and starts none.
+  // A free period overrides trials; the computer's trial is recorded as used.
   await call("POST", "/api/licenses/free-period", { until: "2027-02-01T00:00:00Z" }, admin);
-  const before = sqlite.prepare("SELECT COUNT(*) n FROM machine_trials").get().n;
   assert.equal((await check(3)).status, "free_period");
-  assert.equal(sqlite.prepare("SELECT COUNT(*) n FROM machine_trials").get().n, before);
+  assert.equal((await check(2)).status, "free_period", "running trials are covered by the free period too");
   assert.equal((await call("POST", "/api/licenses/trial", { days: 500 }, admin)).status, 400);
+});
+
+test("a computer that used Pro in the free period gets no trial afterwards", async () => {
+  const { call, env } = setup();
+  const admin = { authorization: "Bearer admin" };
+  await call("POST", "/api/licenses/trial", { days: 7 }, admin);
+  await call("POST", "/api/licenses/free-period", { until: "2027-01-11T00:00:00Z" }, admin); // NOW is 2027-01-10 12:00
+  assert.equal((await (await call("POST", "/api/license/check", { machine: machine(1) })).json()).status, "free_period");
+  await call("POST", "/api/licenses/free-period", { until: null }, admin); // period over
+  assert.deepEqual(await (await call("POST", "/api/license/check", { machine: machine(1) })).json(), { ok: true, pro: false, reason: "trial_ended" });
+  assert.equal((await (await call("POST", "/api/license/check", { machine: machine(2) })).json()).status, "trial", "a computer new after the period still gets one");
+});
+
+test("offer: not set -> unavailable; set -> public plans with launch price until its date", async () => {
+  const { call } = setup();
+  const admin = { authorization: "Bearer admin" };
+  assert.deepEqual(await (await call("GET", "/api/license/offer")).json(), { ok: true, available: false, freeUntil: null });
+  const P = (n) => "pri_" + String(n).repeat(26).slice(0, 26);
+  const cfg = { env: "sandbox", clientToken: "test_abc123", plans: [
+    { id: "monthly", price: "$10", period: "month", priceId: P(1) },
+    { id: "yearly", price: "$79", period: "year", priceId: P(2), launchPrice: "$49", launchPriceId: P(3), launchUntil: "2027-01-26T12:00:00Z" },
+  ] };
+  assert.equal((await call("POST", "/api/licenses/offer", { ...cfg, clientToken: "nope" }, admin)).status, 400);
+  assert.equal((await call("POST", "/api/licenses/offer", cfg, admin)).status, 200);
+  const res = await call("GET", "/api/license/offer");
+  assert.equal(res.headers.get("cache-control"), "public, max-age=60");
+  assert.deepEqual(await res.json(), { ok: true, available: true, env: "sandbox", clientToken: "test_abc123", freeUntil: null, plans: [
+    { id: "monthly", price: "$10", period: "month", priceId: P(1), checkoutUrl: "https://captionsgen.com/checkout.html?plan=monthly" },
+    { id: "yearly", price: "$79", period: "year", priceId: P(3), launchPrice: "$49", launchUntil: "2027-01-26T12:00:00.000Z", checkoutUrl: "https://captionsgen.com/checkout.html?plan=yearly" },
+  ] });
+  await call("POST", "/api/licenses/offer", { ...cfg, plans: [{ ...cfg.plans[1], launchUntil: "2027-01-01T00:00:00Z" }] }, admin);
+  const after = (await (await call("GET", "/api/license/offer")).json()).plans[0];
+  assert.equal(after.priceId, P(2), "launch over: normal yearly price");
+  assert.equal(after.launchPrice, undefined);
 });

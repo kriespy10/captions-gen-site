@@ -265,6 +265,12 @@ Per-computer trial (migration `0005_machine_trials.sql`): `POST /api/licenses/tr
 check after the free period and never restarted: `{ok:true, pro:true, status:"trial", until}`,
 afterwards `{ok:true, pro:false, reason:"trial_ended"}`. Off by default; `{"days":null}` turns it off.
 
+Offer: `POST /api/licenses/offer {env, clientToken, plans:[{id, price, period, priceId,
+launchPrice?, launchPriceId?, launchUntil?}]}` (admin, KV) sets what the public
+`GET /api/license/offer` returns to the panel and to `checkout.html` (Paddle.js overlay).
+The launch price id is used only until `launchUntil`. A computer checked during the free
+period has its trial recorded as used.
+
 Setup (sandbox first):
 1. `npx wrangler d1 migrations apply captions-gen-metrics --remote` (adds `0004_licenses.sql`).
 2. `npx wrangler secret put LICENSE_SECRET` (long random string; never change it, keys depend on it),
