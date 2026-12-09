@@ -8,6 +8,7 @@
 //   GET  /api/licenses?email=    admin lookup (Bearer ADMIN_TOKEN)
 //   POST /api/licenses/revoke    admin {key | subscriptionId}
 //   POST /api/licenses/import    admin {licenses:[{key,email,status}]}  one-time Lemon Squeezy import
+//   GET|POST /api/licenses/free-period  admin {until}  Pro free for everyone until that date
 //
 // Flow: Paddle sends subscription.created -> a random key is made, stored only as
 // an HMAC (plus an AES-GCM sealed copy for re-sending) and e-mailed to the buyer
@@ -193,6 +194,20 @@ async function webhook(request, env, now, fetchImpl) {
   return json({ ok: true, created: true, mailed });
 }
 
+// ---------- free Pro period ----------
+// Pro free for everyone until a date, decided on the server so no app version
+// can keep it longer. KV "license:free-pro-until" (set with the admin route, no
+// deploy) wins over the FREE_PRO_UNTIL var; "off" or empty turns it off.
+const FREE_KEY = "license:free-pro-until";
+
+export async function freeUntil(env, now) {
+  let raw = env.REPORTS ? await env.REPORTS.get(FREE_KEY) : null;
+  if (raw == null) raw = env.FREE_PRO_UNTIL || "";
+  if (!raw || raw === "off") return null;
+  const t = Date.parse(raw);
+  return Number.isFinite(t) && now.getTime() < t ? new Date(t).toISOString() : null;
+}
+
 // ---------- panel endpoints ----------
 
 async function body(request) {
@@ -225,9 +240,14 @@ async function check(request, env, now) {
   if (await limited(env, request, "check", 120)) return json({ ok: false, error: "slow down" }, 429);
   const r = await body(request);
   if (!r || !machineOk(r.machine)) return json({ ok: false, error: "invalid" }, 400);
-  const lic = await findLicense(env, r.key);
-  if (!lic) return json({ ok: true, pro: false, reason: "unknown_key" });
-  if (!VALID.has(lic.status)) return json({ ok: true, pro: false, reason: "inactive", status: lic.status });
+  const until = await freeUntil(env, now);
+  // During the free period Pro is on without a key and takes no seat; a key that
+  // works is still checked normally so buyers see their real status.
+  const free = (extra) => json({ ok: true, pro: true, status: "free_period", until, ...extra });
+  const lic = normalizeKey(r.key) ? await findLicense(env, r.key) : null;
+  if (!lic) return until ? free(normalizeKey(r.key) ? { keyReason: "unknown_key" } : {}) : json({ ok: true, pro: false, reason: "unknown_key" });
+  if (!VALID.has(lic.status))
+    return until ? free({ keyReason: "inactive", keyStatus: lic.status }) : json({ ok: true, pro: false, reason: "inactive", status: lic.status });
   const db = env.METRICS;
   const mh = await machineHash(env, lic.key_hash, r.machine);
   const seats = await rows(db.prepare("SELECT machine_hash FROM license_seats WHERE key_hash = ?").bind(lic.key_hash));
@@ -235,13 +255,14 @@ async function check(request, env, now) {
   if (seats.some((s) => s.machine_hash === mh)) {
     await db.prepare("UPDATE license_seats SET last_seen = ? WHERE key_hash = ? AND machine_hash = ?").bind(stamp, lic.key_hash, mh).run();
   } else if (seats.length >= lic.max_seats) {
+    if (until) return free({ keyReason: "seats_full", seatsUsed: seats.length, seatsMax: lic.max_seats });
     return json({ ok: true, pro: false, reason: "seats_full", seatsUsed: seats.length, seatsMax: lic.max_seats });
   } else {
     await db.prepare("INSERT OR IGNORE INTO license_seats (key_hash, machine_hash, first_seen, last_seen) VALUES (?, ?, ?, ?)")
       .bind(lic.key_hash, mh, stamp, stamp).run();
     seats.push({ machine_hash: mh });
   }
-  return json({ ok: true, pro: true, status: lic.status, seatsUsed: seats.length, seatsMax: lic.max_seats });
+  return json({ ok: true, pro: true, status: lic.status, seatsUsed: seats.length, seatsMax: lic.max_seats, ...(until ? { until } : {}) });
 }
 
 async function deactivate(request, env) {
@@ -342,6 +363,22 @@ async function adminImport(request, env, now) {
   return json({ ok: true, imported });
 }
 
+// GET shows the free period; POST {until: ISO date | null} sets it (null/"off" ends it).
+async function adminFreePeriod(request, env, now) {
+  if (request.method === "POST") {
+    const r = await body(request);
+    if (!r || !("until" in r)) return json({ ok: false, error: "invalid" }, 400);
+    if (r.until === null || r.until === "off") await env.REPORTS.put(FREE_KEY, "off");
+    else {
+      const t = Date.parse(String(r.until));
+      if (!Number.isFinite(t)) return json({ ok: false, error: "bad date" }, 400);
+      await env.REPORTS.put(FREE_KEY, new Date(t).toISOString());
+    }
+  } else if (request.method !== "GET") return json({ ok: false, error: "not found" }, 404);
+  const stored = await env.REPORTS.get(FREE_KEY);
+  return json({ ok: true, until: await freeUntil(env, now), stored, var: env.FREE_PRO_UNTIL || null });
+}
+
 // ---------- router ----------
 
 export async function licenses(request, env, url, now = new Date(), fetchImpl = fetch) {
@@ -361,6 +398,7 @@ export async function licenses(request, env, url, now = new Date(), fetchImpl = 
       if (p === "/api/licenses" && request.method === "GET") return await adminList(env, url);
       if (p === "/api/licenses/revoke" && request.method === "POST") return await adminRevoke(request, env, now);
       if (p === "/api/licenses/import" && request.method === "POST") return await adminImport(request, env, now);
+      if (p === "/api/licenses/free-period") return await adminFreePeriod(request, env, now);
     }
   } catch {
     return json({ ok: false, error: "license service error" }, 500);

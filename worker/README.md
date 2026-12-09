@@ -253,6 +253,13 @@ source-only checks cannot catch missing runtime helpers in serialized client fun
   `POST /api/licenses/import {licenses:[{key,email,status}]}` for the one-time
   Lemon Squeezy import (before 2027-03-31).
 
+Free Pro period: `POST /api/licenses/free-period {"until":"2027-01-24T00:00:00Z"}` (admin)
+turns Pro on for everyone until that date; `{"until":null}` ends it at once. Stored in KV,
+so no deploy is needed. During it, `/api/license/check` answers
+`{ok:true, pro:true, status:"free_period", until}` (no seat taken; `keyReason` when a
+sent key is unknown, inactive or full), and a working key gets its normal answer plus
+`until`. The `FREE_PRO_UNTIL` var is a fallback when the KV key was never set.
+
 Setup (sandbox first):
 1. `npx wrangler d1 migrations apply captions-gen-metrics --remote` (adds `0004_licenses.sql`).
 2. `npx wrangler secret put LICENSE_SECRET` (long random string; never change it, keys depend on it),

@@ -209,3 +209,32 @@ test("not configured: license routes answer 503, other routes are left alone", a
   const other = new Request("https://api.captionsgen.com/api/report", { method: "POST" });
   assert.equal(await licenses(other, {}, new URL(other.url)), null);
 });
+
+test("free period: Pro on without a key and without a seat; real keys still checked; ends on the date", async () => {
+  const { hook, call, mails, env, sqlite } = setup();
+  const admin = { authorization: "Bearer admin" };
+  const until = "2027-01-24T12:00:00.000Z";
+  assert.deepEqual(await (await call("POST", "/api/licenses/free-period", { until }, admin)).json(),
+    { ok: true, until, stored: until, var: null });
+  const noKey = await (await call("POST", "/api/license/check", { machine: machine(9) })).json();
+  assert.deepEqual(noKey, { ok: true, pro: true, status: "free_period", until });
+  assert.equal(sqlite.prepare("SELECT COUNT(*) n FROM license_seats").get().n, 0);
+  const badKey = await (await call("POST", "/api/license/check", { key: "CG-NOPE", machine: machine(9) })).json();
+  assert.deepEqual(badKey, { ok: true, pro: true, status: "free_period", until, keyReason: "unknown_key" });
+  await hook(created());
+  const key = keyFromMail(mails[0]);
+  const real = await (await call("POST", "/api/license/check", { key, machine: machine(1) })).json();
+  assert.deepEqual(real, { ok: true, pro: true, status: "active", seatsUsed: 1, seatsMax: 3, until });
+  // Turning it off ends it at once for every version.
+  await call("POST", "/api/licenses/free-period", { until: null }, admin);
+  assert.deepEqual(await (await call("POST", "/api/license/check", { machine: machine(9) })).json(), { ok: true, pro: false, reason: "unknown_key" });
+});
+
+test("free period from the FREE_PRO_UNTIL var ends by itself when the date passes", async () => {
+  const { call, env } = setup();
+  env.FREE_PRO_UNTIL = "2027-01-10T11:00:00Z"; // NOW is 12:00 that day: already over
+  assert.equal((await (await call("POST", "/api/license/check", { machine: machine(1) })).json()).pro, false);
+  env.FREE_PRO_UNTIL = "2027-01-10T13:00:00Z";
+  assert.equal((await (await call("POST", "/api/license/check", { machine: machine(1) })).json()).status, "free_period");
+  assert.equal((await call("POST", "/api/licenses/free-period", { until: "x" }, { authorization: "Bearer admin" })).status, 400);
+});
