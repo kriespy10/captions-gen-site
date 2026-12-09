@@ -2,7 +2,7 @@
 //   POST /api/report   from the Captions Gen engine (no auth, rate limited)
 //   GET  /api/reports  list stored reports, newest first (Bearer ADMIN_TOKEN)
 // Opt-in usage stats and the funnel page live in usage.js, email sign-ups in
-// subscribe.js (same KV namespace).
+// subscribe.js (same KV namespace), Pro license keys (Paddle) in licenses.mjs.
 // Reports live in the REPORTS KV namespace; set ADMIN_TOKEN as a secret.
 // Each report is also e-mailed to MAIL_TO (default business@captionsgen.com) via Resend:
 // secret RESEND_API_KEY, optional MAIL_FROM / MAIL_TO vars.
@@ -11,6 +11,7 @@ import { subscribe } from "./subscribe.js";
 import { downloads } from "./downloads.js";
 import { measurements } from "./measurements.mjs";
 import { lemonOrders } from "./lemon-orders.mjs";
+import { licenses } from "./licenses.mjs";
 
 const MAX_BODY = 40000;
 const KINDS = ["bug", "feature"];
@@ -66,6 +67,8 @@ export default {
     }
     if (url.pathname === "/api/report" && request.method === "POST") return submit(request, env);
     if (url.pathname === "/api/reports" && request.method === "GET") return list(request, env);
+    const pro = await licenses(request, env, url);
+    if (pro) return pro;
     const orders = await lemonOrders(request, env, url);
     if (orders) return orders;
     const measured = await measurements(request, env, url);
