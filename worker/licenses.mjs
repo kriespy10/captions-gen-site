@@ -134,7 +134,7 @@ async function mailKeys(env, email, keys, fetchImpl = fetch) {
         text,
       }),
     });
-    return res.ok;
+    return res.ok ? true : `resend ${res.status}`;
   } catch {
     return false;
   }

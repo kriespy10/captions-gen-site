@@ -14,6 +14,12 @@ routes = [
 DOWNLOAD_BROWSER_COUNTS = "true"
 # The regular 1.1.10 client shipped; preserve coverage through later releases.
 MEASUREMENT_CLIENT_RELEASED = "true"
+# Pro license e-mails. onboarding@resend.dev only delivers to the Resend account
+# owner (fine for sandbox tests). Before Pro goes on sale, verify a captionsgen.com
+# sending domain in the Resend account behind RESEND_API_KEY and switch this.
+LICENSE_MAIL_FROM = "Captions Gen <onboarding@resend.dev>"
+# "sandbox" until Pro goes live, then "live" with live Paddle secrets.
+PADDLE_ENV = "sandbox"
 
 [[kv_namespaces]]
 binding = "REPORTS"
