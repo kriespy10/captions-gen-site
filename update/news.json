@@ -1,9 +1,9 @@
 {
   "whatsNew": {
-    "version": "1.1.18",
-    "title": "Smaller caption files",
-    "text": "Smooth playback caption clips now use about 5x less disk space: a 30-minute video went from about 6.7 GB to about 1.2 GB. Clips you no longer use are cleaned up automatically, and the last 2 versions stay for Undo and Revert. Existing projects shrink when their captions are redrawn. Preset previews no longer flicker.",
-    "url": "https://captionsgen.com/news/captions-gen-1-1-18.html"
+    "version": "1.1.19",
+    "title": "Motion blur for caption animations",
+    "text": "Caption animations can now have motion blur. Turn it on in Customize > Animation > Motion blur. It works with Smooth playback in any Premiere version, with editable captions in Premiere 2027, and in After Effects. The Windows installer is now signed by Kris Heeren Management.",
+    "url": "https://captionsgen.com/news/captions-gen-1-1-19.html"
   },
   "promos": [
     {
@@ -15,7 +15,7 @@
     }
   ],
   "panels": {
-    "premiere": "1.1.18",
-    "aftereffects": "1.1.18"
+    "premiere": "1.1.19",
+    "aftereffects": "1.1.19"
   }
 }

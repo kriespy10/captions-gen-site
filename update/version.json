@@ -1,13 +1,13 @@
 {
-  "version": "1.1.18",
+  "version": "1.1.19",
   "panels": {
-    "premiere": "1.1.18",
-    "aftereffects": "1.1.18"
+    "premiere": "1.1.19",
+    "aftereffects": "1.1.19"
   },
-  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.18.exe",
-  "sha256": "0da4a0e124acc04d2ec7281de2838806bca6cd6128301c273d7ddfbdae8d774b",
-  "size": 35195602,
-  "notes": "Smooth playback caption clips now use about 5x less disk space: a 30-minute video went from about 6.7 GB to about 1.2 GB. Clips you no longer use are cleaned up automatically, and the last 2 versions stay for Undo and Revert. Existing projects shrink when their captions are redrawn. Preset previews no longer flicker.",
-  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.18/CaptionsGen-Setup-1.1.18.exe",
-  "date": "2026-12-08"
+  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.19.exe",
+  "sha256": "4805ed6d752554d5db36e8914ccf83953f3b98bcf0a75df8bcadd20e3c31212a",
+  "size": 35331720,
+  "notes": "Caption animations can now have motion blur. Turn it on in Customize > Animation > Motion blur. It works with Smooth playback in any Premiere version, with editable captions in Premiere 2027, and in After Effects. The Windows installer is now signed by Kris Heeren Management.",
+  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.19/CaptionsGen-Setup-1.1.19.exe",
+  "date": "2026-12-11"
 }

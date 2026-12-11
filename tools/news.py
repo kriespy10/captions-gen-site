@@ -4,6 +4,14 @@
 
 NEWS = [
   {
+    "slug": "captions-gen-1-1-19",
+    "date": "2026-12-11",
+    "version": "1.1.19",
+    "title": "Captions Gen 1.1.19: motion blur for caption animations",
+    "desc": "Caption animations can now have motion blur. Turn it on in Customize > Animation > Motion blur. It works with Smooth playback in any Premiere version, with editable captions in Premiere 2027, and in After Effects. The Windows installer is now signed by Kris Heeren Management.",
+    "body": "<p>Captions Gen 1.1.19 adds motion blur to caption animations, so pops, slides and bounces look smoother, like footage shot on a real camera.</p>\n<h2>Turn on motion blur</h2>\n<p>Open <strong>Customize &gt; Animation</strong> and switch on <strong>Motion blur</strong>. It is off by default. The setting is saved with your presets and .cgpreset files.</p>\n<ul>\n<li><strong>Smooth playback:</strong> works in every Premiere version. Only frames where the caption moves get blur.</li>\n<li><strong>Editable captions (Motion Graphics templates):</strong> works in Premiere 2027 and newer.</li>\n<li><strong>After Effects:</strong> uses After Effects' own motion blur and turns it on for your comp.</li>\n</ul>\n<h2>Signed Windows installer</h2>\n<p>The Windows setup and update are now signed by <strong>Kris Heeren Management</strong>. Windows shows a verified publisher instead of \"Unknown publisher\". Because the signature is new, Windows SmartScreen may still show a warning for a while, until enough people have downloaded the signed version.</p>\n<h2>Also changed</h2>\n<p>The preview text field (Presets &gt; Edit preview text) now looks like the other text fields.</p>\n<h2>Download or update</h2>\n<p><a href=\"https://api.captionsgen.com/api/download/windows\">Download the Windows setup</a> or open <strong>Settings &gt; Check for updates</strong> in Captions Gen. Save your work and close the Adobe apps when the installer asks.</p>"
+  },
+  {
     "slug": "captions-gen-1-1-18",
     "date": "2026-12-08",
     "version": "1.1.18",
