@@ -990,17 +990,17 @@ body="""
 """)
 
 P["best-fonts-for-captions"] = dict(
-modified='2026-12-08',
-title="Best Fonts for Captions and Subtitles (With Sizes)",
-desc="Choose readable caption fonts for your footage and language. Compare size, weight, contrast and line breaks, then test the video at delivery size.",
-h1="Best fonts for captions and subtitles",
+modified='2026-12-14',
+title="Best Font for Subtitles and Captions: 6 Picks + Sizes",
+desc="The best subtitle and caption fonts: 6 readable picks for YouTube, film, closed captions and TikTok, with font sizes and outline tips.",
+h1="Best fonts for subtitles and captions",
 rel=["change-caption-font-premiere-pro","captions-for-tiktok-reels-shorts-premiere-pro","premiere-pro-caption-presets"],
 body=quick(
-    "Good caption fonts are simple and bold enough to read on a phone. Try <strong>Inter</strong> or <strong>Arial</strong> for clean subtitles, <strong>Montserrat</strong> or <strong>Poppins</strong> for bold social-media captions, and <strong>Anton</strong> or <strong>Bebas Neue</strong> for short punchy words. All are free. Then test your pick on your real footage.",
+    "The best subtitle and caption fonts are plain, bold enough to read on a phone, and free. Try <strong>Inter</strong> or <strong>Arial</strong> for clean subtitles, <strong>Montserrat</strong> or <strong>Poppins</strong> for bold social-media captions, and <strong>Anton</strong> or <strong>Bebas Neue</strong> for short punchy words. Arial comes with Windows and macOS; the others are free Google Fonts. Then test your pick on your real footage.",
     "Size: on a vertical 1080 x 1920 video, start around 55 to 75 pixels.",
     "Hard to read? Add an outline, a shadow or a box before you make the text bigger.",
 ) + """
-<h2 id="font-shortlist">The shortlist</h2>
+<h2 id="font-shortlist">The best subtitle fonts: a shortlist</h2>
 <table>
 <thead><tr><th>Font</th><th>Good for</th></tr></thead>
 <tbody>
@@ -1011,6 +1011,10 @@ body=quick(
 </table>
 <p>These are starting points, not a scientific ranking. Check the font has the characters of your language (accents, other alphabets) and that its license lets you use it for clients.</p>
 <figure class="caption-example"><img src="/img/guides/native-font-readability.svg" width="960" height="1000" loading="lazy" alt="Compare a font using the same caption, delivery size and bright or dark footage; inspect contrast and longest line"/><figcaption>Compare fonts on the same caption and the same footage.</figcaption></figure>
+
+<h2 id="standard-subtitle-font">What font do YouTube, TV and movie subtitles use?</h2>
+<p>Most professional subtitles use a plain sans-serif font, such as Arial, Helvetica or a streaming service's own house font. Big platforms publish subtitle guidelines that ask for simple, even letters over anything decorative. That is why Inter or Arial is a safe choice for film-style subtitles.</p>
+<p><strong>YouTube and TV closed captions</strong> are different: the viewer's player picks the font, and on YouTube viewers can change it in the caption settings. You only control the font when the captions are <a href="burn-in-captions-premiere-pro.html">burned into the video</a>.</p>
 
 <h2 id="font-test">Test fonts the right way</h2>
 """ + steps(

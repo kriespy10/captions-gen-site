@@ -5,9 +5,9 @@ AE_POSTS = {
     "how-to-add-captions-in-after-effects": dict(
         app="After Effects",
         published="2026-11-08",
-        modified="2026-12-08",
-        title="How to Add Captions in After Effects | Captions Gen",
-        desc="Install Captions Gen, choose the right speech source and create editable animated captions in After Effects. Includes model setup, editing and export limits.",
+        modified="2026-12-14",
+        title="How to Add Auto Captions in After Effects (Free Plugin)",
+        desc="Auto-generate captions and subtitles in After Effects with the free Captions Gen plugin: install, pick the speech layer, generate animated captions, edit and export.",
         h1="How to add animated captions in After Effects",
         image="/img/guides/ae-first-captions-workflow.svg",
         rel=["edit-captions-in-after-effects", "after-effects-captions-not-showing", "word-by-word-captions-after-effects"],
