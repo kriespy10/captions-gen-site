@@ -22,9 +22,9 @@ export const LIVE_DOWNLOADS_MARKUP = `
   </article>
   <article class="kpi">
     <div class="kpi-top"><span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><circle cx="17" cy="8" r="2.4"/><path d="M16 13.6c2.2 0 3.9 1.3 4.5 3.7"/></svg></span></div>
-    <p class="kpi-label">Active users this month</p>
+    <p class="kpi-label">Opted-in active users · month</p>
     <strong class="kpi-value" id="kpi-active">—</strong>
-    <p class="kpi-sub" id="kpi-active-sub">People who allowed stats</p>
+    <p class="kpi-sub" id="kpi-active-sub">Only people who allowed stats</p>
   </article>
 </section>`;
 

@@ -225,7 +225,7 @@ function fillKpis(){
   document.getElementById("kpi-installs").textContent=fmt(ins);
   document.getElementById("kpi-installs-sub").textContent=pct(ins,dl)?pct(ins,dl)+" of downloads · "+fmt(today.uniqueInstalls)+" today":waiting?"Awaiting plugin update":"Install registrations";
   document.getElementById("kpi-active").textContent=fmt(act);
-  document.getElementById("kpi-active-sub").textContent=ok(today.activeDevices)?fmt(today.activeDevices)+" today · people who allowed stats":"People who allowed stats";
+  document.getElementById("kpi-active-sub").textContent=ok(today.activeDevices)?fmt(today.activeDevices)+" today · only people who allowed stats":"Only people who allowed stats";
   const step=(icon,label,value,sub)=>'<div class="flow-step"><p class="flow-label">'+icon+label+'</p><strong>'+value+'</strong><p class="flow-sub">'+sub+'</p></div>';
   const arrow='<span class="flow-arrow" aria-hidden="true">→</span>';
   const ic=d=>'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
@@ -233,7 +233,7 @@ function fillKpis(){
   flow.innerHTML='<p class="flow-title">This month · UTC</p><div class="flow-steps">'+
     step(ic('<path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/>'),"Downloads",fmt(dl),"installer requests")+arrow+
     step(ic('<path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/>'),"Installs",fmt(ins),pct(ins,dl)?pct(ins,dl)+" of downloads":"registrations")+arrow+
-    step(ic('<circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5c1-3.3 3.6-5 6.5-5s5.5 1.7 6.5 5"/>'),"Active users",fmt(act),"opt-in stats sample")+'</div>';
+    step(ic('<circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5c1-3.3 3.6-5 6.5-5s5.5 1.7 6.5 5"/>'),"Opted-in active users",fmt(act),"only people who allowed stats")+'</div>';
   flow.hidden=false;
 }
 function renderOrderArchive(){
