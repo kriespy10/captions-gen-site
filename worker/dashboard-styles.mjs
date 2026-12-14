@@ -99,8 +99,19 @@ h2{font-size:20px;font-weight:650;margin:2px 0 0;letter-spacing:-.02em}
 .growth-line{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .growth-line-current{stroke:var(--accent-2)}
 .growth-line-previous{stroke:var(--prev);stroke-width:1.5;stroke-dasharray:4 4}
-.growth-dot{fill:var(--accent-2);stroke:var(--panel);stroke-width:2;opacity:0;transition:opacity .12s}
-.growth-dot-endpoint,.growth-chart:hover .growth-dot{opacity:1}
+.growth-dot{fill:var(--accent-2);stroke:var(--panel);stroke-width:1.5}
+.growth-dot-endpoint{r:4}
+.growth-hit{fill:transparent;cursor:crosshair}
+.growth-guide{stroke:var(--accent-2);stroke-width:1;stroke-dasharray:2 3;opacity:0}
+.growth-tip{opacity:0;pointer-events:none;transition:opacity .1s}
+.growth-tip rect{fill:#1d1a2b;stroke:#3d3756;stroke-width:1}
+.growth-tip-head{fill:var(--muted);font-size:10px}
+.growth-tip-value{fill:var(--text);font-size:12px;font-weight:700}
+.growth-point:is(:hover,:focus) .growth-tip,.growth-point:is(:hover,:focus) .growth-guide{opacity:1}
+.growth-dot-hover{fill:var(--accent-2);stroke:var(--text);stroke-width:2;opacity:0}
+.growth-point:is(:hover,:focus) .growth-dot-hover{opacity:1}
+.growth-point:focus{outline:none}
+.growth-tick{fill:var(--faint);font-size:10px}
 .growth-source-switch line{stroke:#57526a;stroke-width:1;stroke-dasharray:2 4}
 .growth-source-switch text{fill:var(--muted);font-size:10px}
 .growth-dates{display:flex;justify-content:space-between;gap:12px;color:var(--faint);font-size:12px;margin-top:8px}
@@ -148,7 +159,7 @@ h2{font-size:20px;font-weight:650;margin:2px 0 0;letter-spacing:-.02em}
 #measurement-method{margin:0 0 24px}
 
 /* Notes are hidden until asked for */
-body:not(.show-notes) :is(.measurement-note,.growth-coverage,.growth-message,#measurement-method,.measurement-cards>.measurement-method[style],#downloads>p:last-child:not(.card-eyebrow)){display:none}
+body:not(.show-notes) :is(.growth-dates,.measurement-note,.growth-coverage,.growth-message,#measurement-method,.measurement-cards>.measurement-method[style],#downloads>p:last-child:not(.card-eyebrow)){display:none}
 
 /* Bars (versions, legacy stats) */
 .row{display:grid;grid-template-columns:180px 1fr 56px;gap:12px;align-items:center;margin:10px 0;font-size:13px}
@@ -187,7 +198,7 @@ body:not(.show-notes) :is(.measurement-note,.growth-coverage,.growth-message,#me
   .growth-controls{width:100%;flex-wrap:wrap}.growth-controls label{flex:1 1 100%;min-width:0}.growth-controls select{width:100%}
   .growth-numbers{flex-direction:column;gap:12px}.growth-building{text-align:left}.growth-change{white-space:normal}
   .growth-value{font-size:38px}
-  .growth-axis-number,.growth-source-switch text{font-size:16px}
+  .growth-axis-number,.growth-source-switch text,.growth-tick{font-size:16px}
   .flow-steps{grid-template-columns:1fr}.flow-arrow{display:none}.flow-title{text-align:left}
   .row{grid-template-columns:120px 1fr 48px}
 }

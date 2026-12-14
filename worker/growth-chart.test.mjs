@@ -45,7 +45,7 @@ test('52 first app starts stay distinct from a 68-device opted-in active sample'
   assert.match(html, /New installs by day/);
   assert.match(html, /Recorded first app starts/);
   assert.match(html, /<th scope="col">Installs<\/th>/);
-  assert.doesNotMatch(html, /new users|68/);
+  assert.doesNotMatch(html.replace(/<[^>]*>/g, ' '), /new users|\b68\b/);
   const activity = growthMarkup(growthSeries(audience, 'active', 30));
   assert.match(activity, /stats sample/);
 });
@@ -185,7 +185,8 @@ test('the rendered dashboard script parses and keeps detailed telemetry secondar
   assert.doesNotThrow(() => new Function(html.split('<script>')[1].split('</script>')[0]));
   assert.match(html, /<option value="downloadRequests">Download requests/);
   assert.match(html, /<option value="acquisitions" selected>Acquisition estimate/);
-  assert.match(html, /value="history" selected>All history · by month/);
+  assert.match(html, /value="30" selected>Last 30 completed UTC days/);
+  assert.match(html, /value="history">All history · by month/);
   assert.doesNotMatch(html, /<option value="lemonOrders"/);
   assert.match(html, /<details id="order-archive" class="legacy-measurements" hidden><summary>Historical Lemon Squeezy orders/);
   assert.match(html, /Legacy monthly estimate/);

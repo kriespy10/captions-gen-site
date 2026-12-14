@@ -167,7 +167,31 @@ export function growthMarkup(model) {
   const hasPrevious = model.previous.some((point) => point.value !== null);
   const line = (path, className) => path ? '<path d="' + path + '" class="' + className + '"/>' : '';
   const lastPoint = model.current.reduce((last, point, index) => point.value === null ? last : index, -1);
-  const dots = model.current.map((point, index) => point.value === null ? '' : '<circle class="growth-dot' + (index === lastPoint ? ' growth-dot-endpoint' : '') + '" cx="' + x(index).toFixed(2) + '" cy="' + y(point.value).toFixed(2) + '" r="3"><title>' + esc(label(point.day) + ': ' + number(point.value) + ' ' + name + (point.partial ? ' (' + (model.partialPointLabel || (model.snapshot ? 'partial snapshot' : 'partial')) + ')' : autoTodayPartial && index === model.period - 1 ? ' (today, partial)' : '')) + '</title></circle>').join('');
+  // Every recorded point gets a visible dot and a hover tooltip with the exact number.
+  const step = model.period > 1 ? 616 / (model.period - 1) : 616;
+  const pointNote = (point, index) => point.partial ? ' (' + (model.partialPointLabel || (model.snapshot ? 'partial snapshot' : 'partial')) + ')' : autoTodayPartial && index === model.period - 1 ? ' (today, partial)' : '';
+  const dots = model.current.map((point, index) => {
+    if (point.value === null) return '';
+    const cx = x(index), cy = y(point.value);
+    const head = label(point.day) + pointNote(point, index);
+    const main = number(point.value) + ' ' + name;
+    const prior = model.previousHidden || !model.previous[index] || model.previous[index].value === null ? '' : 'Previous: ' + number(model.previous[index].value) + ' (' + label(model.previous[index].day) + ')';
+    const width = Math.max(head.length * 5.6, main.length * 6.4, prior.length * 5.6) + 20;
+    const height = prior ? 58 : 42;
+    const tipX = Math.min(Math.max(cx - width / 2, 0), 640 - width);
+    const tipY = cy - height - 12 < 0 ? cy + 12 : cy - height - 12;
+    return '<g class="growth-point" tabindex="0"><rect class="growth-hit" x="' + Math.max(0, cx - step / 2).toFixed(2) + '" y="0" width="' + Math.max(step, 8).toFixed(2) + '" height="194"/>' +
+      '<line class="growth-guide" x1="' + cx.toFixed(2) + '" x2="' + cx.toFixed(2) + '" y1="26" y2="194"/>' +
+      '<circle class="growth-dot-hover" cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="5.5"/>' +
+      '<g class="growth-tip" transform="translate(' + tipX.toFixed(2) + ' ' + tipY.toFixed(2) + ')"><rect width="' + width.toFixed(0) + '" height="' + height + '" rx="8"/>' +
+      '<text class="growth-tip-head" x="10" y="17">' + esc(head) + '</text><text class="growth-tip-value" x="10" y="34">' + esc(main) + '</text>' +
+      (prior ? '<text class="growth-tip-head" x="10" y="50">' + esc(prior) + '</text>' : '') + '</g></g>';
+  }).join('');
+  const dotLayer = model.current.map((point, index) => point.value === null ? '' : '<circle class="growth-dot' + (index === lastPoint ? ' growth-dot-endpoint' : '') + '" cx="' + x(index).toFixed(2) + '" cy="' + y(point.value).toFixed(2) + '" r="3"><title>' + esc(label(point.day) + pointNote(point, index) + ': ' + number(point.value) + ' ' + name) + '</title></circle>').join('');
+  // Date labels under the chart: every point for short ranges, about seven otherwise.
+  const tickEvery = model.period <= 12 ? 1 : Math.ceil(model.period / 7);
+  const ticks = model.current.map((point, index) => (index % tickEvery === 0 && (model.period - 1 - index >= tickEvery / 2 || index === model.period - 1)) || index === model.period - 1
+    ? '<text class="growth-tick" x="' + x(index).toFixed(2) + '" y="214" text-anchor="' + (index === 0 ? 'start' : index === model.period - 1 ? 'end' : 'middle') + '">' + esc(label(point.day)) + '</text>' : '').join('');
   const sourceSwitch = model.sourceSwitch;
   const switchMarker = sourceSwitch && Number.isInteger(sourceSwitch.index) && sourceSwitch.index >= 0 && sourceSwitch.index < model.current.length
     ? '<g class="growth-source-switch"><line x1="' + x(sourceSwitch.index).toFixed(2) + '" x2="' + x(sourceSwitch.index).toFixed(2) + '" y1="24" y2="194"/><text x="' + Math.min(560,x(sourceSwitch.index)+(sourceSwitch.index > (model.period-1)/2 ? -6 : 6)).toFixed(2) + '" y="17" text-anchor="' + (sourceSwitch.index > (model.period-1)/2 ? 'end' : 'start') + '">' + esc(sourceSwitch.label) + '</text></g>' : '';
@@ -186,11 +210,11 @@ export function growthMarkup(model) {
   const rows = model.current.map((point, index) => '<tr><td>' + esc(label(point.day)) + (point.partial || (autoTodayPartial && index === model.period - 1) ? ' (partial)' : '') + '</td><td>' + tableValue(point) + '</td>' + (model.previousHidden ? '' : '<td>' + esc(label(model.previous[index].day)) + '</td><td>' + tableValue(model.previous[index]) + '</td>') + '</tr>').join('');
   return '<div class="growth-numbers" aria-live="polite"><div><div class="growth-value">' + number(model.total) +
     (model.currentComplete || model.total === null ? '' : '<span class="growth-partial">' + esc(model.partialLabel || 'estimated') + '</span>') + '</div><p class="growth-measure">' + measureLabel + '</p><p class="growth-versus">' + esc(previousText) + '</p></div>' + badge + '</div>' +
-    '<div class="growth-chart"><svg viewBox="0 0 640 214" role="img" aria-labelledby="' + esc(chartId) + '-title ' + esc(chartId) + '-description">' +
+    '<div class="growth-chart"><svg viewBox="0 0 640 222" role="img" aria-labelledby="' + esc(chartId) + '-title ' + esc(chartId) + '-description">' +
     '<title id="' + esc(chartId) + '-title">' + esc(model.title || (model.metric === 'installs' ? 'New installs by day' : 'Observed active users by day (stats sample)')) + '</title><desc id="' + esc(chartId) + '-description">' + esc(summary) + '</desc>' +
     [0, 0.5, 1].map((fraction) => '<line class="growth-grid" x1="12" x2="628" y1="' + y(ceiling * fraction) + '" y2="' + y(ceiling * fraction) + '"/><text class="growth-axis-number" x="628" y="' + (y(ceiling * fraction) - 7) + '" text-anchor="end">' + number(ceiling * fraction) + '</text>').join('') +
     '<defs><linearGradient id="' + esc(chartId) + '-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="growth-fill-top"/><stop offset="1" class="growth-fill-bottom"/></linearGradient></defs>' + (areaPath ? '<path d="' + areaPath + '" class="growth-area" fill="url(#' + esc(chartId) + '-fill)"/>' : '') +
-    line(previousPath, 'growth-line growth-line-previous') + line(currentPath, 'growth-line growth-line-current') + dots + switchMarker +
+    line(previousPath, 'growth-line growth-line-previous') + line(currentPath, 'growth-line growth-line-current') + ticks + switchMarker + dotLayer + dots +
     '</svg></div><div class="growth-dates"><span>' + esc(label(model.current[0].day)) + '</span><span>' + esc(model.endLabel || 'Today · partial · UTC') + '</span></div>' +
     '<div class="growth-legend"><span><i class="growth-key growth-key-current"></i>' + esc(range) + '</span>' + (model.previousHidden ? '' : '<span><i class="growth-key growth-key-previous"></i>' + esc(previousRange) + (hasPrevious ? '' : ' · not recorded') + '</span>') + '</div>' +
     (message ? '<p class="growth-message">' + esc(message) + '</p>' : '') +
