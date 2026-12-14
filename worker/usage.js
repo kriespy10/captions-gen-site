@@ -162,23 +162,30 @@ async function funnel(request, env) {
 
 const PAGE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Captions Gen funnel</title>
-<style>${DASHBOARD_STYLES}</style><main><header class="dash-head"><div><p class="dash-eyebrow">Captions Gen</p><h1>Audience</h1></div><button id="notes-toggle" type="button" aria-pressed="false" hidden>Show notes</button></header>
+<style>${DASHBOARD_STYLES}</style><main><header class="dash-head"><div><p class="dash-eyebrow">Captions Gen dashboard</p><h1>Audience</h1><p class="dash-sub">Downloads, installs and who keeps using Captions Gen.</p></div><button id="notes-toggle" type="button" aria-pressed="false" hidden>Show notes</button></header>
 <form id="f" hidden><input id="t" type="password" placeholder="Admin token" size="30"> <button>Show</button></form>
 <div id="err"></div>
 ${LIVE_DOWNLOADS_MARKUP}
+<div class="dash-grid">
 <section id="growth" class="growth-card" aria-labelledby="growth-title" hidden>
-  <div class="growth-head"><h2 id="growth-title">Growth</h2>
+  <div class="growth-head"><div><p class="card-eyebrow">Performance</p><h2 id="growth-title">Growth</h2></div>
   <div class="growth-controls"><label><span class="growth-sr">Metric</span><select id="growth-metric"><option value="acquisitions" selected>Acquisition estimate</option><option value="uniqueInstalls">Install registrations</option><option value="sessionCount">Sessions (opt-in)</option><option value="downloadRequests">Download requests</option></select></label><label class="growth-period"><span class="growth-sr">Period</span><select id="growth-period"><option id="growth-period-7" value="7">Last 7 completed UTC days</option><option id="growth-period-30" value="30">Last 30 completed UTC days</option><option id="growth-history-option" value="history" selected>All history · by month</option></select></label></div></div>
   <div id="growth-body"></div>
+  <div id="flow" class="flow" hidden></div>
   <p class="growth-coverage">Acquisition estimates use historical Lemon Squeezy orders before 10 November 2026 and daily browser download estimates from 10 November. The source changes at that boundary; these are different signals, not verified unique people or installations. New installations are counted once while saved app data remains. Sessions and active users are opt-in stats. Dates UTC.</p>
 </section>
+<aside class="side">
+<section id="subs" class="side-card"></section>
+<section id="downloads" class="side-card" aria-live="polite"></section>
+</aside>
+</div>
+<p class="section-eyebrow" id="details-title">Details</p>
 <div id="measurement-cards" class="measurement-cards" aria-live="polite"></div>
 <p id="measurement-method" class="measurement-method" hidden>Acquisition totals sum daily estimates. Calendar-month distinct browsers in Downloads and monthly active users are counted separately, not summed from daily unique counts. Today and current-month card totals are partial. Acquisition signals, download requests, install registrations and active users measure different things.</p>
-<div id="subs"></div>
 <details id="order-archive" class="legacy-measurements" hidden><summary>Historical Lemon Squeezy orders</summary><section class="growth-card" aria-labelledby="order-archive-title"><div class="growth-top"><div><p class="growth-eyebrow">HISTORICAL SNAPSHOT</p><h2 id="order-archive-title">Lemon Squeezy order archive</h2></div></div><div class="growth-controls"><label><span class="growth-sr">Order archive period</span><select id="order-archive-period"><option value="7">Last 7 completed UTC days</option><option value="30">Last 30 completed UTC days</option><option value="history" selected>Imported monthly history</option></select></label></div><div id="order-archive-body"></div></section></details>
 <details id="legacy-measurements" class="legacy-measurements" hidden><summary>Legacy measurements</summary>
 <section class="growth-card" aria-labelledby="legacy-title"><div class="growth-top"><div><p class="growth-eyebrow">HISTORICAL SIGNALS</p><h2 id="legacy-title">Legacy first-start signals</h2></div></div><div class="growth-controls"><label class="growth-period"><span class="growth-sr">Legacy period</span><select id="legacy-period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option></select></label></div><div id="legacy-growth-body"></div></section>
-<div id="active-users" class="growth-active" hidden></div><section id="downloads" aria-live="polite"></section><div id="out"></div></details>
+<div id="active-users" class="growth-active" hidden></div><div id="out"></div></details>
 </main>
 <script>
 // Wrangler preserves function names with this helper inside serialized functions.
@@ -205,6 +212,29 @@ function renderGrowth(){
   const period=select.value==="history"?"history":Number(select.value);
   document.getElementById("measurement-cards").innerHTML=(measurements.measurementsUnavailable?'<p class="measurement-error">Live measurements are temporarily unavailable. Historical estimates remain separate.</p>':'')+acquisitionCard(acquisitionSeries(measurements,"history"))+measurementCards(measurements,period,{includeOrders:false});
   document.getElementById("growth-body").innerHTML=growthMarkup(metric==="acquisitions"?acquisitionSeries(measurements,period):measurementSeries(measurements,metric,period));
+  fillKpis();
+}
+function fillKpis(){
+  const m=measurements,month=String(m.asOf||"").slice(0,7),row=(m.monthly||[]).find(r=>r.month===month)||{};
+  const ok=v=>Number.isSafeInteger(v)&&v>=0&&!m.measurementsUnavailable;
+  const fmt=v=>ok(v)?v.toLocaleString("en-US"):"—";
+  const cov=m.coverage||{},waiting=cov.clientUpdateRequired===true;
+  const dl=row.downloadRequests,ins=waiting?null:row.uniqueInstalls,act=waiting?null:row.activeDevices;
+  const today=(m.daily||[]).find(r=>r.date===String(m.asOf).slice(0,10))||{};
+  const pct=(a,b)=>ok(a)&&ok(b)&&b>0?Math.round(a/b*1000)/10+"%":null;
+  document.getElementById("kpi-installs").textContent=fmt(ins);
+  document.getElementById("kpi-installs-sub").textContent=pct(ins,dl)?pct(ins,dl)+" of downloads · "+fmt(today.uniqueInstalls)+" today":waiting?"Awaiting plugin update":"Install registrations";
+  document.getElementById("kpi-active").textContent=fmt(act);
+  document.getElementById("kpi-active-sub").textContent=ok(today.activeDevices)?fmt(today.activeDevices)+" today · people who allowed stats":"People who allowed stats";
+  const step=(icon,label,value,sub)=>'<div class="flow-step"><p class="flow-label">'+icon+label+'</p><strong>'+value+'</strong><p class="flow-sub">'+sub+'</p></div>';
+  const arrow='<span class="flow-arrow" aria-hidden="true">→</span>';
+  const ic=d=>'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+  const flow=document.getElementById("flow");
+  flow.innerHTML='<p class="flow-title">This month · UTC</p><div class="flow-steps">'+
+    step(ic('<path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/>'),"Downloads",fmt(dl),"installer requests")+arrow+
+    step(ic('<path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/>'),"Installs",fmt(ins),pct(ins,dl)?pct(ins,dl)+" of downloads":"registrations")+arrow+
+    step(ic('<circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5c1-3.3 3.6-5 6.5-5s5.5 1.7 6.5 5"/>'),"Active users",fmt(act),"opt-in stats sample")+'</div>';
+  flow.hidden=false;
 }
 function renderOrderArchive(){
   if(!measurements)return;
@@ -284,17 +314,17 @@ async function loadMeasurements(tok){
 }
 async function loadDownloads(tok){
   const box=document.getElementById("downloads");
-  box.innerHTML="<h2>GitHub asset requests</h2><p>Loading download counts…</p>";
+  box.innerHTML="<p class='card-eyebrow'>Releases</p><h2>GitHub asset requests</h2><p>Loading download counts…</p>";
   try{
     const r=await fetch("/api/downloads",{headers:{authorization:"Bearer "+tok}});
     if(!r.ok)throw new Error("unavailable");
     const d=await r.json();
     if(!d.ok)throw new Error("unavailable");
-    box.innerHTML="<h2>GitHub asset requests ("+d.total+")</h2>"+
+    box.innerHTML="<p class='card-eyebrow'>Releases</p><h2>Installer downloads by version</h2><strong class='side-number'>"+Number(d.total).toLocaleString("en-US")+"</strong>"+
       bars(d.files.map(file=>["Windows setup "+file.version,file.downloads]),Math.max(d.total,1))+
       '<p>GitHub release download requests, including repeats. These are not unique people, completed transfers or installs. Earlier Lemon Squeezy downloads are not included. Counts may take a few minutes to refresh. <a href="https://github.com/kriespy10/captions-gen-site/releases" target="_blank" rel="noopener">View releases</a>.</p>';
   }catch{
-    box.innerHTML="<h2>GitHub asset requests</h2><p>Download counts are temporarily unavailable. Try refreshing later.</p>";
+    box.innerHTML="<p class='card-eyebrow'>Releases</p><h2>GitHub asset requests</h2><p>Download counts are temporarily unavailable. Try refreshing later.</p>";
   }
 }
 async function loadSubs(tok){
@@ -302,9 +332,9 @@ async function loadSubs(tok){
   if(!r.ok)return;
   const list=(await r.json()).subscribers;
   const box=document.getElementById("subs");
-  box.innerHTML='<div><h2>Email sign-ups <span class="subs-count">'+list.length.toLocaleString("en-US")+'</span></h2><p>Each row has its own unsubscribe link: put it in every email you send.</p></div>';
+  box.innerHTML='<p class="card-eyebrow">Email list</p><h2>Email sign-ups</h2><strong class="side-number"><span class="subs-count">'+list.length.toLocaleString("en-US")+'</span></strong><p>Each row has its own unsubscribe link: put it in every email you send.</p>';
   if(!list.length)return;
-  const b=document.createElement("button");b.textContent="Download CSV";box.appendChild(b);
+  const b=document.createElement("button");b.className="btn-primary";b.textContent="Download CSV";box.appendChild(b);
   b.onclick=()=>{
     const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
     const rows=[["email","subscribed_at","source","plugin_version","consent","unsubscribe_url"]].concat(list.map(s=>[s.email,s.at,s.source,s.v,s.consent,s.unsubscribeUrl]));

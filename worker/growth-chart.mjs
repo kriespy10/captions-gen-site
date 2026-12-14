@@ -155,6 +155,13 @@ export function growthMarkup(model) {
     }).join(' ');
   };
   const currentPath = pointPath(model.current);
+  // Soft fill under each unbroken run of the current line.
+  const areaPath = (() => {
+    const runs = []; let run = [];
+    model.current.forEach((point, index) => { if (point.value === null) { if (run.length) runs.push(run); run = []; } else run.push(index); });
+    if (run.length) runs.push(run);
+    return runs.filter((r) => r.length > 1).map((r) => 'M' + x(r[0]).toFixed(2) + ' 194 ' + r.map((index) => 'L' + x(index).toFixed(2) + ' ' + y(model.current[index].value).toFixed(2)).join(' ') + ' L' + x(r[r.length - 1]).toFixed(2) + ' 194 Z').join(' ');
+  })();
   const previousPath = pointPath(model.previous);
   const hasCurrent = model.current.some((point) => point.value !== null);
   const hasPrevious = model.previous.some((point) => point.value !== null);
@@ -182,6 +189,7 @@ export function growthMarkup(model) {
     '<div class="growth-chart"><svg viewBox="0 0 640 214" role="img" aria-labelledby="' + esc(chartId) + '-title ' + esc(chartId) + '-description">' +
     '<title id="' + esc(chartId) + '-title">' + esc(model.title || (model.metric === 'installs' ? 'New installs by day' : 'Observed active users by day (stats sample)')) + '</title><desc id="' + esc(chartId) + '-description">' + esc(summary) + '</desc>' +
     [0, 0.5, 1].map((fraction) => '<line class="growth-grid" x1="12" x2="628" y1="' + y(ceiling * fraction) + '" y2="' + y(ceiling * fraction) + '"/><text class="growth-axis-number" x="628" y="' + (y(ceiling * fraction) - 7) + '" text-anchor="end">' + number(ceiling * fraction) + '</text>').join('') +
+    '<defs><linearGradient id="' + esc(chartId) + '-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="growth-fill-top"/><stop offset="1" class="growth-fill-bottom"/></linearGradient></defs>' + (areaPath ? '<path d="' + areaPath + '" class="growth-area" fill="url(#' + esc(chartId) + '-fill)"/>' : '') +
     line(previousPath, 'growth-line growth-line-previous') + line(currentPath, 'growth-line growth-line-current') + dots + switchMarker +
     '</svg></div><div class="growth-dates"><span>' + esc(label(model.current[0].day)) + '</span><span>' + esc(model.endLabel || 'Today · partial · UTC') + '</span></div>' +
     '<div class="growth-legend"><span><i class="growth-key growth-key-current"></i>' + esc(range) + '</span>' + (model.previousHidden ? '' : '<span><i class="growth-key growth-key-previous"></i>' + esc(previousRange) + (hasPrevious ? '' : ' · not recorded') + '</span>') + '</div>' +
