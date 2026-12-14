@@ -155,12 +155,43 @@ export function growthMarkup(model) {
     }).join(' ');
   };
   const currentPath = pointPath(model.current);
+  // Soft fill under each unbroken run of the current line.
+  const areaPath = (() => {
+    const runs = []; let run = [];
+    model.current.forEach((point, index) => { if (point.value === null) { if (run.length) runs.push(run); run = []; } else run.push(index); });
+    if (run.length) runs.push(run);
+    return runs.filter((r) => r.length > 1).map((r) => 'M' + x(r[0]).toFixed(2) + ' 194 ' + r.map((index) => 'L' + x(index).toFixed(2) + ' ' + y(model.current[index].value).toFixed(2)).join(' ') + ' L' + x(r[r.length - 1]).toFixed(2) + ' 194 Z').join(' ');
+  })();
   const previousPath = pointPath(model.previous);
   const hasCurrent = model.current.some((point) => point.value !== null);
   const hasPrevious = model.previous.some((point) => point.value !== null);
   const line = (path, className) => path ? '<path d="' + path + '" class="' + className + '"/>' : '';
   const lastPoint = model.current.reduce((last, point, index) => point.value === null ? last : index, -1);
-  const dots = model.current.map((point, index) => point.value === null ? '' : '<circle class="growth-dot' + (index === lastPoint ? ' growth-dot-endpoint' : '') + '" cx="' + x(index).toFixed(2) + '" cy="' + y(point.value).toFixed(2) + '" r="3"><title>' + esc(label(point.day) + ': ' + number(point.value) + ' ' + name + (point.partial ? ' (' + (model.partialPointLabel || (model.snapshot ? 'partial snapshot' : 'partial')) + ')' : autoTodayPartial && index === model.period - 1 ? ' (today, partial)' : '')) + '</title></circle>').join('');
+  // Every recorded point gets a visible dot and a hover tooltip with the exact number.
+  const step = model.period > 1 ? 616 / (model.period - 1) : 616;
+  const pointNote = (point, index) => point.partial ? ' (' + (model.partialPointLabel || (model.snapshot ? 'partial snapshot' : 'partial')) + ')' : autoTodayPartial && index === model.period - 1 ? ' (today, partial)' : '';
+  const dots = model.current.map((point, index) => {
+    if (point.value === null) return '';
+    const cx = x(index), cy = y(point.value);
+    const head = label(point.day) + pointNote(point, index);
+    const main = number(point.value) + ' ' + name;
+    const prior = model.previousHidden || !model.previous[index] || model.previous[index].value === null ? '' : 'Previous: ' + number(model.previous[index].value) + ' (' + label(model.previous[index].day) + ')';
+    const width = Math.max(head.length * 5.6, main.length * 6.4, prior.length * 5.6) + 20;
+    const height = prior ? 58 : 42;
+    const tipX = Math.min(Math.max(cx - width / 2, 0), 640 - width);
+    const tipY = cy - height - 12 < 0 ? cy + 12 : cy - height - 12;
+    return '<g class="growth-point" tabindex="0"><rect class="growth-hit" x="' + Math.max(0, cx - step / 2).toFixed(2) + '" y="0" width="' + Math.max(step, 8).toFixed(2) + '" height="194"/>' +
+      '<line class="growth-guide" x1="' + cx.toFixed(2) + '" x2="' + cx.toFixed(2) + '" y1="26" y2="194"/>' +
+      '<circle class="growth-dot-hover" cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="5.5"/>' +
+      '<g class="growth-tip" transform="translate(' + tipX.toFixed(2) + ' ' + tipY.toFixed(2) + ')"><rect width="' + width.toFixed(0) + '" height="' + height + '" rx="8"/>' +
+      '<text class="growth-tip-head" x="10" y="17">' + esc(head) + '</text><text class="growth-tip-value" x="10" y="34">' + esc(main) + '</text>' +
+      (prior ? '<text class="growth-tip-head" x="10" y="50">' + esc(prior) + '</text>' : '') + '</g></g>';
+  }).join('');
+  const dotLayer = model.current.map((point, index) => point.value === null ? '' : '<circle class="growth-dot' + (index === lastPoint ? ' growth-dot-endpoint' : '') + '" cx="' + x(index).toFixed(2) + '" cy="' + y(point.value).toFixed(2) + '" r="3"><title>' + esc(label(point.day) + pointNote(point, index) + ': ' + number(point.value) + ' ' + name) + '</title></circle>').join('');
+  // Date labels under the chart: every point for short ranges, about seven otherwise.
+  const tickEvery = model.period <= 12 ? 1 : Math.ceil(model.period / 7);
+  const ticks = model.current.map((point, index) => (index % tickEvery === 0 && (model.period - 1 - index >= tickEvery / 2 || index === model.period - 1)) || index === model.period - 1
+    ? '<text class="growth-tick" x="' + x(index).toFixed(2) + '" y="214" text-anchor="' + (index === 0 ? 'start' : index === model.period - 1 ? 'end' : 'middle') + '">' + esc(label(point.day)) + '</text>' : '').join('');
   const sourceSwitch = model.sourceSwitch;
   const switchMarker = sourceSwitch && Number.isInteger(sourceSwitch.index) && sourceSwitch.index >= 0 && sourceSwitch.index < model.current.length
     ? '<g class="growth-source-switch"><line x1="' + x(sourceSwitch.index).toFixed(2) + '" x2="' + x(sourceSwitch.index).toFixed(2) + '" y1="24" y2="194"/><text x="' + Math.min(560,x(sourceSwitch.index)+(sourceSwitch.index > (model.period-1)/2 ? -6 : 6)).toFixed(2) + '" y="17" text-anchor="' + (sourceSwitch.index > (model.period-1)/2 ? 'end' : 'start') + '">' + esc(sourceSwitch.label) + '</text></g>' : '';
@@ -179,10 +210,11 @@ export function growthMarkup(model) {
   const rows = model.current.map((point, index) => '<tr><td>' + esc(label(point.day)) + (point.partial || (autoTodayPartial && index === model.period - 1) ? ' (partial)' : '') + '</td><td>' + tableValue(point) + '</td>' + (model.previousHidden ? '' : '<td>' + esc(label(model.previous[index].day)) + '</td><td>' + tableValue(model.previous[index]) + '</td>') + '</tr>').join('');
   return '<div class="growth-numbers" aria-live="polite"><div><div class="growth-value">' + number(model.total) +
     (model.currentComplete || model.total === null ? '' : '<span class="growth-partial">' + esc(model.partialLabel || 'estimated') + '</span>') + '</div><p class="growth-measure">' + measureLabel + '</p><p class="growth-versus">' + esc(previousText) + '</p></div>' + badge + '</div>' +
-    '<div class="growth-chart"><svg viewBox="0 0 640 214" role="img" aria-labelledby="' + esc(chartId) + '-title ' + esc(chartId) + '-description">' +
+    '<div class="growth-chart"><svg viewBox="0 0 640 222" role="img" aria-labelledby="' + esc(chartId) + '-title ' + esc(chartId) + '-description">' +
     '<title id="' + esc(chartId) + '-title">' + esc(model.title || (model.metric === 'installs' ? 'New installs by day' : 'Observed active users by day (stats sample)')) + '</title><desc id="' + esc(chartId) + '-description">' + esc(summary) + '</desc>' +
     [0, 0.5, 1].map((fraction) => '<line class="growth-grid" x1="12" x2="628" y1="' + y(ceiling * fraction) + '" y2="' + y(ceiling * fraction) + '"/><text class="growth-axis-number" x="628" y="' + (y(ceiling * fraction) - 7) + '" text-anchor="end">' + number(ceiling * fraction) + '</text>').join('') +
-    line(previousPath, 'growth-line growth-line-previous') + line(currentPath, 'growth-line growth-line-current') + dots + switchMarker +
+    '<defs><linearGradient id="' + esc(chartId) + '-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="growth-fill-top"/><stop offset="1" class="growth-fill-bottom"/></linearGradient></defs>' + (areaPath ? '<path d="' + areaPath + '" class="growth-area" fill="url(#' + esc(chartId) + '-fill)"/>' : '') +
+    line(previousPath, 'growth-line growth-line-previous') + line(currentPath, 'growth-line growth-line-current') + ticks + switchMarker + dotLayer + dots +
     '</svg></div><div class="growth-dates"><span>' + esc(label(model.current[0].day)) + '</span><span>' + esc(model.endLabel || 'Today · partial · UTC') + '</span></div>' +
     '<div class="growth-legend"><span><i class="growth-key growth-key-current"></i>' + esc(range) + '</span>' + (model.previousHidden ? '' : '<span><i class="growth-key growth-key-previous"></i>' + esc(previousRange) + (hasPrevious ? '' : ' · not recorded') + '</span>') + '</div>' +
     (message ? '<p class="growth-message">' + esc(message) + '</p>' : '') +
@@ -411,21 +443,3 @@ export function measurementCards(payload, period = 30, {includeOrders = true} = 
       'Distinct checkouts, not installations, downloads or unique people. Historical snapshot only; no continuous sync. The snapshot day/month is partial.',orderState) : '') +
     '<p class="measurement-method" style="grid-column:1/-1">This month is partial; previous month is a full calendar month. Today is partial; yesterday is a full UTC day.</p>';
 }
-
-export const GROWTH_STYLES = `
-.growth-card{margin:28px 0 32px;padding:26px 26px 20px;background:#131116;border:1px solid #312a3c;border-radius:18px;box-shadow:0 12px 40px #0002}
-.growth-top{display:flex;justify-content:space-between;align-items:start;gap:16px}.growth-eyebrow{margin:0 0 8px;color:#bba6d7;font-size:10px;font-weight:700;letter-spacing:.17em}.growth-card h2{margin:0;color:#f2edf7;font-size:19px;line-height:1.35;font-weight:550;letter-spacing:-.02em}
-.growth-controls{display:flex;gap:10px;align-items:center;margin:24px 0 18px}.growth-controls label{display:flex;align-items:center;gap:8px}.growth-controls select{max-width:100%;padding:7px 30px 7px 10px;border:1px solid #39323f;border-radius:7px;background:#211b29;color:#ede7f4;font:inherit;font-size:13px;cursor:pointer}.growth-period{margin-left:auto}.growth-live{display:inline-flex;gap:5px;align-items:center;white-space:nowrap;color:#a19ba8;font-size:11px;margin-top:3px}.growth-live i{display:block;width:5px;height:5px;border-radius:50%;background:#bc9bf4}
-.growth-numbers{display:flex;align-items:start;justify-content:space-between;gap:15px;min-height:90px}.growth-value{font-size:44px;line-height:1.05;font-weight:500;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:#fcfaff}.growth-partial{font-size:11px;margin-left:10px;letter-spacing:0;color:#b6aabd;font-weight:400}.growth-versus{margin:9px 0 0;font-size:13px;color:#a69aaa}.growth-change{margin-top:4px;display:inline-block;font-size:12px;padding:5px 9px;border-radius:6px;font-variant-numeric:tabular-nums;white-space:nowrap}.growth-up{color:#83d9ae;background:#12372b}.growth-down{color:#efb0c6;background:#3b2130}.growth-neutral,.growth-building{color:#c2b4d3;background:#282032}.growth-building{font-size:11px;white-space:normal;text-align:right}
-.growth-measure{margin:7px 0 0;font-size:11px;color:#a89bb3}
-.growth-chart{margin:14px -2px 0}.growth-chart svg{display:block;width:100%;height:auto;overflow:visible}.growth-grid{stroke:#302936;stroke-width:1;stroke-dasharray:3 5}.growth-axis-number{fill:#817689;font-size:10px}.growth-line{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.growth-line-current{stroke:#b18aff}.growth-line-previous{stroke:#dc8ab9;stroke-width:1.8;opacity:.68}.growth-dot{fill:#b18aff;stroke:#131116;stroke-width:1.5;opacity:0;transition:opacity .12s}.growth-dot-endpoint,.growth-chart:hover .growth-dot{opacity:1}.growth-dates{display:flex;justify-content:space-between;gap:12px;color:#a396ad;font-size:11px;margin-top:-2px}.growth-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;color:#b7a9c0;font-size:11px}.growth-legend span{display:inline-flex;gap:7px;align-items:center}.growth-key{display:block;width:15px;height:2px;border-radius:2px}.growth-key-current{background:#b18aff}.growth-key-previous{background:#dc8ab9;opacity:.68}.growth-message{margin:16px 0 0;color:#b9adbf;font-size:12px;line-height:1.6}
-.growth-source-switch line{stroke:#d9bc81;stroke-width:1;stroke-dasharray:4 4}.growth-source-switch text{fill:#d9bc81;font-size:10px}
-.growth-coverage{margin:16px 0 0;color:#91849a;font-size:11px;line-height:1.65}.growth-data{margin-top:18px;font-size:11px;color:#a89cb2}.growth-data summary{cursor:pointer;width:fit-content}.growth-table-wrap{overflow-x:auto}.growth-data table{border-collapse:collapse;width:100%;margin-top:12px;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}.growth-data caption{text-align:left;padding-bottom:10px;font-size:11px}.growth-data th,.growth-data td{padding:7px;border-bottom:1px solid #2c2433}.growth-data th{color:#c5b8d0;font-weight:500}
-.growth-active{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 30px}.growth-stat{padding:18px 20px;background:#101012;border:1px solid #2b2930;border-radius:12px}.growth-stat h3{margin:0 0 10px;font-size:12px;color:#a89eaf;font-weight:500}.growth-stat strong{display:block;color:#eee8f3;font-size:28px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.growth-stat p{font-size:11px;line-height:1.6;margin:8px 0 0;color:#928698}.growth-stat .growth-stat-change{color:#b8a9c5}.growth-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.growth-card select:focus-visible,.growth-data summary:focus-visible{outline:2px solid #c7a7ff;outline-offset:4px}.growth-card[hidden],.growth-active[hidden]{display:none}
-@media(max-width:520px){.growth-card{padding:21px 18px 18px;margin-top:24px;border-radius:14px}.growth-card h2{font-size:17px}.growth-live{display:none}.growth-controls{gap:8px;margin-top:20px}.growth-controls select{font-size:12px;padding-left:8px}.growth-value{font-size:39px}.growth-change{font-size:11px}.growth-active{gap:9px}.growth-stat{padding:16px 14px}.growth-legend{gap:8px 14px}.growth-dates{font-size:10px}.growth-numbers{min-height:84px}}
-.measurement-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 26px}.measurement-card{padding:19px 16px;background:#111014;border:1px solid #302938;border-radius:13px;min-width:0}.measurement-card-heading{display:flex;align-items:center;gap:8px;margin-bottom:20px}.measurement-card-heading>span{color:#9b80b6;font-size:10px;font-variant-numeric:tabular-nums}.measurement-card h3{font-size:12px;font-weight:550;margin:0;color:#d7cddd}.measurement-number{font-size:34px;font-weight:500;line-height:1.1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.measurement-number-label{color:#a999b5;font-size:11px;margin:7px 0 20px}.measurement-card dl{margin:0}.measurement-pair{display:flex;justify-content:space-between;gap:10px;margin:9px 0;font-size:11px}.measurement-pair dt{color:#a79bae}.measurement-pair dd{margin:0;color:#e9e0ef;font-variant-numeric:tabular-nums;text-align:right}.measurement-state{font-size:10px;color:#b6a0c8;border-top:1px solid #302738;margin:16px 0 9px;padding-top:12px}.measurement-note{font-size:10px;line-height:1.65;color:#95899e;margin:0}.measurement-error{padding:20px;border:1px solid #3b2c43;border-radius:12px;color:#c1b1cc}.measurement-method{font-size:11px;color:#a89ab2;line-height:1.7}.legacy-measurements{margin:30px 0;color:#a99bb4}.legacy-measurements>summary{cursor:pointer;color:#c2b2ce;font-size:13px}.legacy-measurements .growth-card{margin-top:18px}.legacy-measurements .growth-active{margin-top:18px}
-@media(max-width:650px){.measurement-cards{grid-template-columns:1fr}.measurement-card{padding:20px}.measurement-card-heading{margin-bottom:14px}.measurement-card dl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.measurement-card .measurement-note{max-width:60ch}.measurement-number{font-size:31px}}
-@media(max-width:520px){.growth-controls{flex-wrap:wrap}.growth-controls label{min-width:0;max-width:100%}.growth-period{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.growth-dot{transition:none}}
-`;

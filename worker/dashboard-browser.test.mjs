@@ -86,8 +86,8 @@ export async function assertDashboardRenders(html, {ordersUnavailable=false,live
   assert.match(element('measurement-cards').innerHTML,/active users in November/);
   if(!liveUnavailable)assert.match(element('measurement-cards').innerHTML,/Browser estimate in November<\/dt><dd>2<\/dd>/);
   assert.match(element('legacy-growth-body').innerHTML,/Legacy first-start signals/);
-  assert.match(element('downloads').innerHTML,/GitHub asset requests \(12\)/);
-  assert.match(element('subs').innerHTML,/Email sign-ups \(579\)/);
+  assert.match(element('downloads').innerHTML,/Installer downloads by version<\/h2><strong class='side-number'>12</);
+  assert.match(element('subs').innerHTML,/Email sign-ups<\/h2><strong class="side-number"><span class="subs-count">579<\/span>/);
   assert.deepEqual(calls,['/api/funnel','/api/live-downloads','/api/measurements','/api/lemon-orders','/api/downloads','/api/subscribers']);
   assert.equal(element('live-downloads').hidden,false);
   assert.equal(element('live-download-today').textContent,'1');

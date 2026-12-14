@@ -1,67 +1,32 @@
 export const LIVE_DOWNLOADS_MARKUP = `
-<section id="live-downloads" class="growth-card live-downloads" aria-labelledby="live-download-title" hidden>
-  <div class="live-download-header">
-    <h2 id="live-download-title">Live downloads</h2>
-    <button id="live-download-toggle" type="button">Pause updates</button>
-  </div>
-  <dl class="live-download-counts">
-    <div class="live-download-today">
-      <dt>Today · UTC</dt>
-      <dd>
-        <strong><span id="live-download-today" class="growth-sr">—</span><span id="live-download-today-digits" aria-hidden="true">—</span></strong>
-        <span id="live-download-change" role="status"></span>
-      </dd>
-    </div>
-    <div>
-      <dt>This month</dt>
-      <dd><strong><span id="live-download-month" class="growth-sr">—</span><span id="live-download-month-digits" aria-hidden="true">—</span></strong></dd>
-    </div>
-  </dl>
-  <div class="live-download-footer">
-    <p>Windows installer requests</p>
-    <p><span id="live-download-status" role="status">Connecting…</span><time id="live-download-checked" hidden></time></p>
-  </div>
+<section id="live-downloads" class="kpis live-downloads" aria-labelledby="live-download-title" hidden>
+  <h2 id="live-download-title" class="growth-sr">Live downloads and this month</h2>
+  <article class="kpi kpi-live">
+    <div class="kpi-top"><span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg></span><span class="live-pill"><i aria-hidden="true"></i><span id="live-download-status" role="status">Connecting…</span></span></div>
+    <p class="kpi-label">Downloads today</p>
+    <strong class="kpi-value"><span id="live-download-today" class="growth-sr">—</span><span id="live-download-today-digits" aria-hidden="true">—</span></strong>
+    <p class="kpi-sub"><span id="live-download-change" role="status"></span><time id="live-download-checked" hidden></time></p>
+    <button id="live-download-toggle" class="kpi-link" type="button">Pause updates</button>
+  </article>
+  <article class="kpi">
+    <div class="kpi-top"><span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4m6-4v4"/></svg></span></div>
+    <p class="kpi-label">Downloads this month</p>
+    <strong class="kpi-value"><span id="live-download-month" class="growth-sr">—</span><span id="live-download-month-digits" aria-hidden="true">—</span></strong>
+    <p class="kpi-sub">Windows installer requests</p>
+  </article>
+  <article class="kpi">
+    <div class="kpi-top"><span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="m4 8.5 8 4.5 8-4.5M12 13v7"/></svg></span></div>
+    <p class="kpi-label">New installs this month</p>
+    <strong class="kpi-value" id="kpi-installs">—</strong>
+    <p class="kpi-sub" id="kpi-installs-sub">Install registrations</p>
+  </article>
+  <article class="kpi">
+    <div class="kpi-top"><span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><circle cx="17" cy="8" r="2.4"/><path d="M16 13.6c2.2 0 3.9 1.3 4.5 3.7"/></svg></span></div>
+    <p class="kpi-label">Active users this month</p>
+    <strong class="kpi-value" id="kpi-active">—</strong>
+    <p class="kpi-sub" id="kpi-active-sub">People who allowed stats</p>
+  </article>
 </section>`;
-
-export const LIVE_DOWNLOADS_STYLES = `
-.live-downloads { margin-bottom: 20px; }
-.live-download-header, .live-download-footer {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px;
-}
-.live-download-header button {
-  background: #211b29; border: 1px solid #51445d; color: #f2edf7; font-size: 12px;
-}
-.live-download-header button:focus-visible { outline: 2px solid #c7a7ff; outline-offset: 4px; }
-.live-download-counts {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0;
-}
-.live-download-counts > div { border: 1px solid #312a3c; border-radius: 12px; padding: 12px 14px; }
-.live-download-counts > .live-download-today { background: #20182b; border-color: #59416d; }
-.live-download-counts dt { color: #cfc0dc; font-size: 13px; }
-.live-download-counts dd { margin: 4px 0 0; }
-.live-download-counts strong {
-  display: block; color: #fcfaff; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 600;
-  font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -.045em;
-  overflow-wrap: anywhere;
-}
-.live-digit { display: inline-grid; position: relative; overflow: hidden; vertical-align: top; height: 1.1em; }
-.live-digit-in, .live-digit-out { animation: 400ms cubic-bezier(.22, .68, .24, 1) both; }
-.live-digit-in { animation-name: live-digit-enter; }
-.live-digit-out { position: absolute; inset: 0; animation-name: live-digit-leave; }
-@keyframes live-digit-enter { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes live-digit-leave { from { transform: translateY(0); } to { transform: translateY(-100%); } }
-@media (prefers-reduced-motion: reduce) {
-  .live-digit-in { animation: none; }
-  .live-digit-out { display: none; }
-}
-#live-download-change { display: block; min-height: 1.5em; color: #9ee5b9; font-size: 13px; }
-.live-download-footer p { margin: 0; color: #bcb0c9; font-size: 12px; }
-#live-download-checked::before { content: ' · '; }
-.live-downloads[data-connection="live"] #live-download-status { color: #9ee5b9; }
-@media (max-width: 420px) {
-  .live-download-counts { gap: 8px; }
-  .live-download-counts > div { padding: 10px; }
-}`;
 
 // Serialized into the dashboard HTML, so this function owns its dependencies.
 export function startLiveDownloads(token) {
