@@ -176,16 +176,16 @@ export function growthMarkup(model) {
     const head = label(point.day) + pointNote(point, index);
     const main = number(point.value) + ' ' + name;
     const prior = model.previousHidden || !model.previous[index] || model.previous[index].value === null ? '' : 'Previous: ' + number(model.previous[index].value) + ' (' + label(model.previous[index].day) + ')';
-    // Change against the point before it (the day or month before).
-    const before = index > 0 ? model.current[index - 1] : model.periodUnit === 'month' ? null : model.previous[model.period - 1];
+    // Change against the same day in the previous period (or the month before in the monthly view).
+    const before = model.previousHidden ? (model.periodUnit === 'month' && index > 0 ? model.current[index - 1] : null) : model.previous[index];
     let delta = '', deltaClass = 'growth-tip-flat';
     if (before && before.value !== null) {
       const diff = point.value - before.value;
       const pct = before.value > 0 ? ' (' + (diff > 0 ? '+' : diff < 0 ? '−' : '') + Math.abs(diff / before.value * 100).toLocaleString('en-US', { maximumFractionDigits: 1 }) + '%)' : '';
-      delta = (diff > 0 ? '▲ +' : diff < 0 ? '▼ −' : '') + (diff === 0 ? 'No change' : number(Math.abs(diff))) + pct + ' vs ' + label(before.day);
+      delta = (diff > 0 ? '▲ +' : diff < 0 ? '▼ −' : '') + (diff === 0 ? 'No change' : number(Math.abs(diff))) + pct + ' vs ' + label(before.day) + ' (' + number(before.value) + ')';
       deltaClass = diff > 0 ? 'growth-tip-up' : diff < 0 ? 'growth-tip-down' : 'growth-tip-flat';
     }
-    const lines = [delta, prior].filter(Boolean);
+    const lines = [delta || prior].filter(Boolean);
     const width = Math.max(head.length * 5.6, main.length * 6.4, delta.length * 5.9, prior.length * 5.6) + 20;
     const height = 42 + lines.length * 16;
     const tipX = Math.min(Math.max(cx - width / 2, 0), 640 - width);
@@ -196,7 +196,7 @@ export function growthMarkup(model) {
       '<g class="growth-tip" transform="translate(' + tipX.toFixed(2) + ' ' + tipY.toFixed(2) + ')"><rect width="' + width.toFixed(0) + '" height="' + height + '" rx="8"/>' +
       '<text class="growth-tip-head" x="10" y="17">' + esc(head) + '</text><text class="growth-tip-value" x="10" y="34">' + esc(main) + '</text>' +
       (delta ? '<text class="' + deltaClass + '" x="10" y="51">' + esc(delta) + '</text>' : '') +
-      (prior ? '<text class="growth-tip-head" x="10" y="' + (delta ? 67 : 51) + '">' + esc(prior) + '</text>' : '') + '</g></g>';
+      (!delta && prior ? '<text class="growth-tip-head" x="10" y="51">' + esc(prior) + '</text>' : '') + '</g></g>';
   }).join('');
   const dotLayer = model.current.map((point, index) => point.value === null ? '' : '<circle class="growth-dot' + (index === lastPoint ? ' growth-dot-endpoint' : '') + '" cx="' + x(index).toFixed(2) + '" cy="' + y(point.value).toFixed(2) + '" r="3"><title>' + esc(label(point.day) + pointNote(point, index) + ': ' + number(point.value) + ' ' + name) + '</title></circle>').join('');
   // Date labels under the chart: every point for short ranges, about seven otherwise.
