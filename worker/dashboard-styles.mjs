@@ -107,6 +107,7 @@ h2{font-size:20px;font-weight:650;margin:2px 0 0;letter-spacing:-.02em}
 .growth-tip rect{fill:#1d1a2b;stroke:#3d3756;stroke-width:1}
 .growth-tip-head{fill:var(--muted);font-size:10px}
 .growth-tip-value{fill:var(--text);font-size:12px;font-weight:700}
+.growth-tip-up,.growth-tip-down,.growth-tip-flat{font-size:11px;font-weight:600}.growth-tip-up{fill:var(--up)}.growth-tip-down{fill:var(--down)}.growth-tip-flat{fill:var(--muted)}
 .growth-point:is(:hover,:focus) .growth-tip,.growth-point:is(:hover,:focus) .growth-guide{opacity:1}
 .growth-dot-hover{fill:var(--accent-2);stroke:var(--text);stroke-width:2;opacity:0}
 .growth-point:is(:hover,:focus) .growth-dot-hover{opacity:1}
