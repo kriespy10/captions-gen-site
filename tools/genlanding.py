@@ -14,11 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 FILENAME = "after-effects.html"
 URL = f"{SITE}/{FILENAME}"
 PUBLISHED = "2026-11-09"
-UPDATED = "2026-12-11"
-TITLE = "Free After Effects Caption Plugin | Captions Gen"
+UPDATED = "2026-12-14"
+TITLE = "Free Auto Caption Plugin for After Effects | Captions Gen"
 DESCRIPTION = (
-    "Create editable animated captions in After Effects on Windows. "
-    "Captions Gen is free, with local transcription, no watermark and no time cap."
+    "Auto-generate animated captions in After Effects for free. Local speech to text, "
+    "editable caption layers and word highlights, with no watermark and no time cap. Windows."
 )
 
 
@@ -26,6 +26,12 @@ def faq_entries():
     """One source supplies both the visible questions and their structured data."""
     p = PRODUCT
     return [
+        (
+            "How do I auto-generate captions in After Effects?",
+            "Install Captions Gen, open Window > Extensions > Captions Gen, select the layer with the speech, "
+            "pick a look and press Generate Captions. The panel transcribes the speech on your computer and builds "
+            "animated, editable caption layers in your composition. It is free, with no watermark.",
+        ),
         (
             "Is Captions Gen free for After Effects?",
             "Yes. The current Windows plugin is free, with no watermark, subscription "
@@ -151,8 +157,8 @@ def after_effects_page():
   <section class="hero wrap" aria-labelledby="page-title">
     <div class="hero-copy">
       <p class="eyebrow">After Effects <span aria-hidden="true">/</span> Windows</p>
-      <h1 id="page-title">Animated <span>captions</span> for After Effects.</h1>
-      <p class="lede">Captions Gen is a free After Effects caption plugin. Transcribe speech locally on your CPU and create editable animated caption layers in your composition.</p>
+      <h1 id="page-title">Free auto <span>captions</span> for After Effects.</h1>
+      <p class="lede">Captions Gen is a free auto caption plugin for After Effects. Transcribe speech locally on your CPU and create editable animated caption layers in your composition.</p>
       <p class="free-line"><span>No watermark</span><span>No transcription time cap</span></p>
       <div class="hero-actions"><a class="button" href="{checkout}" target="_blank" rel="noopener">Download free <small>Windows setup {escape(p['version'])}</small></a><a class="text-link" href="/blog/how-to-add-captions-in-after-effects.html">Read the full setup guide <span aria-hidden="true">↗</span></a></div>
       <p class="download-note">Direct download. No email or payment card required. After Effects is a separate paid Adobe application.</p>
