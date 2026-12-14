@@ -23,46 +23,6 @@ export const LIVE_DOWNLOADS_MARKUP = `
   </div>
 </section>`;
 
-export const LIVE_DOWNLOADS_STYLES = `
-.live-downloads { margin-bottom: 20px; }
-.live-download-header, .live-download-footer {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px;
-}
-.live-download-header button {
-  background: #211b29; border: 1px solid #51445d; color: #f2edf7; font-size: 12px;
-}
-.live-download-header button:focus-visible { outline: 2px solid #c7a7ff; outline-offset: 4px; }
-.live-download-counts {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 18px 0;
-}
-.live-download-counts > div { border: 1px solid #312a3c; border-radius: 12px; padding: 12px 14px; }
-.live-download-counts > .live-download-today { background: #20182b; border-color: #59416d; }
-.live-download-counts dt { color: #cfc0dc; font-size: 13px; }
-.live-download-counts dd { margin: 4px 0 0; }
-.live-download-counts strong {
-  display: block; color: #fcfaff; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 600;
-  font-variant-numeric: tabular-nums; line-height: 1.1; letter-spacing: -.045em;
-  overflow-wrap: anywhere;
-}
-.live-digit { display: inline-grid; position: relative; overflow: hidden; vertical-align: top; height: 1.1em; }
-.live-digit-in, .live-digit-out { animation: 400ms cubic-bezier(.22, .68, .24, 1) both; }
-.live-digit-in { animation-name: live-digit-enter; }
-.live-digit-out { position: absolute; inset: 0; animation-name: live-digit-leave; }
-@keyframes live-digit-enter { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes live-digit-leave { from { transform: translateY(0); } to { transform: translateY(-100%); } }
-@media (prefers-reduced-motion: reduce) {
-  .live-digit-in { animation: none; }
-  .live-digit-out { display: none; }
-}
-#live-download-change { display: block; min-height: 1.5em; color: #9ee5b9; font-size: 13px; }
-.live-download-footer p { margin: 0; color: #bcb0c9; font-size: 12px; }
-#live-download-checked::before { content: ' · '; }
-.live-downloads[data-connection="live"] #live-download-status { color: #9ee5b9; }
-@media (max-width: 420px) {
-  .live-download-counts { gap: 8px; }
-  .live-download-counts > div { padding: 10px; }
-}`;
-
 // Serialized into the dashboard HTML, so this function owns its dependencies.
 export function startLiveDownloads(token) {
   const panel = document.getElementById('live-downloads');

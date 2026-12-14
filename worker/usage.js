@@ -6,10 +6,11 @@
 //   GET    /funnel          the funnel page itself (asks for the admin token, keeps it in the browser),
 //                           plus the email sign-up count and a CSV export (subscribe.js)
 // No IP address, file name, transcript or project data is stored. Every key expires after ~13 months.
-import { audienceSummary, growthSeries, growthMarkup, measurementSeries, measurementCards, GROWTH_STYLES } from "./growth-chart.mjs";
+import { audienceSummary, growthSeries, growthMarkup, measurementSeries, measurementCards } from "./growth-chart.mjs";
+import { DASHBOARD_STYLES } from "./dashboard-styles.mjs";
 import { acquisitionSeries, acquisitionCard } from "./acquisitions.mjs";
 import { usageRevoked, revokedUsageIds, beginUsageWrite, endUsageWrite } from "./measurements.mjs";
-import { LIVE_DOWNLOADS_MARKUP, LIVE_DOWNLOADS_STYLES, startLiveDownloads } from "./live-downloads.mjs";
+import { LIVE_DOWNLOADS_MARKUP, startLiveDownloads } from "./live-downloads.mjs";
 
 const TTL = 400 * 86400;
 const ACTIVITY_EVENTS = ["panel_open", "transcribe", "captions_placed"];
@@ -161,32 +162,24 @@ async function funnel(request, env) {
 
 const PAGE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Captions Gen funnel</title>
-<style>
-:root{color-scheme:dark}body{margin:0;background:#070708;color:#f4f4f5;font:15px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:24px 16px}h1{font-size:24px;margin:0 0 4px}p{color:#a1a1aa;margin:4px 0 16px}
-.row{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;margin:6px 0}
-.bar{height:22px;background:#3b82f6;border-radius:4px;min-width:2px}.n{text-align:right;font-variant-numeric:tabular-nums}
-h2{font-size:16px;margin:28px 0 8px}.lbl{color:#d4d4d8}input,button{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #3f3f46;background:#18181b;color:inherit}
-button{background:#3b82f6;border:0;cursor:pointer}#err{color:#f87171}small{color:#71717a}
-${GROWTH_STYLES}
-${LIVE_DOWNLOADS_STYLES}
-</style><main><h1>Captions Gen audience</h1><p>Acquisition estimates, install registrations and opt-in activity.</p>
+<style>${DASHBOARD_STYLES}</style><main><header class="dash-head"><div><p class="dash-eyebrow">Captions Gen</p><h1>Audience</h1></div><button id="notes-toggle" type="button" aria-pressed="false" hidden>Show notes</button></header>
 <form id="f" hidden><input id="t" type="password" placeholder="Admin token" size="30"> <button>Show</button></form>
 <div id="err"></div>
 ${LIVE_DOWNLOADS_MARKUP}
 <section id="growth" class="growth-card" aria-labelledby="growth-title" hidden>
-  <div class="growth-top"><div><p class="growth-eyebrow">CAPTIONS GEN / GROWTH</p><h2 id="growth-title">Downloads, installs and active use.</h2></div><span class="growth-live"><i aria-hidden="true"></i>Updated on refresh</span></div>
-  <div class="growth-controls"><label><span class="growth-sr">Metric</span><select id="growth-metric"><option value="acquisitions" selected>Acquisition estimate</option><option value="uniqueInstalls">Install registrations</option><option value="sessionCount">Sessions (opt-in)</option><option value="downloadRequests">Download requests</option></select></label><label class="growth-period"><span class="growth-sr">Period</span><select id="growth-period"><option id="growth-period-7" value="7">Last 7 completed UTC days</option><option id="growth-period-30" value="30">Last 30 completed UTC days</option><option id="growth-history-option" value="history" selected>All history · by month</option></select></label></div>
+  <div class="growth-head"><h2 id="growth-title">Growth</h2>
+  <div class="growth-controls"><label><span class="growth-sr">Metric</span><select id="growth-metric"><option value="acquisitions" selected>Acquisition estimate</option><option value="uniqueInstalls">Install registrations</option><option value="sessionCount">Sessions (opt-in)</option><option value="downloadRequests">Download requests</option></select></label><label class="growth-period"><span class="growth-sr">Period</span><select id="growth-period"><option id="growth-period-7" value="7">Last 7 completed UTC days</option><option id="growth-period-30" value="30">Last 30 completed UTC days</option><option id="growth-history-option" value="history" selected>All history · by month</option></select></label></div></div>
   <div id="growth-body"></div>
   <p class="growth-coverage">Acquisition estimates use historical Lemon Squeezy orders before 10 November 2026 and daily browser download estimates from 10 November. The source changes at that boundary; these are different signals, not verified unique people or installations. New installations are counted once while saved app data remains. Sessions and active users are opt-in stats. Dates UTC.</p>
 </section>
 <div id="measurement-cards" class="measurement-cards" aria-live="polite"></div>
 <p id="measurement-method" class="measurement-method" hidden>Acquisition totals sum daily estimates. Calendar-month distinct browsers in Downloads and monthly active users are counted separately, not summed from daily unique counts. Today and current-month card totals are partial. Acquisition signals, download requests, install registrations and active users measure different things.</p>
+<div id="subs"></div>
 <details id="order-archive" class="legacy-measurements" hidden><summary>Historical Lemon Squeezy orders</summary><section class="growth-card" aria-labelledby="order-archive-title"><div class="growth-top"><div><p class="growth-eyebrow">HISTORICAL SNAPSHOT</p><h2 id="order-archive-title">Lemon Squeezy order archive</h2></div></div><div class="growth-controls"><label><span class="growth-sr">Order archive period</span><select id="order-archive-period"><option value="7">Last 7 completed UTC days</option><option value="30">Last 30 completed UTC days</option><option value="history" selected>Imported monthly history</option></select></label></div><div id="order-archive-body"></div></section></details>
 <details id="legacy-measurements" class="legacy-measurements" hidden><summary>Legacy measurements</summary>
 <section class="growth-card" aria-labelledby="legacy-title"><div class="growth-top"><div><p class="growth-eyebrow">HISTORICAL SIGNALS</p><h2 id="legacy-title">Legacy first-start signals</h2></div></div><div class="growth-controls"><label class="growth-period"><span class="growth-sr">Legacy period</span><select id="legacy-period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option></select></label></div><div id="legacy-growth-body"></div></section>
 <div id="active-users" class="growth-active" hidden></div><section id="downloads" aria-live="polite"></section><div id="out"></div></details>
-<div id="subs"></div></main>
+</main>
 <script>
 // Wrangler preserves function names with this helper inside serialized functions.
 // The browser only needs the function value, not the Worker debugging metadata.
@@ -235,7 +228,7 @@ async function load(tok){
   const r=await fetch("/api/funnel",{headers:{authorization:"Bearer "+tok}});
   if(!r.ok){document.getElementById("err").textContent="Wrong token.";try{localStorage.removeItem("tok")}catch{};f.hidden=false;return}
   try{localStorage.setItem("tok",tok)}catch{}
-  f.hidden=true;const d=await r.json();
+  f.hidden=true;notes.hidden=false;const d=await r.json();
   startLiveDownloads(tok);
   audience=d.audience;
   document.getElementById("legacy-measurements").hidden=false;
@@ -309,7 +302,7 @@ async function loadSubs(tok){
   if(!r.ok)return;
   const list=(await r.json()).subscribers;
   const box=document.getElementById("subs");
-  box.innerHTML="<h2>Email sign-ups ("+list.length+")</h2><p>Each row has its own unsubscribe link: put it in every email you send.</p>";
+  box.innerHTML='<div><h2>Email sign-ups <span class="subs-count">'+list.length.toLocaleString("en-US")+'</span></h2><p>Each row has its own unsubscribe link: put it in every email you send.</p></div>';
   if(!list.length)return;
   const b=document.createElement("button");b.textContent="Download CSV";box.appendChild(b);
   b.onclick=()=>{
@@ -320,6 +313,7 @@ async function loadSubs(tok){
     a.download="captions-gen-subscribers.csv";a.click();
   };
 }
+const notes=document.getElementById("notes-toggle");notes.onclick=()=>{const on=document.body.classList.toggle("show-notes");notes.setAttribute("aria-pressed",String(on));notes.textContent=on?"Hide notes":"Show notes"};
 const f=document.getElementById("f");f.onsubmit=e=>{e.preventDefault();load(document.getElementById("t").value.trim())};
 let saved=null;try{saved=localStorage.getItem("tok")}catch{}
 saved?load(saved):(f.hidden=false);
