@@ -62,4 +62,10 @@ def software_schema():
         "publisher": {"@id": f"{SITE}/#organization"},
         "creator": organization_schema()["founder"],
         "featureList": PRODUCT["features"],
+        "image": f"{SITE}/img/captions-gen-preview.png",
+        "screenshot": {
+            "@type": "ImageObject", "url": f"{SITE}/img/captions-gen-preview.png",
+            "width": 1200, "height": 630,
+            "caption": "Captions Gen panel in Adobe Premiere Pro: generated animated captions with a word highlight, ready to edit.",
+        },
     }

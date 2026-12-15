@@ -133,9 +133,13 @@ def after_effects_page():
 <meta property="og:description" content="{escape(DESCRIPTION, quote=True)}">
 <meta property="og:url" content="{URL}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{SITE}/img/styles/Bold-Impact.png">
-<meta property="og:image:alt" content="Captions Gen Bold Impact caption style with a yellow spoken-word highlight">
+<meta property="og:image" content="{SITE}/img/captions-gen-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Captions Gen panel generating animated captions in Adobe Premiere Pro, a free auto caption plugin for Premiere Pro and After Effects">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}/img/captions-gen-preview.png">
+<meta name="twitter:image:alt" content="Captions Gen panel generating animated captions in Adobe Premiere Pro, a free auto caption plugin for Premiere Pro and After Effects">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/captions-gen-logo.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
