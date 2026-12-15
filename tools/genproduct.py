@@ -97,8 +97,13 @@ def product_page():
 <meta property="og:description" content="{escape(DESCRIPTION)}">
 <meta property="og:url" content="{p['url']}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{SITE}/img/styles/Bold-Impact.png">
+<meta property="og:image" content="{SITE}/img/captions-gen-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Captions Gen panel generating animated captions in Adobe Premiere Pro, a free auto caption plugin for Premiere Pro and After Effects">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE}/img/captions-gen-preview.png">
+<meta name="twitter:image:alt" content="Captions Gen panel generating animated captions in Adobe Premiere Pro, a free auto caption plugin for Premiere Pro and After Effects">
 <link rel="stylesheet" href="/analytics.css">
 <script defer src="/analytics.js"></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
