@@ -1,13 +1,13 @@
 {
-  "version": "1.1.19",
+  "version": "1.1.20",
   "panels": {
-    "premiere": "1.1.19",
-    "aftereffects": "1.1.19"
+    "premiere": "1.1.20",
+    "aftereffects": "1.1.20"
   },
-  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.19.exe",
-  "sha256": "4805ed6d752554d5db36e8914ccf83953f3b98bcf0a75df8bcadd20e3c31212a",
-  "size": 35331720,
-  "notes": "Caption animations can now have motion blur. Turn it on in Customize > Animation > Motion blur. It works with Smooth playback in any Premiere version, with editable captions in Premiere 2027, and in After Effects. The Windows installer is now signed by Kris Heeren Management.",
-  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.19/CaptionsGen-Setup-1.1.19.exe",
-  "date": "2026-12-11"
+  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.20.exe",
+  "sha256": "713b470c7394b91bb5d6173f3be648ecb52ebd6356bfb908a9e9570f9fc107fd",
+  "size": 35351504,
+  "notes": "Generate captions for one clip without losing the others. In the Captions tab you can split and merge captions, start a new line with Shift+Enter, and find & replace words. Sync now follows a cut in the middle of a clip. If a panel was open during the update, restart the Adobe app.",
+  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.20/CaptionsGen-Setup-1.1.20.exe",
+  "date": "2026-12-23"
 }
