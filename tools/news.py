@@ -4,6 +4,14 @@
 
 NEWS = [
   {
+    "slug": "captions-gen-1-1-21",
+    "date": "2026-12-23",
+    "version": "1.1.21",
+    "title": "Captions Gen 1.1.21: fix for captions in vertical videos",
+    "desc": "Fixed: in vertical videos some caption lines ran past the edges. Captions Gen now measures each line so it fits the frame. Generate your captions again to get the fix.",
+    "body": "<p>Captions Gen 1.1.21 is a small fix for vertical (9:16) sequences.</p>\n<h2>Fixed: lines past the edges in vertical videos</h2>\n<p>In vertical videos some caption lines ran past the edges of the frame, especially with big text, a thick outline or a pop animation. Captions Gen is meant to measure every line and keep it inside the frame, but since 1.1.17 that measurement failed in the installed version, so it guessed line lengths instead. It now measures again: long lines break into shorter captions.</p>\n<p>Captions you already made stay as they are. Generate them again to get the new line breaks. Landscape and square videos are not affected.</p>\n<h2>Download or update</h2>\n<p><a href=\"https://api.captionsgen.com/api/download/windows\">Download the Windows setup</a> or open <strong>Settings &gt; Check for updates</strong> in Captions Gen. Save your work and close the Adobe apps when the installer asks.</p>"
+  },
+  {
     "slug": "captions-gen-1-1-20",
     "date": "2026-12-23",
     "version": "1.1.20",
