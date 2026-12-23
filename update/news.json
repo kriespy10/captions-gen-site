@@ -1,9 +1,9 @@
 {
   "whatsNew": {
-    "version": "1.1.19",
-    "title": "Motion blur for caption animations",
-    "text": "Caption animations can now have motion blur. Turn it on in Customize > Animation > Motion blur. It works with Smooth playback in any Premiere version, with editable captions in Premiere 2027, and in After Effects. The Windows installer is now signed by Kris Heeren Management.",
-    "url": "https://captionsgen.com/news/captions-gen-1-1-19.html"
+    "version": "1.1.20",
+    "title": "Split, merge, find & replace",
+    "text": "Generate captions for one clip without losing the others. In the Captions tab you can split and merge captions, start a new line with Shift+Enter, and find & replace words. Sync now follows a cut in the middle of a clip. If a panel was open during the update, restart the Adobe app.",
+    "url": "https://captionsgen.com/news/captions-gen-1-1-20.html"
   },
   "promos": [
     {
@@ -15,7 +15,7 @@
     }
   ],
   "panels": {
-    "premiere": "1.1.19",
-    "aftereffects": "1.1.19"
+    "premiere": "1.1.20",
+    "aftereffects": "1.1.20"
   }
 }

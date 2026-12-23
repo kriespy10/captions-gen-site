@@ -4,6 +4,14 @@
 
 NEWS = [
   {
+    "slug": "captions-gen-1-1-20",
+    "date": "2026-12-23",
+    "version": "1.1.20",
+    "title": "Captions Gen 1.1.20: split, merge and find & replace captions",
+    "desc": "Generate captions for one clip without losing the others. In the Captions tab you can split and merge captions, start a new line with Shift+Enter, and find & replace words. Sync now follows a cut in the middle of a clip. If a panel was open during the update, restart the Adobe app.",
+    "body": "<p>Captions Gen 1.1.20 makes editing captions faster and keeps your work when you caption clip by clip.</p>\n<h2>Generate keeps your other captions</h2>\n<p>Generate now replaces only the captions of the clips you selected. Captions you made earlier for other clips stay where they are, in Smooth playback and with editable captions. Edits you haven't applied yet in the Captions tab are kept too.</p>\n<h2>Edit captions in the Captions tab</h2>\n<ul>\n<li><strong>New line:</strong> press Shift+Enter to break the line where your cursor is. Enter saves.</li>\n<li><strong>Split:</strong> cuts a caption in two at your cursor.</li>\n<li><strong>Merge:</strong> joins a caption with the next one.</li>\n<li><strong>Find &amp; replace:</strong> fix a name or word in every caption at once. Click Update captions to apply.</li>\n</ul>\n<h2>Check transcript</h2>\n<p>You can now add and remove words when you check the transcript before captions are made. New words get times inside their own caption.</p>\n<h2>Sync after a cut</h2>\n<p>Cut a part out of the middle of a captioned clip, close the gap, select both pieces and click <strong>Sync captions to edit</strong>. Captions you kept move with their audio, corrected text included, and captions in the removed part go.</p>\n<h2>Also changed</h2>\n<ul>\n<li><strong>Remove punctuation</strong> keeps numbers like 3.5 and 10:30.</li>\n<li>The Windows installer now works without Adobe's Creative Cloud Desktop app for After Effects. The Premiere panel still needs Creative Cloud Desktop.</li>\n<li>When Premiere refuses to place an editable caption, Captions Gen offers to use Smooth playback for that Generate.</li>\n<li>A safety fix: the caption engine on your computer now only answers the Captions Gen panels, not websites.</li>\n</ul>\n<h2>Download or update</h2>\n<p><a href=\"https://api.captionsgen.com/api/download/windows\">Download the Windows setup</a> or open <strong>Settings &gt; Check for updates</strong> in Captions Gen. Save your work and close the Adobe apps when the installer asks. If a Captions Gen panel was open during the update and can't connect, restart Premiere Pro or After Effects.</p>"
+  },
+  {
     "slug": "captions-gen-1-1-19",
     "date": "2026-12-11",
     "version": "1.1.19",

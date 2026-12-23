@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILENAME = "after-effects.html"
 URL = f"{SITE}/{FILENAME}"
 PUBLISHED = "2026-11-09"
-UPDATED = "2026-12-14"
+UPDATED = "2026-12-23"
 TITLE = "Free Auto Caption Plugin for After Effects | Captions Gen"
 DESCRIPTION = (
     "Auto-generate animated captions in After Effects for free. Local speech to text, "
