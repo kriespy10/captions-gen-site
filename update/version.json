@@ -1,13 +1,13 @@
 {
-  "version": "1.1.20",
+  "version": "1.1.21",
   "panels": {
-    "premiere": "1.1.20",
-    "aftereffects": "1.1.20"
+    "premiere": "1.1.21",
+    "aftereffects": "1.1.21"
   },
-  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.20.exe",
-  "sha256": "713b470c7394b91bb5d6173f3be648ecb52ebd6356bfb908a9e9570f9fc107fd",
-  "size": 35351504,
-  "notes": "Generate captions for one clip without losing the others. In the Captions tab you can split and merge captions, start a new line with Shift+Enter, and find & replace words. Sync now follows a cut in the middle of a clip. If a panel was open during the update, restart the Adobe app.",
-  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.20/CaptionsGen-Setup-1.1.20.exe",
+  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.21.exe",
+  "sha256": "833ec719b1d6890476902c73c6672c0d05cc3d7f3903a76f388aea71eb1a7254",
+  "size": 35351736,
+  "notes": "Fixed: in vertical videos some caption lines ran past the edges. Captions Gen now measures each line so it fits the frame. Generate your captions again to get the fix.",
+  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.21/CaptionsGen-Setup-1.1.21.exe",
   "date": "2026-12-23"
 }
