@@ -13,7 +13,12 @@ import { measurements } from "./measurements.mjs";
 import { lemonOrders } from "./lemon-orders.mjs";
 import { licenses } from "./licenses.mjs";
 
-const MAX_BODY = 40000;
+// Engines from 1.1.22 send a summary, a diagnostics block and (only when the
+// user ticks the box) up to 3,000 characters of caption text. Older panels
+// send kind, message, email, app and log only; both shapes are accepted.
+const MAX_BODY = 64000;
+const MAX_DIAGNOSTICS = 24000;
+const PROBLEMS = ["wrong-words", "timing", "error", "look", "other"];
 const KINDS = ["bug", "feature"];
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
@@ -108,11 +113,32 @@ async function submit(request, env) {
     log: r.kind === "bug" ? String(r.log || "").slice(-20000) : undefined,
     sentAt: new Date().toISOString(),
   };
+  if (r.kind === "bug") Object.assign(clean, reportExtras(r));
   const id = `report:${clean.sentAt}:${crypto.randomUUID().slice(0, 8)}`;
   await env.REPORTS.put(id, JSON.stringify(clean));
 
   await notify(env, clean);
   return json({ ok: true });
+}
+
+// The optional fields of newer engines, bounded; anything else is dropped.
+export function reportExtras(r) {
+  const out = {};
+  if (PROBLEMS.includes(r.problem)) out.problem = r.problem;
+  if (typeof r.spokenLanguage === "string" && /^[a-z]{2,3}(?:\+[a-z]{2,3})?$|^(?:mixed|other)$/.test(r.spokenLanguage)) out.spokenLanguage = r.spokenLanguage;
+  if (typeof r.summary === "string" && r.summary.trim()) out.summary = plainText(r.summary).slice(0, 2000);
+  if (r.diagnostics && typeof r.diagnostics === "object" && !Array.isArray(r.diagnostics)) {
+    const text = JSON.stringify(r.diagnostics);
+    if (text.length <= MAX_DIAGNOSTICS) out.diagnostics = r.diagnostics;
+    else out.diagnosticsDropped = text.length;
+  }
+  if (typeof r.captionText === "string" && r.captionText.trim()) out.captionText = plainText(r.captionText).slice(0, 3000);
+  return out;
+}
+
+// Multi-line text without control characters other than line breaks.
+function plainText(value) {
+  return String(value).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/g, " ");
 }
 
 function reportValue(value) {
@@ -129,12 +155,26 @@ export async function notify(env, r, fetchImpl = fetch) {
   const host = app.hostApp === "after-effects"
     ? `After Effects ${reportValue(app.afterEffects)}`
     : `Premiere ${reportValue(app.premiere)}`;
-  const lines = [
+  const versions = `Captions Gen ${reportValue(app.panel)} / engine ${reportValue(app.engine)} / ${host} / ${reportValue(app.os)} / ${app.licensed ? "licensed" : "free"}`;
+  // Newer engines: the summary first, so the cause is visible without
+  // scrolling. Older panels keep the original layout.
+  const lines = bug && r.summary ? [
+    "=== Summary ===",
+    r.summary,
+    "",
+    "=== Message ===",
     r.message,
     "",
     `From: ${r.email || "(no email given)"}`,
-    `Captions Gen ${reportValue(app.panel)} / engine ${reportValue(app.engine)} / ${host} / ${reportValue(app.os)} / ${app.licensed ? "licensed" : "free"}`,
+    versions,
+  ] : [
+    r.message,
+    "",
+    `From: ${r.email || "(no email given)"}`,
+    versions,
   ];
+  if (bug && r.captionText) lines.push("", "--- caption text (the user chose to include it) ---", r.captionText);
+  if (bug && r.diagnosticsDropped) lines.push("", `(diagnostics block of ${r.diagnosticsDropped} characters was too large to store)`);
   if (bug && r.log) lines.push("", "--- stored report log excerpt (up to 20,000 characters) ---", r.log);
   try {
     const res = await fetchImpl("https://api.resend.com/emails", {
@@ -144,7 +184,7 @@ export async function notify(env, r, fetchImpl = fetch) {
         from: env.MAIL_FROM || "Captions Gen reports <onboarding@resend.dev>",
         to: [env.MAIL_TO || "business@captionsgen.com"],
         ...(r.email ? { reply_to: r.email } : {}),
-        subject: `[Captions Gen ${bug ? "bug" : "feature"}] ${r.message.replace(/\s+/g, " ").slice(0, 70)}`,
+        subject: `[Captions Gen ${bug ? "bug" : "feature"}${bug && r.problem ? ` · ${r.problem.replace("-", " ")}` : ""}${bug && r.spokenLanguage ? ` · ${r.spokenLanguage}` : ""}] ${r.message.replace(/\s+/g, " ").slice(0, 70)}`,
         text: lines.join("\n"),
       }),
     });
