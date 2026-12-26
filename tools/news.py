@@ -5,7 +5,7 @@
 NEWS = [
   {
     "slug": "captions-gen-1-1-22",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "version": "1.1.22",
     "title": "Captions Gen 1.1.22: export and import SRT subtitles",
     "desc": "New: Export SRT saves your captions as a subtitle file, in Premiere Pro and After Effects. Import SRT turns a subtitle file into animated captions in Premiere Pro. Bug reports now include diagnostics, so problems get fixed faster.",

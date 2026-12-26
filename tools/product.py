@@ -9,9 +9,9 @@ AFTER_EFFECTS_COMPATIBILITY = "After Effects has been tested with After Effects 
 PRODUCT = {
     "name": "Captions Gen",
     "url": f"{SITE}/product.html",
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "version": "1.1.22",
-    "released": "2026-12-26",
+    "released": "2026-12-27",
     "release_url": "https://captionsgen.com/news/captions-gen-1-1-22.html",
     "free_since": "2026-10-21",
     "free_release_url": f"{SITE}/news/captions-gen-1-1-0.html",
