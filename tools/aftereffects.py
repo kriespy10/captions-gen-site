@@ -21,7 +21,7 @@ AE_POSTS = {
             ("Do I need to run Update animation after Save caption?",
              "No. Saving through the panel's caption editor updates text and animation together. Update animation is the separate path offered after a supported manual Source Text change. Newly added word timings still need checking against the original speech."),
             ("Can this After Effects workflow export SRT or selectable subtitles?",
-             "No. It creates editable animated caption layers that render into the picture. Keep a separate subtitle workflow when delivery needs SRT files, selectable subtitles or broadcast closed captions."),
+             "It can export SRT. Export SRT in the Captions pane saves the captions as a standard .srt file with their text and timing. The animated layers still render into the picture, and the SRT doesn't carry their look. For embedded subtitles or broadcast closed captions, keep a separate subtitle workflow."),
         ],
         body=quick(
 "To add animated captions in After Effects, install the free Captions Gen panel (Windows), open <strong>Window &gt; Extensions &gt; Captions Gen</strong>, select a layer with speech, pick a look and click <strong>Generate Captions</strong>. It writes the captions from the audio and places editable, animated caption layers in your composition.",
@@ -81,7 +81,7 @@ AE_POSTS = {
 <h2 id="render">6. Render and inspect a short output file</h2>
 <p>Render a short part of the composition before committing to a long export. Adobe documents <strong>Composition &gt; Add to Render Queue</strong>, then choosing render/output settings, an output destination and <strong>Render</strong>. Check whether the render time span is the full composition or Work Area Only. See <a href="https://helpx.adobe.com/after-effects/desktop/render-and-export/basics-of-rendering-and-exporting/basics-rendering-exporting.html">Adobe's rendering and exporting guide</a>.</p>
 <p>Watch the actual file with sound. Check that the caption layers are visible, the text is readable over the footage, and important words do not sit under the destination platform's interface.</p>
-<p>The animation renders into the picture. This workflow does not export SRT, native subtitle tracks or selectable closed captions. If those are part of your delivery, prepare them separately. Premiere users can follow the <a href="import-srt-premiere-pro.html">native SRT workflow</a>.</p>
+<p>The animation renders into the picture. For a subtitle file, use Export SRT in the Captions pane. It saves the text, line breaks and timing as a standard .srt file, timed from the start of the composition. The After Effects panel can't import an SRT, and it doesn't make native subtitle tracks or broadcast closed captions. If those are part of your delivery, prepare them separately. Premiere users can follow the <a href="import-srt-premiere-pro.html">native SRT workflow</a>.</p>
 
 <h2 id="problems">If setup or the result looks wrong</h2>
 <p>A missing extension, an offline speech engine and an invisible generated layer need different fixes. Use the <a href="after-effects-captions-not-showing.html">After Effects captions troubleshooting guide</a> to identify which stage failed before reinstalling or generating again.</p>
@@ -149,7 +149,7 @@ AE_POSTS = {
 
 <h2 id="style">Change the look after the wording is correct</h2>
 <p>Use Presets or Customize, then <strong>Apply style</strong> for the current batch in the active composition. Font, color and design changes are different from transcript corrections. Grouping changes can regenerate captions from saved source history, so don't assume every Apply style operation is only a cosmetic change to one selected layer.</p>
-<p>Save a version before a wide restyle. Keep a separate subtitle delivery workflow if the job also needs SRT or selectable captions; these editable AE layers still render into the picture. If the text is correct but the layer disappears, use <a href="after-effects-captions-not-showing.html">the visibility troubleshooting checklist</a>.</p>
+<p>Save a version before a wide restyle. These editable AE layers still render into the picture. If the job also needs an SRT file, use Export SRT in the Captions pane. Keep a separate subtitle workflow for embedded or broadcast captions. If the text is correct but the layer disappears, use <a href="after-effects-captions-not-showing.html">the visibility troubleshooting checklist</a>.</p>
 """,
     ),
     "after-effects-captions-not-showing": dict(
@@ -211,7 +211,7 @@ AE_POSTS = {
 
 <h2 id="export">Captions appear in AE but are missing from the export</h2>
 <p>Check that the queued/exported composition is the parent composition containing both video and captions. Then check its render time span. Adobe's render settings distinguish the full composition from Work Area Only. Review that setting in <a href="https://helpx.adobe.com/after-effects/desktop/render-and-export/basics-of-rendering-and-exporting/basics-rendering-exporting.html">the rendering and exporting reference</a>, along with any layer-switch overrides you changed.</p>
-<p>Render a short section containing a caption and watch the output file. If that works, use the same confirmed composition and settings for the intended range. A caption rendered into the picture will not become a selectable subtitle track or a separate SRT file.</p>
+<p>Render a short section containing a caption and watch the output file. If that works, use the same confirmed composition and settings for the intended range. A caption rendered into the picture will not become a selectable subtitle track or a separate SRT file. For a subtitle file, use Export SRT in the Captions pane.</p>
 
 <h2 id="report">What to include in a useful bug report</h2>
 <p>Record the AE version, Captions Gen version, exact error, model, source type and the step that failed. Say whether the caption layer was never created, exists but is invisible, or only disappears in export. A screenshot of the relevant timeline and panel can be useful, but remove client details before sharing it.</p>
@@ -286,7 +286,7 @@ AE_POSTS = {
 <h2 id="review">Review readability and corrections together</h2>
 <p>Watch the phrase over both bright and dark frames. Check that the active word is distinguishable and that a pill does not collide with other text. For long words, adjust the design and grouping instead of assuming a fixed word count will fit every shot.</p>
 <p>Correct words in the <strong>Captions</strong> tab and use <strong>Save caption</strong>. Saving updates animation automatically. For a manual Source Text change, use Update animation when offered. New words can need estimated timing if original-audio alignment is unavailable; see <a href="edit-captions-in-after-effects.html">editing captions and recovering timing</a>.</p>
-<p>Render a short sample and watch it with sound at the intended viewing size. These graphics become part of the picture, not an SRT file or a selectable subtitle stream. If a caption is absent rather than mistimed, use the <a href="after-effects-captions-not-showing.html">AE visibility and export checklist</a>.</p>
+<p>Render a short sample and watch it with sound at the intended viewing size. These graphics become part of the picture, not a selectable subtitle stream. If you also need an SRT file, use Export SRT in the Captions pane. If a caption is absent rather than mistimed, use the <a href="after-effects-captions-not-showing.html">AE visibility and export checklist</a>.</p>
 """,
     ),
 }

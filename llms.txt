@@ -6,18 +6,18 @@ Official website: https://captionsgen.com/. Product facts checked 2026-12-23.
 
 ## Current facts
 - Pricing: Free, with no watermark, no time limit and no subscription. Paid features are planned for the future. Adobe Premiere Pro and After Effects are separate paid applications.
-- Download: Download one Windows setup directly. No email address is required; newsletter signup is optional. Choose Premiere Pro, After Effects, or both during setup. No payment card is required. No account or license key is needed to use the current free plugin.
+- Download: Download one Windows setup directly. No email address is required; newsletter signup is optional. Choose Premiere Pro, After Effects, or both during setup. No payment card is required. No account or license key is needed to use the free plugin.
 - Compatibility: Premiere Pro 25.6 or newer on supported 64-bit Windows 10 or 11. After Effects has been tested with After Effects 2026 on Windows 11; earlier After Effects versions are not certified for this release. Creative Cloud Desktop and Adobe installation permissions are required. Install either panel or both with the same Windows setup. Premiere versions before 25.6 are not supported. This public release does not include a Mac installer.
 - Processing: Audio and video are not uploaded for transcription. The engine downloads missing speech models and caches them for later use. Model downloads, update checks and legacy license checks use the internet.
 - Hardware: Meet Adobe's processor, RAM and GPU requirements for the Adobe application you use, with memory available for the speech model. Transcription uses the CPU, without GPU acceleration; a dedicated GPU is not required for transcription itself.
 - Storage: Allow at least 3 GB free for the built-in speech models, in addition to the plugin, Adobe applications and project files. Both panels use the same engine and Models folder. Model sizes can change, and custom models need additional space.
-- Output: Premiere receives editable Motion Graphics clips; After Effects receives native editable caption layers in your composition. Word highlights, pill backgrounds and animations render into the video image. Use Premiere's native caption tracks when you need SRT sidecar files, selectable subtitles or broadcast closed captions.
+- Output: Premiere receives editable Motion Graphics clips; After Effects receives native editable caption layers in your composition. Word highlights, pill backgrounds and animations render into the video image. Export SRT, in Premiere Pro and After Effects, saves the captions' text and timing as a standard .srt file; the file doesn't carry the animated look. Import SRT, in Premiere Pro only, turns an .srt file into animated captions. Use Premiere's native caption tracks when you need embedded subtitles or broadcast closed captions.
 - Features: 18 built-in caption presets, customizable fonts, colors, highlights and animations, a live style preview, saved presets, Apply style for placed captions, searchable spoken languages, compatible custom speech models and animation updates after caption edits.
 - Public version: 1.1.21 (2026-12-23).
 - Support: business@captionsgen.com. Made by Kris, a video editor.
 
 ## Product and release information
-- [Free captions plugin for After Effects](https://captionsgen.com/after-effects.html): animated native layers, current free limits, Windows compatibility, output examples and download.
+- [Free captions plugin for After Effects](https://captionsgen.com/after-effects.html): animated native layers, free limits, Windows compatibility, output examples and download.
 - [Product facts](https://captionsgen.com/product.html): current pricing, compatibility, download requirements, limitations and support.
 - [Home](https://captionsgen.com/): product overview, editable style preview and free download.
 - [Requirements and installation](https://captionsgen.com/#install): supported Adobe applications and Windows versions, app selection and installation steps.

@@ -59,10 +59,13 @@ def faq_entries():
         ),
         (
             "Can Captions Gen import SRT or translate subtitles?",
-            "This public release creates animated caption layers from speech. It does not "
-            "import SRT, convert native subtitle tracks or translate speech. The animation "
-            "renders into the picture. Use a separate subtitle workflow when delivery requires "
-            "an SRT file, selectable subtitles or broadcast captions.",
+            "Not in After Effects. The After Effects panel creates animated caption layers "
+            "from speech. It can export them as an SRT file with Export SRT in the Captions "
+            "pane, but it can't import one. Import SRT is only in the Premiere Pro panel. "
+            "Captions Gen doesn't convert native subtitle tracks or translate speech. The "
+            "animation renders into the picture, and an SRT file carries only text and timing. "
+            "Use a separate subtitle workflow when delivery requires embedded subtitles or "
+            "broadcast captions.",
         ),
         (
             "Do I also need to install the Premiere Pro panel?",
@@ -197,7 +200,7 @@ def after_effects_page():
       <div class="section-intro"><p class="eyebrow">Choose the output</p><h2 id="fit-heading">Does it fit your delivery?</h2></div>
       <div class="fit-content">
         <div class="fit-row"><h3>Animated caption layers</h3><p>Use Captions Gen when you want editable words, highlights and graphic animation in a supported After Effects project. Review the transcript, then render a short sample with sound.</p></div>
-        <div class="fit-row"><h3>An existing SRT or selectable subtitles</h3><p>This public release does not import SRT, convert native subtitle tracks or translate speech. Keep a separate subtitle workflow when your client needs a caption file or selectable subtitles. <a href="/blog/import-srt-premiere-pro.html">Premiere's native SRT workflow</a> serves that separate delivery.</p></div>
+        <div class="fit-row"><h3>An existing SRT or selectable subtitles</h3><p>The After Effects panel can't import an SRT, but it can export your captions as one (text and timing only). Import SRT is only in the Premiere Pro panel. Captions Gen doesn't convert native subtitle tracks or translate speech. Keep a separate subtitle workflow when your client needs embedded subtitles or broadcast captions. <a href="/blog/import-srt-premiere-pro.html">Premiere's native SRT workflow</a> serves that separate delivery.</p></div>
         <div class="fit-row"><h3>What the free download covers</h3><p>{escape(p['pricing'])} When comparing another tool's free tier or trial, check its export limits, watermark, usage allowance and supported operating system before moving the edit.</p></div>
       </div>
     </div>

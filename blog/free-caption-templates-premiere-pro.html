@@ -306,7 +306,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',
 
 <h3>3. Caption presets in a plugin</h3>
 <p>Captions Gen listens to your clip and writes down the words on your own computer. Then the preset decides how the captions look and move, and they land on your timeline already timed to the speech. Some presets highlight each word as it's spoken. Calmer ones simply fade in.</p>
-<p>Always read the words before you deliver. These captions are part of the picture, so if a client also needs an SRT file, make Premiere's normal captions too.</p>
+<p>Always read the words before you deliver. These captions are part of the picture. If a client also needs an SRT file, use Export SRT in the panel.</p>
 
 <h2 id="compare">Side by side</h2>
 <table class="spec">
@@ -317,7 +317,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',
 <tr><td>Spoken word highlight</td><td>Depends on template and timing work</td><td>No moving highlight within a line</td><td>Available in karaoke presets</td></tr>
 <tr><td>Animation</td><td>Depends on template</td><td>No graphic keyframe animation</td><td>Available by preset</td></tr>
 <tr><td>Editable result</td><td>Controls exposed by the template</td><td>Native caption text</td><td>Captions Gen Motion Graphics clips</td></tr>
-<tr><td>SRT delivery</td><td>Not supplied by the graphic itself</td><td>Use the native caption export workflow</td><td>Keep a separate native caption track</td></tr>
+<tr><td>SRT delivery</td><td>Not supplied by the graphic itself</td><td>Use the native caption export workflow</td><td>Export SRT in the Captions Gen panel</td></tr>
 </tbody>
 </table>
 
@@ -387,7 +387,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',
 <p>One Windows installer sets up Captions Gen for Premiere Pro, After Effects, or both. For After Effects, see <a href="how-to-add-captions-in-after-effects.html">how to add captions in After Effects</a> and <a href="edit-captions-in-after-effects.html">editing captions in After Effects</a>.</p>
 <h2 id="check">Check a template before using it</h2>
 <ul>
-<li><strong>What does the client need?</strong> Animated captions in the video, an SRT file, or both? Animated captions don't create an SRT file.</li>
+<li><strong>What does the client need?</strong> Animated captions in the video, an SRT file, or both? Most animated templates don't create an SRT file; Captions Gen can export one.</li>
 <li><strong>Right tool:</strong> open each file in the tool that made it. Renaming a MOGRT to <code>.cgpreset</code> doesn't convert it.</li>
 <li><strong>Font and language:</strong> check the font has the letters and accents your language needs.</li>
 <li><strong>Your real footage:</strong> test on a bright shot, a busy shot and your longest sentence. You can also try looks in the <a href="/#custom">caption designer on our homepage</a>, which uses sample text.</li>
@@ -413,7 +413,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',
 <p class="lead">Word-by-word animated captions inside Premiere Pro and After Effects. Free for Windows.</p>
 <a class="btn" href="https://api.captionsgen.com/api/download/windows">Download Captions Gen free</a>
 <p class="small">Captions Gen is a free animated captions plugin for Adobe Premiere Pro and After Effects on Windows. It transcribes audio locally on the CPU with Faster Whisper, then places editable Motion Graphics clips in Premiere or native caption layers in After Effects. Free, with no watermark, no time limit and no subscription. Paid features are planned for the future. Adobe Premiere Pro and After Effects are separate paid applications.</p>
-<p class="small">Current release: <a href="https://captionsgen.com/news/captions-gen-1-1-21.html">1.1.21</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Use Premiere Pro's native caption tracks when you need SRT, selectable subtitles or broadcast closed captions.</p>
+<p class="small">Current release: <a href="https://captionsgen.com/news/captions-gen-1-1-21.html">1.1.21</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Captions Gen can export your captions as an SRT file. Use Premiere Pro's native caption tracks when you need embedded subtitles or broadcast closed captions.</p>
 </div>
 
 <div class="box"><p class="t">Related guides</p><ul><li><a href="premiere-pro-caption-presets.html">Save, apply and share Premiere Pro caption presets</a></li>

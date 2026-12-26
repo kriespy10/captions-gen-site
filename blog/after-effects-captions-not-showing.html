@@ -331,7 +331,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',
 
 <h2 id="export">Captions appear in AE but are missing from the export</h2>
 <p>Check that the queued/exported composition is the parent composition containing both video and captions. Then check its render time span. Adobe's render settings distinguish the full composition from Work Area Only. Review that setting in <a href="https://helpx.adobe.com/after-effects/desktop/render-and-export/basics-of-rendering-and-exporting/basics-rendering-exporting.html">the rendering and exporting reference</a>, along with any layer-switch overrides you changed.</p>
-<p>Render a short section containing a caption and watch the output file. If that works, use the same confirmed composition and settings for the intended range. A caption rendered into the picture will not become a selectable subtitle track or a separate SRT file.</p>
+<p>Render a short section containing a caption and watch the output file. If that works, use the same confirmed composition and settings for the intended range. A caption rendered into the picture will not become a selectable subtitle track or a separate SRT file. For a subtitle file, use Export SRT in the Captions pane.</p>
 
 <h2 id="report">What to include in a useful bug report</h2>
 <p>Record the AE version, Captions Gen version, exact error, model, source type and the step that failed. Say whether the caption layer was never created, exists but is invisible, or only disappears in export. A screenshot of the relevant timeline and panel can be useful, but remove client details before sharing it.</p>
@@ -352,7 +352,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',
 <p class="lead">Word-by-word animated captions inside Premiere Pro and After Effects. Free for Windows.</p>
 <a class="btn" href="https://api.captionsgen.com/api/download/windows">Download Captions Gen free</a>
 <p class="small">Captions Gen is a free animated captions plugin for Adobe Premiere Pro and After Effects on Windows. It transcribes audio locally on the CPU with Faster Whisper, then places editable Motion Graphics clips in Premiere or native caption layers in After Effects. Free, with no watermark, no time limit and no subscription. Paid features are planned for the future. Adobe Premiere Pro and After Effects are separate paid applications.</p>
-<p class="small">Current release: <a href="https://captionsgen.com/news/captions-gen-1-1-21.html">1.1.21</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Use Premiere Pro's native caption tracks when you need SRT, selectable subtitles or broadcast closed captions.</p>
+<p class="small">Current release: <a href="https://captionsgen.com/news/captions-gen-1-1-21.html">1.1.21</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Captions Gen can export your captions as an SRT file. Use Premiere Pro's native caption tracks when you need embedded subtitles or broadcast closed captions.</p>
 </div>
 
 <div class="box"><p class="t">Related guides</p><ul><li><a href="how-to-add-captions-in-after-effects.html">How to add animated captions in After Effects</a></li>

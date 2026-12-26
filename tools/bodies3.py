@@ -359,7 +359,7 @@ body=quick(
 
 <h3>3. Caption presets in a plugin</h3>
 <p>Captions Gen listens to your clip and writes down the words on your own computer. Then the preset decides how the captions look and move, and they land on your timeline already timed to the speech. Some presets highlight each word as it's spoken. Calmer ones simply fade in.</p>
-<p>Always read the words before you deliver. These captions are part of the picture, so if a client also needs an SRT file, make Premiere's normal captions too.</p>
+<p>Always read the words before you deliver. These captions are part of the picture. If a client also needs an SRT file, use Export SRT in the panel.</p>
 
 <h2 id="compare">Side by side</h2>
 <table class="spec">
@@ -370,7 +370,7 @@ body=quick(
 <tr><td>Spoken word highlight</td><td>Depends on template and timing work</td><td>No moving highlight within a line</td><td>Available in karaoke presets</td></tr>
 <tr><td>Animation</td><td>Depends on template</td><td>No graphic keyframe animation</td><td>Available by preset</td></tr>
 <tr><td>Editable result</td><td>Controls exposed by the template</td><td>Native caption text</td><td>Captions Gen Motion Graphics clips</td></tr>
-<tr><td>SRT delivery</td><td>Not supplied by the graphic itself</td><td>Use the native caption export workflow</td><td>Keep a separate native caption track</td></tr>
+<tr><td>SRT delivery</td><td>Not supplied by the graphic itself</td><td>Use the native caption export workflow</td><td>Export SRT in the Captions Gen panel</td></tr>
 </tbody>
 </table>
 
@@ -441,7 +441,7 @@ body=quick(
 <p>One Windows installer sets up Captions Gen for Premiere Pro, After Effects, or both. For After Effects, see <a href="how-to-add-captions-in-after-effects.html">how to add captions in After Effects</a> and <a href="edit-captions-in-after-effects.html">editing captions in After Effects</a>.</p>
 <h2 id="check">Check a template before using it</h2>
 <ul>
-<li><strong>What does the client need?</strong> Animated captions in the video, an SRT file, or both? Animated captions don't create an SRT file.</li>
+<li><strong>What does the client need?</strong> Animated captions in the video, an SRT file, or both? Most animated templates don't create an SRT file; Captions Gen can export one.</li>
 <li><strong>Right tool:</strong> open each file in the tool that made it. Renaming a MOGRT to <code>.cgpreset</code> doesn't convert it.</li>
 <li><strong>Font and language:</strong> check the font has the letters and accents your language needs.</li>
 <li><strong>Your real footage:</strong> test on a bright shot, a busy shot and your longest sentence. You can also try looks in the <a href="/#custom">caption designer on our homepage</a>, which uses sample text.</li>
@@ -608,7 +608,7 @@ body="""
            "Rendered animated video needs a round trip. An SRT handoff carries text and timing instead of that animation.") + """
 <h3>What does the handoff preserve?</h3>
 <p>Choose the deliverable before choosing a caption style. A rendered video preserves the visible result, while SRT preserves editable words and times. Neither imports the web editor's animated design as native Premiere graphics.</p>
-""" + gfig("alternative-caption-handoff.svg", "Three handoffs: rendered video keeps the visible animation but not separate caption controls; SRT keeps text and timing but not the animated style; Captions Gen creates editable graphics in the Premiere project", "Illustration: pixels, subtitle text and editable graphics are different deliverables. Keep a native caption track when the job requires SRT or closed captions.") + """
+""" + gfig("alternative-caption-handoff.svg", "Three handoffs: rendered video keeps the visible animation but not separate caption controls; SRT keeps text and timing but not the animated style; Captions Gen creates editable graphics in the Premiere project", "Illustration: pixels, subtitle text and editable graphics are different deliverables. Keep a native caption track when the job requires closed captions. Captions Gen can export an SRT file.") + """
 <h2 id="compare">Submagic vs Captions Gen</h2>
 <div class="ptable-wrap">
 <table class="ptable">
@@ -619,7 +619,7 @@ body="""
 <tr><td>Free option</td><td>Trial for 3 short uploads; subscription for no-watermark downloads</td><td>No time limit or watermark in the current free release</td></tr>
 <tr><td>Video length</td><td>Up to 2, 5 or 30 minutes by plan</td><td>No transcription time cap; processing depends on hardware and audio</td></tr>
 <tr><td>Your footage</td><td>Uploaded for the web workflow</td><td>No audio or video upload for transcription</td></tr>
-<tr><td>Handoff and later edits</td><td>Rendered animated video, or SRT text/timing without animation</td><td>Editable Motion Graphics clips in Premiere</td></tr>
+<tr><td>Handoff and later edits</td><td>Rendered animated video, or SRT text/timing without animation</td><td>Editable Motion Graphics clips in Premiere, plus SRT export</td></tr>
 <tr><td>Extras</td><td>B-roll, zooms, emojis, sound effects and more</td><td>Captions only</td></tr>
 <tr><td>Mac</td><td>Web workflow in a supported browser</td><td>No public Mac installer</td></tr>
 </tbody>
