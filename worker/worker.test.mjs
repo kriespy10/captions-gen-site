@@ -346,3 +346,60 @@ test("report submission emails exactly its bounded stored excerpt through an inj
   assert.equal(emailedExcerpt(mails[0]), stored.log, "email and retained report must have identical log contents");
   assert.deepEqual(diagnosticObjects(emailedExcerpt(mails[0])), fixture.diagnostics);
 });
+
+// Engines from 1.1.22: summary, diagnostics block and opt-in caption text.
+const DIAGNOSTIC_REPORT = {
+  kind: "bug", message: "The words are wrong for my Hindi video", email: "",
+  app: { premiere: "26.5.2", panel: "1.1.22", engine: "1.1.22", os: "win32 10.0.26300 x64", licensed: false },
+  problem: "wrong-words", spokenLanguage: "hi+en",
+  summary: "Problem: Wrong or missing words / spoken: Hindi + English\nModel: small / language chosen auto, detected en (62% sure)\nLast error: none recorded",
+  diagnostics: { system: { cpu: "Synthetic CPU", threads: 8 }, transcriptions: [{ model: "small", languageDetected: "en", languageConfidence: 0.62 }] },
+  log: "=== Summary ===\nsynthetic\n\n=== Engine log, newest last ===\n[t] [job] phrases: 4 phrases",
+};
+
+test("diagnostic reports are stored with their summary and diagnostics, and the email opens with the summary", async t => {
+  const mails = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => { mails.push(JSON.parse(options.body)); return new Response("{}", { status: 200 }); });
+  const { store, call } = setup({ RESEND_API_KEY: "synthetic-resend-key-not-a-credential" });
+  const response = await call("POST", "/api/report", { ...DIAGNOSTIC_REPORT, unexpected: "dropped", spokenLanguage: "hi+en" });
+  assert.equal(response.status, 200);
+  const stored = JSON.parse([...store.entries()].find(([key]) => key.startsWith("report:"))[1]);
+  assert.equal(stored.problem, "wrong-words");
+  assert.equal(stored.spokenLanguage, "hi+en");
+  assert.deepEqual(stored.diagnostics, DIAGNOSTIC_REPORT.diagnostics);
+  assert.equal(stored.summary, DIAGNOSTIC_REPORT.summary);
+  assert.equal(Object.hasOwn(stored, "unexpected"), false);
+  assert.equal(Object.hasOwn(stored, "captionText"), false, "caption text is stored only when the engine sent it");
+  assert.equal(mails[0].subject, "[Captions Gen bug · wrong words · hi+en] The words are wrong for my Hindi video");
+  assert.ok(mails[0].text.startsWith("=== Summary ===\nProblem: Wrong or missing words"), mails[0].text);
+  assert.ok(mails[0].text.indexOf("=== Message ===") < mails[0].text.indexOf("--- stored report log excerpt"));
+});
+
+test("diagnostic report fields are bounded: bad values dropped, oversize diagnostics noted, caption text capped", async () => {
+  const { store, call } = setup();
+  const response = await call("POST", "/api/report", {
+    ...DIAGNOSTIC_REPORT, problem: "<script>", spokenLanguage: "Hindi; DROP", captionText: "word ".repeat(1000),
+    diagnostics: { blob: "x".repeat(30000) },
+  });
+  assert.equal(response.status, 200);
+  const stored = JSON.parse([...store.entries()].find(([key]) => key.startsWith("report:"))[1]);
+  assert.equal(Object.hasOwn(stored, "problem"), false);
+  assert.equal(Object.hasOwn(stored, "spokenLanguage"), false);
+  assert.equal(Object.hasOwn(stored, "diagnostics"), false);
+  assert.ok(stored.diagnosticsDropped > 30000);
+  assert.equal(stored.captionText.length, 3000);
+  const mail = await notification(stored);
+  assert.match(mail.text, /--- caption text \(the user chose to include it\) ---/);
+  assert.match(mail.text, /diagnostics block of \d+ characters was too large to store/);
+});
+
+test("feature requests never store diagnostics or caption text, and bodies up to 64,000 characters are accepted", async () => {
+  const { store, call } = setup();
+  const feature = await call("POST", "/api/report", { ...DIAGNOSTIC_REPORT, kind: "feature", captionText: "secret words" });
+  assert.equal(feature.status, 200);
+  const stored = JSON.parse([...store.entries()].find(([key]) => key.startsWith("report:"))[1]);
+  for (const key of ["diagnostics", "summary", "captionText", "problem", "log"]) assert.equal(stored[key], undefined, key);
+  const large = await call("POST", "/api/report", { ...DIAGNOSTIC_REPORT, log: "x".repeat(20000), diagnostics: { pad: "y".repeat(23000) } });
+  assert.equal(large.status, 200);
+  assert.equal((await call("POST", "/api/report", { ...DIAGNOSTIC_REPORT, log: "x".repeat(70000) })).status, 413);
+});
