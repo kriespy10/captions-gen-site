@@ -330,7 +330,7 @@ faq=[
 ("Do the templates work in other languages?",
  "Captions Gen offers searchable spoken-language selection and compatible custom speech models. Accuracy and word timing vary by language and model. Choose a font that contains the script's characters and review the result; a preset does not translate speech."),
 ("Is there a watermark or time limit?",
- "The current free Captions Gen release has no watermark or transcription time limit. The direct installer download needs no email address or payment card. Paid features are planned for the future."),
+ "The free Captions Gen release has no watermark or transcription time limit. The direct installer download needs no email address or payment card. Paid features are planned for the future."),
 ],
 body=quick(
 "Yes, there are free caption templates (also called subtitle presets or caption styles) for Premiere Pro. Captions Gen is a free download with 18 animated presets (karaoke highlights, pill boxes, comic and glow looks) that write the captions for you from your audio. Premiere's own Track Styles are free too, but they don't animate.",
@@ -506,7 +506,7 @@ body="""
 <thead><tr><th></th><th>AutoCut</th><th>Captions Gen</th></tr></thead>
 <tbody>
 <tr><td>Price for captions</td><td>Paid AI Plan; see current vendor quote</td><td>Free</td></tr>
-<tr><td>Free option</td><td>14-day trial, no card</td><td>Current free release has no time limit or watermark</td></tr>
+<tr><td>Free option</td><td>14-day trial, no card</td><td>The free release has no time limit or watermark</td></tr>
 <tr><td>Animated word-by-word captions</td><td><span class="mark yes"><i>✓</i>Yes</span></td><td><span class="mark yes"><i>✓</i>Yes</span></td></tr>
 <tr><td>Caption design</td><td>Simple Mode; Advanced Mode beta for Premiere adds deeper design controls</td><td>18 built-ins, custom appearance and grouping, saved presets</td></tr>
 <tr><td>Silence cutting, zooms, B-roll</td><td><span class="mark yes"><i>✓</i>Yes</span></td><td><span class="mark no"><i>✕</i>No, captions only</span></td></tr>
@@ -616,7 +616,7 @@ body="""
 <tbody>
 <tr><td>Where it runs</td><td>Browser editor</td><td>Premiere panel; After Effects panel also available on Windows</td></tr>
 <tr><td>Price</td><td>Paid per member; credits and billing term apply</td><td>Free; paid features planned</td></tr>
-<tr><td>Free option</td><td>Trial for 3 short uploads; subscription for no-watermark downloads</td><td>No time limit or watermark in the current free release</td></tr>
+<tr><td>Free option</td><td>Trial for 3 short uploads; subscription for no-watermark downloads</td><td>No time limit or watermark in the free release</td></tr>
 <tr><td>Video length</td><td>Up to 2, 5 or 30 minutes by plan</td><td>No transcription time cap; processing depends on hardware and audio</td></tr>
 <tr><td>Your footage</td><td>Uploaded for the web workflow</td><td>No audio or video upload for transcription</td></tr>
 <tr><td>Handoff and later edits</td><td>Rendered animated video, or SRT text/timing without animation</td><td>Editable Motion Graphics clips in Premiere, plus SRT export</td></tr>
