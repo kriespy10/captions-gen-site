@@ -4,6 +4,14 @@
 
 NEWS = [
   {
+    "slug": "captions-gen-1-1-22",
+    "date": "2026-12-26",
+    "version": "1.1.22",
+    "title": "Captions Gen 1.1.22: export and import SRT subtitles",
+    "desc": "New: Export SRT saves your captions as a subtitle file, in Premiere Pro and After Effects. Import SRT turns a subtitle file into animated captions in Premiere Pro. Bug reports now include diagnostics, so problems get fixed faster.",
+    "body": "<p>Captions Gen 1.1.22 adds SRT subtitle files and better bug reports.</p>\n<h2>New: Export SRT</h2>\n<p>In Premiere Pro, open the <strong>Captions</strong> tab and choose <strong>Export SRT</strong>. In After Effects, use <strong>Export SRT</strong> in the Captions pane. You get a standard .srt file of your captions exactly as they are now: with your corrections, line breaks and timing. Times start at the beginning of the sequence or composition. Upload it to YouTube, or give a client a subtitle file next to the animated captions.</p>\n<p>An SRT file holds only text and timing. The animated look stays in your video.</p>\n<h2>New: Import SRT in Premiere Pro</h2>\n<p>Already have subtitles? Choose <strong>Import SRT</strong> next to Generate Captions. Each subtitle becomes an animated caption in your current style, at the time in the file. Subtitles that are too long for the style wrap or split into shorter captions. SRT files have no timing per word, so word highlights are spread over each subtitle. If captions already sit at the same time, Captions Gen asks before replacing them. A file that starts at 01:00:00 can be moved back to the start of your sequence.</p>\n<p>Import works in Premiere Pro. In After Effects you can export SRT, but not import it yet.</p>\n<h2>Better bug reports</h2>\n<p>A bug report now includes a short summary and diagnostics: your Captions Gen settings, your computer, the sequence and the last few jobs. That way we can find the cause without asking you many questions. Your caption text, the spoken words and file names are not included, unless you tick <strong>Include my caption text</strong>. <strong>See what’s sent</strong> shows the exact report before you send it. The <a href=\"/privacy.html\">privacy page</a> lists everything a report contains.</p>\n<h2>Download or update</h2>\n<p><a href=\"https://api.captionsgen.com/api/download/windows\">Download the Windows setup</a> or open <strong>Settings &gt; Check for updates</strong> in Captions Gen. Save your work and close the Adobe apps when the installer asks.</p>"
+  },
+  {
     "slug": "captions-gen-1-1-21",
     "date": "2026-12-23",
     "version": "1.1.21",
