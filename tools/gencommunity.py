@@ -143,8 +143,10 @@ def load(path=DATA):
                         "aspect": "16:9" if p.get("aspect") == "16:9" else "9:16",
                         "added": p.get("added") or date.today().isoformat()})
     # Newest first, then by name, so the gallery order is stable between builds.
+    # Panel order first (featured looks carry an order), then newest, then by name.
     presets.sort(key=lambda p: p["name"].lower())
     presets.sort(key=lambda p: p["added"], reverse=True)
+    presets.sort(key=lambda p: p["order"] if isinstance(p.get("order"), (int, float)) else float("inf"))
     return presets
 
 
@@ -304,6 +306,8 @@ def preset_page(p, all_presets, ctx):
         **({"video": {"@type": "VideoObject", "name": f"{name} caption preset preview", "description": desc or meta,
                       "contentUrl": SITE + prev, "thumbnailUrl": SITE + still, "uploadDate": p["added"]}} if prev.startswith("/") and still.startswith("/") else {}),
     }, breadcrumbs(("Home", f"{SITE}/"), ("Caption presets", f"{SITE}/presets/"), (name, canonical))]
+    featured_line = ('<p class="small">Using Captions Gen 2.0? This look is also in the panel\'s Featured row under Your presets: click <strong>Add</strong>.</p>' if p.get("featured") else "")
+    featured_step = (" Or, in version 2.0, click <strong>Add</strong> on it in the Featured row." if p.get("featured") else "")
     added = date.fromisoformat(p["added"]).strftime("%d %B %Y").lstrip("0")
     body = f"""<body class="guide">
 <a class="skip-link" href="#guide-content">Skip to preset</a>
@@ -319,7 +323,7 @@ def preset_page(p, all_presets, ctx):
 <p>{tags(p)}</p>
 <a class="btn" href="{escape(file, quote=True)}" download="{escape(p['id'], quote=True)}.cgpreset">Download preset</a>
 <p class="small">Free. A small .cgpreset file for the Captions Gen panel.</p>
-<p class="small">Using Captions Gen 2.0? You can also add it in the panel: <strong>Presets &gt; Community</strong>.</p>
+{featured_line}
 {pro_box}
 </div>
 </div>
@@ -327,7 +331,7 @@ def preset_page(p, all_presets, ctx):
 <h2 id="how-to-use">How to use this preset</h2>
 <ol class="steps">
 <li><strong>Install Captions Gen</strong> if you don't have it yet. It's free, for Premiere Pro and After Effects on Windows. <a href="{ctx['free']}">Download Captions Gen</a>.</li>
-<li><strong>Add the preset.</strong> In the panel, open <strong>Presets</strong>, then <strong>Import</strong> next to Your presets, and pick the file you downloaded. In version 2.0 you can click it in <strong>Community</strong> instead.</li>
+<li><strong>Add the preset.</strong> In the Captions Gen panel, open the <strong>Presets</strong> tab, click <strong>Import</strong> next to Your presets and pick the file you downloaded.{featured_step}</li>
 <li><strong>Make captions.</strong> Select your clip, pick <strong>{escape(name)}</strong> and press <strong>Generate</strong>. Change anything you like in Customize.</li>
 </ol>
 <h2 id="what-it-uses">What this preset uses</h2>
@@ -379,7 +383,7 @@ def list_page(filename, presets, ctx, h1, title, desc, lede, crumbs, show_chips)
 <p class="empty" id="none">No presets match this filter.</p>
 <div class="box">
 <p class="t">How to use a preset</p>
-<p>Open a preset and press <strong>Download preset</strong>, then use <strong>Presets &gt; Import</strong> in the Captions Gen panel. In version 2.0 you can add them straight from <strong>Presets &gt; Community</strong>. Every preset is a starting point: change the font, colours or animation in Customize and save it as your own.</p>
+<p>Open a preset and click <strong>Download preset</strong>. Then, in the Captions Gen panel, open the <strong>Presets</strong> tab and click <strong>Import</strong> next to Your presets. A few featured looks are also in the panel itself (version 2.0): click <strong>Add</strong>. Every preset is a starting point: change the font, colours or animation in Customize and save it as your own.</p>
 </div>
 {ctx['closing']}
 </div></article></main>
