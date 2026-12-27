@@ -11,6 +11,7 @@ import { DASHBOARD_STYLES } from "./dashboard-styles.mjs";
 import { acquisitionSeries, acquisitionCard } from "./acquisitions.mjs";
 import { usageRevoked, revokedUsageIds, beginUsageWrite, endUsageWrite } from "./measurements.mjs";
 import { LIVE_DOWNLOADS_MARKUP, startLiveDownloads } from "./live-downloads.mjs";
+import { usersHeroMarkup, featuresMarkup } from "./feature-dashboard.mjs";
 
 const TTL = 400 * 86400;
 const ACTIVITY_EVENTS = ["panel_open", "transcribe", "captions_placed"];
@@ -165,14 +166,15 @@ const PAGE = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="v
 <style>${DASHBOARD_STYLES}</style><main><header class="dash-head"><div><p class="dash-eyebrow">Captions Gen dashboard</p><h1>Audience</h1><p class="dash-sub">Downloads, installs and who keeps using Captions Gen.</p></div><button id="notes-toggle" type="button" aria-pressed="false" hidden>Show notes</button></header>
 <form id="f" hidden><input id="t" type="password" placeholder="Admin token" size="30"> <button>Show</button></form>
 <div id="err"></div>
+<section id="users-hero" class="users-hero" aria-label="Users" hidden></section>
 ${LIVE_DOWNLOADS_MARKUP}
 <div class="dash-grid">
 <section id="growth" class="growth-card" aria-labelledby="growth-title" hidden>
   <div class="growth-head"><div><p class="card-eyebrow">Performance</p><h2 id="growth-title">Growth</h2></div>
-  <div class="growth-controls"><label><span class="growth-sr">Metric</span><select id="growth-metric"><option value="acquisitions" selected>Acquisition estimate</option><option value="uniqueInstalls">Install registrations</option><option value="sessionCount">Sessions (opt-in)</option><option value="downloadRequests">Download requests</option></select></label><label class="growth-period"><span class="growth-sr">Period</span><select id="growth-period"><option id="growth-period-7" value="7">Last 7 completed UTC days</option><option id="growth-period-30" value="30" selected>Last 30 completed UTC days</option><option id="growth-history-option" value="history">All history · by month</option></select></label></div></div>
+  <div class="growth-controls"><label><span class="growth-sr">Metric</span><select id="growth-metric"><option value="dailyUsers" selected>Daily users</option><option value="acquisitions">Acquisition estimate</option><option value="uniqueInstalls">Install registrations</option><option value="downloadRequests">Download requests</option><option value="sessionCount">Times opened (opt-in only)</option></select></label><label class="growth-period"><span class="growth-sr">Period</span><select id="growth-period"><option id="growth-period-7" value="7">Last 7 completed UTC days</option><option id="growth-period-30" value="30" selected>Last 30 completed UTC days</option><option id="growth-history-option" value="history">All history · by month</option></select></label></div></div>
   <div id="growth-body"></div>
   <div id="flow" class="flow" hidden></div>
-  <p class="growth-coverage">Acquisition estimates use historical Lemon Squeezy orders before 10 November 2026 and daily browser download estimates from 10 November. The source changes at that boundary; these are different signals, not verified unique people or installations. New installations are counted once while saved app data remains. Sessions and active users are opt-in stats. Dates UTC.</p>
+  <p class="growth-coverage">Acquisition estimates use historical Lemon Squeezy orders before 10 November 2026 and daily browser download estimates from 10 November. The source changes at that boundary; these are different signals, not verified unique people or installations. New installations are counted once while saved app data remains. Daily users are computers on Captions Gen 1.1.22 or newer that opened the panel that day; no ID is stored. "Times opened (opt-in only)" and "People who opted in" come only from people who allowed stats; times opened is not a count of people. Dates UTC.</p>
 </section>
 <aside class="side">
 <section id="subs" class="side-card"></section>
@@ -181,6 +183,10 @@ ${LIVE_DOWNLOADS_MARKUP}
 </div>
 <p class="section-eyebrow" id="details-title">Details</p>
 <div id="measurement-cards" class="measurement-cards" aria-live="polite"></div>
+<section id="features" class="growth-card features-card" aria-labelledby="features-title" hidden><div class="growth-top"><div><p class="card-eyebrow">Opt-in · Captions Gen 1.1.22+</p><h2 id="features-title">Features</h2></div></div>
+<p class="features-intro">Which features and settings opted-in installs use. Least used first in each group, so things nobody touches stand out.</p>
+<div id="features-body"></div>
+<details id="features-test" class="features-test"><summary>Test data (dev builds)</summary><div id="features-test-body"></div></details></section>
 <p id="measurement-method" class="measurement-method" hidden>Acquisition totals sum daily estimates. Calendar-month distinct browsers in Downloads and monthly active users are counted separately, not summed from daily unique counts. Today and current-month card totals are partial. Acquisition signals, download requests, install registrations and active users measure different things.</p>
 <details id="order-archive" class="legacy-measurements" hidden><summary>Historical Lemon Squeezy orders</summary><section class="growth-card" aria-labelledby="order-archive-title"><div class="growth-top"><div><p class="growth-eyebrow">HISTORICAL SNAPSHOT</p><h2 id="order-archive-title">Lemon Squeezy order archive</h2></div></div><div class="growth-controls"><label><span class="growth-sr">Order archive period</span><select id="order-archive-period"><option value="7">Last 7 completed UTC days</option><option value="30">Last 30 completed UTC days</option><option value="history" selected>Imported monthly history</option></select></label></div><div id="order-archive-body"></div></section></details>
 <details id="legacy-measurements" class="legacy-measurements" hidden><summary>Legacy measurements</summary>
@@ -198,6 +204,8 @@ ${measurementCards.toString()}
 ${acquisitionSeries.toString()}
 ${acquisitionCard.toString()}
 ${startLiveDownloads.toString()}
+${usersHeroMarkup.toString()}
+${featuresMarkup.toString()}
 let audience=null;
 let measurements=null;
 function renderGrowth(){
@@ -213,6 +221,10 @@ function renderGrowth(){
   document.getElementById("measurement-cards").innerHTML=(measurements.measurementsUnavailable?'<p class="measurement-error">Live measurements are temporarily unavailable. Historical estimates remain separate.</p>':'')+acquisitionCard(acquisitionSeries(measurements,"history"))+measurementCards(measurements,period,{includeOrders:false});
   document.getElementById("growth-body").innerHTML=growthMarkup(metric==="acquisitions"?acquisitionSeries(measurements,period):measurementSeries(measurements,metric,period));
   fillKpis();
+  const hero=document.getElementById("users-hero");hero.innerHTML=usersHeroMarkup(measurements);hero.hidden=false;
+  const feats=document.getElementById("features");feats.hidden=false;
+  document.getElementById("features-body").innerHTML=featuresMarkup(measurements.features);
+  document.getElementById("features-test-body").innerHTML=measurements.features?featuresMarkup(measurements.features.test,{test:true}):'<p class="features-empty">No test data.</p>';
 }
 function fillKpis(){
   const m=measurements,month=String(m.asOf||"").slice(0,7),row=(m.monthly||[]).find(r=>r.month===month)||{};
@@ -233,7 +245,7 @@ function fillKpis(){
   flow.innerHTML='<p class="flow-title">This month · UTC</p><div class="flow-steps">'+
     step(ic('<path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/>'),"Downloads",fmt(dl),"installer requests")+arrow+
     step(ic('<path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/>'),"Installs",fmt(ins),pct(ins,dl)?pct(ins,dl)+" of downloads":"registrations")+arrow+
-    step(ic('<circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5c1-3.3 3.6-5 6.5-5s5.5 1.7 6.5 5"/>'),"Opted-in active users",fmt(act),"only people who allowed stats")+'</div>';
+    step(ic('<circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5c1-3.3 3.6-5 6.5-5s5.5 1.7 6.5 5"/>'),"People who opted in",fmt(act),"only people who allowed stats")+'</div>';
   flow.hidden=false;
 }
 function renderOrderArchive(){

@@ -312,7 +312,10 @@ export function measurementSeries(payload, metric = 'downloadRequests', period =
   const config = {
     downloadRequests: { since: 'downloadsSince', name: 'download requests', unit: 'Requests', label: 'Tracked download requests', title: 'Download requests by day' },
     uniqueInstalls: { since: 'installsSince', name: 'install registrations', unit: 'Registrations', label: 'First starts from the updated plugin', title: 'New install registrations by day' },
-    sessionCount: { since: 'sessionsSince', name: 'sessions in the stats sample', unit: 'Sessions', label: 'Sessions from users who allowed stats', title: 'Opt-in sessions by day' }
+    // A session count is never a count of people: label it as times opened.
+    sessionCount: { since: 'sessionsSince', name: 'times opened (opt-in only)', unit: 'Times opened', label: 'Times opened (opt-in only)', title: 'Times opened by day (opt-in only)' },
+    // One anonymous check per computer per UTC day from 1.1.22; no ID stored.
+    dailyUsers: { since: 'dailyUsersSince', name: 'daily users', unit: 'Users', label: 'Average daily users · completed days', title: 'Daily users' }
   }[metric];
   if (!config) throw new RangeError('Unknown measurement metric');
   if (![7, 30].includes(Number(period))) throw new RangeError('Choose 7 or 30 days');
@@ -323,7 +326,7 @@ export function measurementSeries(payload, metric = 'downloadRequests', period =
   const midnight = Date.parse(today + 'T00:00:00Z');
   const iso = (offset) => new Date(midnight + offset * 86400000).toISOString().slice(0, 10);
   const coverage = payload.coverage || {};
-  const waiting = metric !== 'downloadRequests' && coverage.clientUpdateRequired === true;
+  const waiting = !['downloadRequests', 'dailyUsers'].includes(metric) && coverage.clientUpdateRequired === true;
   const rawSince = coverage[config.since];
   const timestamp = typeof rawSince === 'string' ? Date.parse(rawSince) : NaN;
   const hasCoverage = !waiting && Number.isFinite(timestamp) && timestamp <= now.getTime();
@@ -342,21 +345,31 @@ export function measurementSeries(payload, metric = 'downloadRequests', period =
   const current = Array.from({ length: days }, (_, i) => point(iso(i - days + 1)));
   const previous = Array.from({ length: days }, (_, i) => point(iso(i - 2 * days + 1)));
   const recordedTotal = (points) => points.reduce((total, point) => total + (observed(point.day) || 0), 0);
-  const total = hasCoverage ? recordedTotal(current) : null;
-  const priorTotal = hasCoverage && completeSince <= previous[0].day ? recordedTotal(previous) : null;
+  // Daily users per day cannot be summed into people: the headline number is
+  // the average over completed days instead (today is partial and left out).
+  const average = (points) => {
+    const days = points.filter(point => point.value !== null && point.day !== today);
+    return days.length ? Math.round(days.reduce((sum, point) => sum + point.value, 0) / days.length * 10) / 10 : null;
+  };
+  const users = metric === 'dailyUsers';
+  const total = !hasCoverage ? null : users ? average(current) : recordedTotal(current);
+  const priorTotal = hasCoverage && completeSince <= previous[0].day ? users ? average(previous) : recordedTotal(previous) : null;
   const currentComplete = hasCoverage && completeSince <= current[0].day;
+  const usersNote = 'Computers on Captions Gen 1.1.22 or newer that opened the panel that day. Starts low and grows as people update. No ID is stored.';
   const formatDate = (date) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const coverageMessage = payload.measurementsUnavailable ? 'Live measurements are temporarily unavailable. No zero counts have been substituted.' : waiting
     ? 'Awaiting the plugin update that sends these measurements. Earlier activity cannot be reconstructed.'
+    : users && !hasCoverage ? usersNote + ' Nothing recorded yet.'
     : !hasCoverage ? 'No measurements recorded yet. Recording starts with the new download route; earlier history is unavailable.'
-    : !currentComplete ? 'Recorded since ' + formatDate(rawSince) + '. Earlier activity is unavailable; incomplete past days stay blank on the chart.'
+    : !currentComplete ? (users ? usersNote + ' ' : '') + 'Recorded since ' + formatDate(rawSince) + '. Earlier activity is unavailable; incomplete past days stay blank on the chart.'
+    : users ? usersNote
     : metric === 'downloadRequests' ? 'Requests can include repeats. Browser estimates are shown separately below; a request does not confirm a completed transfer.'
     : metric === 'uniqueInstalls' ? 'Counted once while the saved app data remains. This counts installations, not verified people.'
-    : 'Sessions from users who allowed stats. This sample is not your total active audience.';
+    : 'How often the panel was opened by people who allowed stats. Not a count of people, and not your total audience.';
   return {
     metric, period: days, current, previous, total, priorTotal,
     percent: priorTotal !== null && priorTotal > 0 ? ((total - priorTotal) / priorTotal) * 100 : null,
-    currentComplete, partialLabel: 'recorded', waiting, empty: hasCoverage && total === 0,
+    currentComplete, partialLabel: users ? 'average so far' : 'recorded', waiting, empty: hasCoverage && total === 0,
     asOf: now.toISOString(), name: config.name, unit: config.unit, measureLabel: config.label,
     title: config.title, historyLabel: 'Building measurement history', coverageMessage
   };
@@ -407,9 +420,9 @@ export function measurementCards(payload, period = 30, {includeOrders = true} = 
       count(previousMonth,'uniqueInstalls',priorKnown('installsSince',installsKnown,previousMonthStart)));
   const sessionRows = pair('Active today', count(currentDay, 'activeDevices', sessionsKnown)) +
     pair('Active yesterday',count(previousDay,'activeDevices',priorKnown('sessionsSince',sessionsKnown,yesterdayStart))) +
-    pair('Sessions today', count(currentDay, 'sessionCount', sessionsKnown)) +
-    pair('Sessions in ' + monthName, count(currentMonth, 'sessionCount', sessionsKnown)) +
-    pair('Active users · previous calendar month (' + previousMonthName + ')',
+    pair('Times opened today (opt-in only)', count(currentDay, 'sessionCount', sessionsKnown)) +
+    pair('Times opened in ' + monthName + ' (opt-in only)', count(currentMonth, 'sessionCount', sessionsKnown)) +
+    pair('People who opted in · previous calendar month (' + previousMonthName + ')',
       count(previousMonth,'activeDevices',priorKnown('sessionsSince',sessionsKnown,previousMonthStart)));
   const orders = payload.lemonOrders || {}, orderCoverage = orders.coverage || {};
   const dayValid = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
@@ -447,8 +460,8 @@ export function measurementCards(payload, period = 30, {includeOrders = true} = 
     card('02', 'Install registrations', count(currentMonth, 'uniqueInstalls', installsKnown), 'new registrations in ' + esc(monthName), installRows,
       'Counted once while saved app data remains. A normal reinstall keeps the counted marker; clearing app data can create another. Not a count of people.',
       history('installsSince', installsKnown, true)) +
-    card('03', 'Active use · stats sample', count(currentMonth, 'activeDevices', sessionsKnown), 'active users in ' + esc(monthName), sessionRows,
-      'Sessions and active users include only people who allowed stats. Calendar-month active users are deduplicated across the month.',
+    card('03', 'People who opted in', count(currentMonth, 'activeDevices', sessionsKnown), 'active users in ' + esc(monthName) + ' who allowed stats', sessionRows,
+      'Only people who allowed stats. Each computer counts once per day and once per calendar month. Times opened counts panel opens, not people.',
       history('sessionsSince', sessionsKnown, true)) +
     (includeOrders ? card('04', 'Lemon Squeezy orders', orderNumber(orders.totalOrders,ordersKnown), 'orders in imported lifetime history',orderRows,
       'Distinct checkouts, not installations, downloads or unique people. Historical snapshot only; no continuous sync. The snapshot day/month is partial.',orderState) : '') +

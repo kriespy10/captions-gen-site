@@ -3,6 +3,19 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import worker from './report-worker.js';
 import {audienceSummary} from './growth-chart.mjs';
+import {ALLOWED} from './feature-stats.mjs';
+
+// A small features block in the shape featureSummary returns: 12 reporting
+// installs, below the 20-install minimum, so shares read "not enough data".
+export function sampleFeatures({installs7=12,installs30=12,minInstalls=20}={}) {
+  const groups=Object.entries(ALLOWED).map(([key,values])=>({key,values:values.map((value,index)=>{
+    const n=Math.min(installs30,index%4===0?0:index+1);
+    const share=(x,of)=>of>=minInstalls?Math.round(x/of*1000)/10:null;
+    return {value,installs7:Math.min(n,installs7),installs30:n,uses7:n*2,uses30:n*3,share7:share(Math.min(n,installs7),installs7),share30:share(n,installs30)};
+  }).sort((a,b)=>a.installs30-b.installs30||a.uses30-b.uses30)}));
+  const block=(i7,i30,min)=>({minInstalls:min,windows:{7:{from:'2026-11-04',to:'2026-11-10',installs:i7,enough:i7>=min},30:{from:'2026-10-12',to:'2026-11-10',installs:i30,enough:i30>=min}},groups});
+  return {...block(installs7,installs30,minInstalls),test:{...block(2,2,0)}};
+}
 
 // Exercise the actual generated script, including scripts extracted from a
 // Wrangler bundle. Parsing alone cannot detect missing bundler runtime helpers.
@@ -11,7 +24,7 @@ export async function assertDashboardRenders(html, {ordersUnavailable=false,live
   assert.ok(script,'Dashboard contains its client script');
   const elements=new Map();
   const element=id=>{
-    if(!elements.has(id))elements.set(id,{id,hidden:true,dataset:{},innerHTML:'',textContent:'',value:id==='growth-period'||id==='order-archive-period'?'history':id==='legacy-period'?'30':id==='growth-metric'?'acquisitions':'',appendChild(){},replaceChildren(...children){this.children=children;}});
+    if(!elements.has(id))elements.set(id,{id,hidden:true,dataset:{},innerHTML:'',textContent:'',value:id==='growth-period'||id==='order-archive-period'?'history':id==='legacy-period'?'30':id==='growth-metric'?'dailyUsers':'',appendChild(){},replaceChildren(...children){this.children=children;}});
     return elements.get(id);
   };
   const daily={'2026-11-09':{install:3},'2026-11-10':{install:1}};
@@ -63,8 +76,10 @@ export async function assertDashboardRenders(html, {ordersUnavailable=false,live
       if(url==='/api/measurements'&&liveUnavailable)return {ok:false};
       if(url==='/api/measurements')return {ok:true,json:async()=>({
         ok:true,asOf:'2026-11-10T12:00:00Z',
-        coverage:{downloadsSince:'2026-09-01T00:00:00Z',browserDownloadsSince:'2026-09-01T00:00:00Z',installsSince:'2026-09-01T00:00:00Z',sessionsSince:'2026-09-01T00:00:00Z',browserCountingEnabled:true,clientUpdateRequired:false},
-        daily:[{date:'2026-11-09',downloadRequests:3,uniqueDownloadBrowsers:2,uniqueInstalls:2,sessionCount:5,activeDevices:2},{date:'2026-11-10',downloadRequests:1,uniqueDownloadBrowsers:1,uniqueInstalls:1,sessionCount:2,activeDevices:1}],
+        coverage:{downloadsSince:'2026-09-01T00:00:00Z',browserDownloadsSince:'2026-09-01T00:00:00Z',installsSince:'2026-09-01T00:00:00Z',sessionsSince:'2026-09-01T00:00:00Z',dailyUsersSince:'2026-11-07T09:00:00Z',browserCountingEnabled:true,clientUpdateRequired:false},
+        daily:[{date:'2026-11-08',downloadRequests:0,uniqueDownloadBrowsers:0,uniqueInstalls:0,sessionCount:0,activeDevices:0,dailyUsers:11},{date:'2026-11-09',downloadRequests:3,uniqueDownloadBrowsers:2,uniqueInstalls:2,sessionCount:5,activeDevices:2,dailyUsers:13},{date:'2026-11-10',downloadRequests:1,uniqueDownloadBrowsers:1,uniqueInstalls:1,sessionCount:2,activeDevices:1,dailyUsers:4}],
+        dailyUsers:{since:'2026-11-07T09:00:00Z',today:4,yesterday:13,yesterdayPartial:false,average7:12,average7Days:2,daily:[{date:'2026-11-08',users:11},{date:'2026-11-09',users:13},{date:'2026-11-10',users:4}]},
+        features:sampleFeatures(),
         monthly:[{month:'2026-11',downloadRequests:4,uniqueDownloadBrowsers:2,uniqueInstalls:3,sessionCount:7,activeDevices:2}]
       })};
       if(url==='/api/downloads')return {ok:true,json:async()=>({ok:true,total:12,files:[{version:'1.1.9',downloads:12}]})};
@@ -74,6 +89,24 @@ export async function assertDashboardRenders(html, {ordersUnavailable=false,live
   };
   vm.runInNewContext(script,context);
   await settle();
+  // Daily users is the default growth metric and the prominent figure.
+  assert.equal(element('growth-period').value,'30','daily users has no monthly-history view');
+  assert.match(element('growth-body').innerHTML,/Daily users<\/title>/);
+  if(!liveUnavailable){
+    assert.match(element('growth-body').innerHTML,/growth-value">12</,'average of the completed days, not a sum of people');
+    assert.match(element('growth-body').innerHTML,/13 daily users/);
+    assert.match(element('users-hero').innerHTML,/Users today<\/p><strong class="users-value">4<\/strong>/);
+    assert.match(element('users-hero').innerHTML,/Yesterday<\/dt><dd>13<\/dd>/);
+    assert.match(element('users-hero').innerHTML,/7-day average<\/dt><dd>12 \(2 d\)<\/dd>/);
+    assert.match(element('features-body').innerHTML,/not enough data/);
+    assert.doesNotMatch(element('features-body').innerHTML,/\d%<\/b>/,'no share is shown below 20 reporting installs');
+    assert.match(element('features-test-body').innerHTML,/Dev builds only/);
+  }
+  assert.equal(element('users-hero').hidden,false);
+  assert.match(element('users-hero').innerHTML,/People who opted in/);
+  assert.match(element('users-hero').innerHTML,/No ID is stored/);
+  element('growth-metric').value='acquisitions';element('growth-period').value='history';
+  element('growth-metric').onchange();
   assert.match(element('growth-body').innerHTML,/<svg/,'Install graph renders after the API response');
   assert.match(element('growth-body').innerHTML,new RegExp('growth-value">'+(liveUnavailable?'8':ordersUnavailable||noImport?'1':'9')+'<'),'default history continues old order days with direct browser estimates');
   assert.equal(element('growth-period').value,'history');

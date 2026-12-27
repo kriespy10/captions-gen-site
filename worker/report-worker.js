@@ -1,6 +1,8 @@
 // Backend for in-app bug reports and feature requests.
 //   POST /api/report   from the Captions Gen engine (no auth, rate limited)
 //   GET  /api/reports  list stored reports, newest first (Bearer ADMIN_TOKEN)
+// The 1.1.22 engine's daily update check (anonymous daily user count) lives in
+// daily-users.mjs, opt-in feature stats in features.mjs.
 // Opt-in usage stats and the funnel page live in usage.js, email sign-ups in
 // subscribe.js (same KV namespace), Pro license keys (Paddle) in licenses.mjs.
 // Reports live in the REPORTS KV namespace; set ADMIN_TOKEN as a secret.
@@ -10,6 +12,8 @@ import { usage } from "./usage.js";
 import { subscribe } from "./subscribe.js";
 import { downloads } from "./downloads.js";
 import { measurements } from "./measurements.mjs";
+import { updateVersion } from "./daily-users.mjs";
+import { features } from "./features.mjs";
 import { lemonOrders } from "./lemon-orders.mjs";
 import { licenses } from "./licenses.mjs";
 
@@ -76,6 +80,10 @@ export default {
     if (pro) return pro;
     const orders = await lemonOrders(request, env, url);
     if (orders) return orders;
+    const version = await updateVersion(request, env, url);
+    if (version) return version;
+    const featureStats = await features(request, env, url);
+    if (featureStats) return featureStats;
     const measured = await measurements(request, env, url);
     if (measured) return measured;
     const stats = await usage(request, env, url);
