@@ -309,7 +309,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',
 <figure class="caption-example"><img src="/img/guides/web-app-round-trip.png" width="1280" height="720" loading="lazy" alt="Rendered-video workflow: export from Premiere, upload to a web editor, add captions, download the rendered video and import it back. Captions Gen generates graphics in the Premiere project"><figcaption>Rendered animated video needs a round trip. An SRT handoff carries text and timing instead of that animation.</figcaption></figure>
 <h3>What does the handoff preserve?</h3>
 <p>Choose the deliverable before choosing a caption style. A rendered video preserves the visible result, while SRT preserves editable words and times. Neither imports the web editor's animated design as native Premiere graphics.</p>
-<figure class="caption-example"><a class="diagram-link" href="/img/guides/alternative-caption-handoff.svg"><img src="/img/guides/alternative-caption-handoff.svg" width="960" height="860" loading="lazy" alt="Three handoffs: rendered video keeps the visible animation but not separate caption controls; SRT keeps text and timing but not the animated style; Captions Gen creates editable graphics in the Premiere project"></a><figcaption>Illustration: pixels, subtitle text and editable graphics are different deliverables. Keep a native caption track when the job requires SRT or closed captions.</figcaption></figure>
+<figure class="caption-example"><a class="diagram-link" href="/img/guides/alternative-caption-handoff.svg"><img src="/img/guides/alternative-caption-handoff.svg" width="960" height="860" loading="lazy" alt="Three handoffs: rendered video keeps the visible animation but not separate caption controls; SRT keeps text and timing but not the animated style; Captions Gen creates editable graphics in the Premiere project"></a><figcaption>Illustration: pixels, subtitle text and editable graphics are different deliverables. Keep a native caption track when the job requires closed captions. Captions Gen can export an SRT file.</figcaption></figure>
 <h2 id="compare">Submagic vs Captions Gen</h2>
 <div class="ptable-wrap">
 <table class="ptable">
@@ -317,10 +317,10 @@ addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',
 <tbody>
 <tr><td>Where it runs</td><td>Browser editor</td><td>Premiere panel; After Effects panel also available on Windows</td></tr>
 <tr><td>Price</td><td>Paid per member; credits and billing term apply</td><td>Free; paid features planned</td></tr>
-<tr><td>Free option</td><td>Trial for 3 short uploads; subscription for no-watermark downloads</td><td>No time limit or watermark in the current free release</td></tr>
+<tr><td>Free option</td><td>Trial for 3 short uploads; subscription for no-watermark downloads</td><td>No time limit or watermark in the free release</td></tr>
 <tr><td>Video length</td><td>Up to 2, 5 or 30 minutes by plan</td><td>No transcription time cap; processing depends on hardware and audio</td></tr>
 <tr><td>Your footage</td><td>Uploaded for the web workflow</td><td>No audio or video upload for transcription</td></tr>
-<tr><td>Handoff and later edits</td><td>Rendered animated video, or SRT text/timing without animation</td><td>Editable Motion Graphics clips in Premiere</td></tr>
+<tr><td>Handoff and later edits</td><td>Rendered animated video, or SRT text/timing without animation</td><td>Editable Motion Graphics clips in Premiere, plus SRT export</td></tr>
 <tr><td>Extras</td><td>B-roll, zooms, emojis, sound effects and more</td><td>Captions only</td></tr>
 <tr><td>Mac</td><td>Web workflow in a supported browser</td><td>No public Mac installer</td></tr>
 </tbody>
@@ -391,7 +391,7 @@ addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',
 <p class="lead">Word-by-word animated captions inside Premiere Pro and After Effects. Free for Windows.</p>
 <a class="btn" href="https://api.captionsgen.com/api/download/windows">Download Captions Gen free</a>
 <p class="small">Captions Gen is a free animated captions plugin for Adobe Premiere Pro and After Effects on Windows. It transcribes audio locally on the CPU with Faster Whisper, then places editable Motion Graphics clips in Premiere or native caption layers in After Effects. Free, with no watermark, no time limit and no subscription. Paid features are planned for the future. Adobe Premiere Pro and After Effects are separate paid applications.</p>
-<p class="small">Current release: <a href="https://captionsgen.com/news/captions-gen-1-1-21.html">1.1.21</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Use Premiere Pro's native caption tracks when you need SRT, selectable subtitles or broadcast closed captions.</p>
+<p class="small">Current release: <a href="https://captionsgen.com/news/captions-gen-1-1-22.html">1.1.22</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Captions Gen can export your captions as an SRT file. Use Premiere Pro's native caption tracks when you need embedded subtitles or broadcast closed captions.</p>
 </div>
 
 <div class="box"><p class="t">Related guides</p><ul><li><a href="autocut-alternative-captions.html">A free AutoCut alternative for captions</a></li>

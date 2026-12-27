@@ -9,7 +9,7 @@ from genlanding import UPDATED as AFTER_EFFECTS_UPDATED
 SITE = "https://captionsgen.com"
 FREE = PRODUCT["download_url"]
 DATE = "2026-08-26"
-SITE_UPDATED = "2026-12-23"
+SITE_UPDATED = "2026-12-27"
 GUIDE_INDEX_UPDATED = "2026-11-25"
 PRODUCT_PAGE_UPDATED = "2026-11-25"
 # Every guide includes the shared requirements box below. Its factual correction
@@ -287,7 +287,7 @@ CLOSING = f"""
 <p class="lead">Word-by-word animated captions inside Premiere Pro and After Effects. Free for Windows.</p>
 <a class="btn" href="__FREE__">Download Captions Gen free</a>
 <p class="small">{escape(PRODUCT['description'])} {escape(PRODUCT['pricing'])}</p>
-<p class="small">Current release: <a href="{escape(PRODUCT['release_url'], quote=True)}">{escape(PRODUCT['version'])}</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Use Premiere Pro's native caption tracks when you need SRT, selectable subtitles or broadcast closed captions.</p>
+<p class="small">Current release: <a href="{escape(PRODUCT['release_url'], quote=True)}">{escape(PRODUCT['version'])}</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Captions Gen can export your captions as an SRT file. Use Premiere Pro's native caption tracks when you need embedded subtitles or broadcast closed captions.</p>
 </div>
 """
 

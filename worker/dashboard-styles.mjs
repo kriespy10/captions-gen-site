@@ -189,6 +189,47 @@ body:not(.show-notes) :is(.growth-dates,.measurement-note,.growth-coverage,.grow
 #out p{color:var(--muted);font-size:12px;margin:8px 0}
 #out details>summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;margin-top:16px}
 
+/* Users today (anonymous daily check) beside People who opted in */
+.users-hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:20px}
+.users-hero[hidden]{display:none}
+.users-card{padding:26px 28px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel-2),var(--panel));min-width:0}
+.users-main{background:radial-gradient(420px 220px at 100% 0%,rgba(139,92,246,.30),transparent 70%),linear-gradient(160deg,#1e1636,#14121f);border-color:#3d2f66;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"label label" "value pairs" "sub pairs" "note note";column-gap:40px;align-items:end}
+.users-main .kpi-label{grid-area:label}
+.users-main .users-value{grid-area:value}
+.users-main .users-sub{grid-area:sub}
+.users-main .users-pairs{grid-area:pairs}
+.users-main .users-note{grid-area:note}
+.users-value{display:block;margin-top:8px;font-size:64px;font-weight:700;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.users-value-small{font-size:40px}
+.users-sub{margin-top:8px;color:var(--muted);font-size:13px}
+.users-pairs{display:flex;gap:32px;margin:0;justify-self:end}
+.users-pairs dt{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.users-pairs dd{margin:4px 0 0;font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.users-note{margin-top:16px;color:var(--faint);font-size:12px;line-height:1.6;max-width:70ch}
+
+/* Features */
+.features-card{margin:0 0 24px}
+.features-card[hidden]{display:none}
+.features-intro,.features-denominator,.features-empty{color:var(--muted);font-size:13px;line-height:1.6;max-width:80ch}
+.features-denominator{margin:12px 0 4px}
+.features-denominator b{color:var(--text)}
+.feature-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.feature-group h3{margin:22px 0 6px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.feature-table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+.feature-table th,.feature-table td{padding:6px 8px;white-space:nowrap;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.feature-table thead th{color:var(--faint);font-weight:600;font-size:11px}
+.feature-table tbody th{font-weight:600;color:var(--text);white-space:nowrap}
+.feature-table td b{font-weight:700;margin-right:6px}
+.feature-table td small{color:var(--faint);white-space:nowrap}
+.feature-share{display:inline-block;width:28px;height:6px;margin-right:8px;border-radius:999px;background:rgba(255,255,255,.07);vertical-align:middle;overflow:hidden}
+.feature-share i{display:block;height:100%;background:var(--grad);border-radius:999px}
+.feature-nodata{color:var(--faint);font-style:italic;margin-right:6px}
+.feature-uses{text-align:right;font-weight:600}
+.feature-table .feature-unused th{color:var(--down)}.feature-table .feature-unused td{color:var(--faint)}
+.features-test{margin-top:24px;border-top:1px solid var(--line)}
+.features-test>summary{cursor:pointer;padding:14px 0 0;color:var(--faint);font-size:12px;font-weight:600}
+@media(max-width:1100px){.feature-groups{grid-template-columns:1fr}.users-hero{grid-template-columns:1fr}}
+@media(max-width:640px){.users-main{grid-template-columns:1fr;grid-template-areas:"label" "value" "sub" "pairs" "note"}.users-pairs{justify-self:start;margin-top:16px}.users-value{font-size:52px}}
 @media(max-width:1100px){.kpis,.measurement-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:640px){
   main{padding:28px 16px 64px}

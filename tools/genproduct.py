@@ -188,7 +188,7 @@ Official website: {SITE}/. Product facts checked {p['checked']}.
 - Support: {p['support']}. Made by Kris, a video editor.
 
 ## Product and release information
-- [Free captions plugin for After Effects]({SITE}/after-effects.html): animated native layers, current free limits, Windows compatibility, output examples and download.
+- [Free captions plugin for After Effects]({SITE}/after-effects.html): animated native layers, free limits, Windows compatibility, output examples and download.
 - [Product facts]({p['url']}): current pricing, compatibility, download requirements, limitations and support.
 - [Home]({SITE}/): product overview, editable style preview and free download.
 - [Requirements and installation]({SITE}/#install): supported Adobe applications and Windows versions, app selection and installation steps.

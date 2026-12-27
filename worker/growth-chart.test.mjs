@@ -184,7 +184,8 @@ test('the rendered dashboard script parses and keeps detailed telemetry secondar
   const html = await response.text();
   assert.doesNotThrow(() => new Function(html.split('<script>')[1].split('</script>')[0]));
   assert.match(html, /<option value="downloadRequests">Download requests/);
-  assert.match(html, /<option value="acquisitions" selected>Acquisition estimate/);
+  assert.match(html, /<option value="dailyUsers" selected>Daily users/);
+  assert.match(html, /<option value="acquisitions">Acquisition estimate/);
   assert.match(html, /value="30" selected>Last 30 completed UTC days/);
   assert.match(html, /value="history">All history · by month/);
   assert.doesNotMatch(html, /<option value="lemonOrders"/);
@@ -193,8 +194,9 @@ test('the rendered dashboard script parses and keeps detailed telemetry secondar
   assert.match(html, /<details><summary>Detailed plugin stats/);
   assert.match(html, /These signals are not unique users/);
   assert.match(html, /Legacy active-today estimate/);
-  assert.match(html, /Sessions \(opt-in\)/);
-  assert.match(html, /Sessions and active users are opt-in stats/);
+  assert.match(html, /<option value="sessionCount">Times opened \(opt-in only\)<\/option>/);
+  assert.doesNotMatch(html, />Sessions/, 'sessions are never labelled where people would be expected');
+  assert.match(html, /"Times opened \(opt-in only\)" and "People who opted in" come only from people who allowed stats/);
   assert.match(html, /Legacy first-start signals/);
   assert.match(html, /function __name\(target\)/, 'preserve the bundled-function name helper');
 });
@@ -226,8 +228,9 @@ test('calendar-month browser estimates and active users use monthly distincts, n
   assert.doesNotMatch(html, /Browser estimate in November<\/dt><dd>6<\/dd>/);
   assert.match(html, /Active today<\/dt><dd>2<\/dd>/);
   assert.match(html, /measurement-number">3<\/strong><p class="measurement-number-label">active users in November/);
-  assert.match(html, /Sessions today<\/dt><dd>6<\/dd>/);
-  assert.match(html, /Sessions in November<\/dt><dd>10<\/dd>/);
+  assert.match(html, /Times opened today \(opt-in only\)<\/dt><dd>6<\/dd>/);
+  assert.match(html, /Times opened in November \(opt-in only\)<\/dt><dd>10<\/dd>/);
+  assert.doesNotMatch(html, /Sessions/);
 });
 
 test('unreleased client measurements show awaiting update, not developer-event counts or zero', () => {
@@ -294,7 +297,7 @@ test('daily and previous calendar-month comparisons use direct aggregates across
   assert.match(html,/Active yesterday<\/dt><dd>3<\/dd>/);
   assert.match(html,/Browser estimate · previous calendar month \(December 2026\)<\/dt><dd>9<\/dd>/);
   assert.match(html,/Registrations · previous calendar month \(December 2026\)<\/dt><dd>8<\/dd>/);
-  assert.match(html,/Active users · previous calendar month \(December 2026\)<\/dt><dd>5<\/dd>/);
+  assert.match(html,/People who opted in · previous calendar month \(December 2026\)<\/dt><dd>5<\/dd>/);
   assert.doesNotMatch(html,/999/,'monthly distincts must come from monthly rows');
   assert.match(html,/This month is partial; previous month is a full calendar month/);
   assert.doesNotMatch(html,/%/,'partial current-month totals are not growth percentages against a full month');
@@ -308,7 +311,7 @@ test('previous day and month remain unavailable when their complete coverage is 
   assert.match(html,/Active yesterday<\/dt><dd>—<\/dd>/);
   assert.match(html,/Browser estimate · previous calendar month \(October 2026\)<\/dt><dd>—<\/dd>/);
   assert.match(html,/Registrations · previous calendar month \(October 2026\)<\/dt><dd>—<\/dd>/);
-  assert.match(html,/Active users · previous calendar month \(October 2026\)<\/dt><dd>—<\/dd>/);
+  assert.match(html,/People who opted in · previous calendar month \(October 2026\)<\/dt><dd>—<\/dd>/);
   assert.match(html,/Browser estimate in November<\/dt><dd>4<\/dd>/,'known current observations remain available');
 });
 
@@ -446,7 +449,7 @@ test('the continuing acquisition card can replace the order card while preservin
   assert.equal((measurementCards(payload).match(/class="measurement-card"/g)||[]).length,4,'standalone callers retain the prior default');
   const html=measurementCards(payload,30,{includeOrders:false});
   assert.equal((html.match(/class="measurement-card"/g)||[]).length,3);
-  assert.match(html,/Downloads/);assert.match(html,/Install registrations/);assert.match(html,/Active use/);
+  assert.match(html,/Downloads/);assert.match(html,/Install registrations/);assert.match(html,/People who opted in/);
   assert.doesNotMatch(html,/Lemon Squeezy orders|orders in imported lifetime history/);
   assert.doesNotThrow(()=>new Function('return ('+measurementCards.toString()+')')()(payload,30,{includeOrders:false}));
 });

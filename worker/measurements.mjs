@@ -1,6 +1,8 @@
 // Separate aggregate distribution counts from explicitly opted-in session history.
 // Never store IPs, cookies, email, hardware IDs, filenames or project contents here.
-export const INSTALLER_URL = 'https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.21/CaptionsGen-Setup-1.1.21.exe';
+import { dailyUsersSummary } from './daily-users.mjs';
+import { featureSummary } from './features.mjs';
+export const INSTALLER_URL = 'https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.22/CaptionsGen-Setup-1.1.22.exe';
 const DAY = 86400000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
@@ -226,11 +228,25 @@ async function summary(request, env, now) {
       }
       return [...values.values()].sort((a,b) => a[key].localeCompare(b[key]));
     };
+    // The 1.1.22 tables are read separately: before their migrations are
+    // applied (or if they fail) the existing measurements still load.
+    let dailyUsers = null, features = null;
+    try { dailyUsers = await dailyUsersSummary(db, now); } catch { /* shown as unavailable */ }
+    try { features = await featureSummary(db, now); } catch { /* shown as unavailable */ }
+    const dailyRows = combine(daily,sessionsDaily,'date');
+    if (dailyUsers) {
+      const users = new Map(dailyUsers.daily.map(row => [row.date,row.users]));
+      for (const row of dailyRows) row.dailyUsers = users.get(row.date) ?? 0;
+      for (const [date,count] of users) if (!dailyRows.some(row => row.date === date))
+        dailyRows.push({ date, downloadRequests:0, uniqueDownloadBrowsers:null, uniqueInstalls:0, sessionCount:0, activeDevices:0, dailyUsers:count });
+      dailyRows.sort((a,b) => a.date.localeCompare(b.date));
+    }
     return json({ ok:true, asOf:now.toISOString(), coverage:{
       downloadsSince:starts.downloadsSince || null, browserDownloadsSince:starts.browserDownloadsSince || null,
       installsSince:starts.installsSince || null, sessionsSince:starts.sessionsSince || null,
+      dailyUsersSince:dailyUsers?.since || null,
       browserCountingEnabled:browserEnabled, clientUpdateRequired:!enabled(env.MEASUREMENT_CLIENT_RELEASED),
-    }, daily:combine(daily,sessionsDaily,'date'), monthly:combine(monthly,sessionsMonthly,'month') });
+    }, daily:dailyRows, monthly:combine(monthly,sessionsMonthly,'month'), dailyUsers, features });
   } catch { return json({ ok:false, error:'measurements unavailable' },503); }
 }
 
@@ -255,6 +271,15 @@ export async function measurements(request, env, url, now = new Date()) {
         statement(env.METRICS,'SELECT COUNT(*) AS writers FROM usage_write_leases WHERE subject_hash=? AND expires_at>?',
           hash,Math.floor(now.getTime()/1000)),
       ]);
+      // Feature stats rows (0007). A separate step is safe: inserts after the
+      // revocation above are gated on it. Until the 0007 migration is applied
+      // there is nothing to delete, so a missing table is not an error.
+      try {
+        await env.METRICS.batch([
+          statement(env.METRICS,'DELETE FROM feature_counts WHERE subject_hash=?',hash),
+          statement(env.METRICS,'DELETE FROM feature_reports WHERE subject_hash=?',hash),
+        ]);
+      } catch (error) { if (!/no such table/i.test(String(error?.message))) throw error; }
       await env.REPORTS.delete('u:'+deletion[1]);
       if (results[2].results[0].writers)
         return json({ok:false,error:'Usage deletion is waiting for an in-flight event. Retry deletion.'},503);

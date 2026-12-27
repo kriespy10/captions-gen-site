@@ -146,7 +146,7 @@ body=quick(
 <p>Premiere's own captions are great for subtitles and SRT files. For karaoke highlights, pill boxes and bouncy animations, try <a href="https://captionsgen.com/#styles">Captions Gen's animated styles</a>. It's a free plugin for Premiere Pro 25.6 or newer on Windows, with no watermark and no time limit, and the download needs no email or card.</p>
 """ + more("How Captions Gen works, technically",
 """<p>It transcribes on your own computer's processor (CPU) with Faster Whisper. The first time, it downloads the speech models it needs and keeps them, so leave at least 3 GB free. Always check the words and timing it gives you. The <a href="/product.html">product page</a> lists the current requirements.</p>
-<p>Animated captions are part of the picture, so they don't replace an SRT file. If you need one, keep Premiere's normal captions too. Compare both in the <a href="animated-captions-premiere-pro.html">animated captions guide</a>.</p>""") + """
+<p>Animated captions are part of the picture. If you also need an SRT file, Captions Gen can export one with Export SRT. Compare animated and normal captions in the <a href="animated-captions-premiere-pro.html">animated captions guide</a>.</p>""") + """
 <p class="sources">References: Adobe's <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html">caption workflow</a> and <a href="https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html">Single Word layout</a>.</p>
 """,
 image='/img/guides/core-auto-caption-gates.svg',
@@ -173,7 +173,7 @@ body=quick(
 <figure class="caption-example"><img src="/img/guides/core-caption-motion-options.svg" width="960" height="1080" loading="lazy" alt="Three caption treatments: one native word at a time, manually keyframed text graphics and a highlighted spoken word within a phrase"><figcaption>Three looks: one word at a time, hand-animated text, or a highlighted word inside a line. <a href="/img/guides/core-caption-motion-options.svg">Open full-size diagram</a>.</figcaption></figure>
 
 <h2 id="delivery">First: do you also need a subtitle file?</h2>
-<p>If a client or platform wants an SRT file, you need Premiere's normal captions. Animated text is part of the picture and can't be exported as SRT. Need both? Keep a copy of the normal captions before you animate anything.</p>
+<p>If a client or platform wants an SRT file, use Premiere's normal captions, or let Captions Gen export its animated captions as an SRT. Text you animate by hand is part of the picture and can't be exported as SRT. Need both? Keep a copy of the normal captions before you animate anything.</p>
 <p>Also note: <strong>showing one word at a time</strong> and <strong>highlighting the spoken word inside a full line</strong> look similar, but they're made differently.</p>
 
 <h2 id="native">1. Premiere's Single Word captions</h2>

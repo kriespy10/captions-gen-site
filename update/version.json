@@ -1,13 +1,13 @@
 {
-  "version": "1.1.21",
+  "version": "1.1.22",
   "panels": {
-    "premiere": "1.1.21",
-    "aftereffects": "1.1.21"
+    "premiere": "1.1.22",
+    "aftereffects": "1.1.22"
   },
-  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.21.exe",
-  "sha256": "833ec719b1d6890476902c73c6672c0d05cc3d7f3903a76f388aea71eb1a7254",
-  "size": 35351736,
-  "notes": "Fixed: in vertical videos some caption lines ran past the edges. Captions Gen now measures each line so it fits the frame. Generate your captions again to get the fix.",
-  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.21/CaptionsGen-Setup-1.1.21.exe",
-  "date": "2026-12-23"
+  "url": "https://captionsgen.com/update/CaptionsGen-Update-1.1.22.exe",
+  "sha256": "584cbf9e781b86e35c43048d42646e0446faceed32ba11ee7f86f681b5324717",
+  "size": 35425744,
+  "notes": "New: Export SRT saves your captions as a subtitle file, in Premiere Pro and After Effects. Import SRT turns a subtitle file into animated captions in Premiere Pro. Bug reports now include diagnostics, so problems get fixed faster.",
+  "full": "https://github.com/kriespy10/captions-gen-site/releases/download/v1.1.22/CaptionsGen-Setup-1.1.22.exe",
+  "date": "2026-12-27"
 }
