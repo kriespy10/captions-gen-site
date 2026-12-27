@@ -1,7 +1,8 @@
 // Feature usage stats (1.1.22, Kris 2026-12-27): which features and settings
 // opted-in people use, so unused ones can go. One summary per install per day,
 // counts only, every key and value from this fixed list. The site's Worker
-// (worker/feature-stats.mjs) keeps an identical copy and checks again.
+// (worker/feature-stats.mjs) keeps this list plus the Pro values of version 2.0
+// (PRO_ALLOWED below) and checks again.
 //
 // A summary: { day: "YYYY-MM-DD", host: "premiere"|"after-effects",
 //   counts: [[key, value, n], ...] }  n = 1..MAX_COUNT
@@ -17,7 +18,7 @@ export const BUILT_IN_PRESETS = ["Plain", "Bold Impact", "Beast Comic", "Karaoke
   "Subtitle Box", "Clean Fade", "Gamer", "Serif Story", "Clean", "Typewriter", "Spring", "Rise", "Smooth"];
 export const BUNDLED_FONTS = ["Anton", "Bangers", "DM Serif Display", "Inter", "Luckiest Guy", "Montserrat", "Impact"];
 
-export const ALLOWED = {
+const BASE_ALLOWED = {
   action: ["generate", "transcribe_only", "apply_style", "fix_timing", "srt_import", "srt_add", "srt_discard", "srt_export",
     "captions_placed", "mode_switch", "bug_report_opened", "feature_request_opened", "preset_saved", "preset_imported", "preset_exported"],
   edit: ["tab_opened", "text", "line_break", "split", "merge", "start_here", "end_here", "find_replace", "update", "revert"],
@@ -40,6 +41,20 @@ export const ALLOWED = {
   changed: ["min_words", "max_words", "max_chars", "max_lines", "max_duration", "text_size", "position", "letter_spacing", "stroke",
     "shadow", "background", "strip_punctuation", "anim_duration", "anim_out_duration"],
 };
+
+// Sent by version 2.0 and newer only. Never key words, emojis, profile names,
+// speaker names or license keys: which tool was used, and on/off style values.
+export const PRO_ALLOWED = {
+  action: ["word_emphasis_edit", "emoji_edit", "motion_tracking", "speaker_recognition", "speaker_assign", "batch_captions", "profile_saved", "profile_deleted"],
+  "setting:word_emphasis": ["on", "off"],
+  "setting:emoji": ["on", "off"],
+  "setting:clean_up": ["on", "off"],
+  "setting:translate_to": ["none", "en", "ar", "zh", "nl", "fr", "de", "hi", "id", "it", "pl", "pt", "ru", "es", "tr"],
+  "setting:profile": ["on", "off"],
+  "setting:pro_status": ["free_period", "trial", "paid", "none"],
+};
+
+export const ALLOWED = { ...BASE_ALLOWED, ...PRO_ALLOWED, action: [...BASE_ALLOWED.action, ...PRO_ALLOWED.action] };
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 // Keeps only allowed pairs, merges repeats, caps counts. Null when nothing valid is left.

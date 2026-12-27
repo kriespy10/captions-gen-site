@@ -10,12 +10,12 @@
 // D1 write budget per accepted summary with P allowed pairs (D1 counts every
 // index entry as a written row; both tables are WITHOUT ROWID with one index):
 //   feature_reports 1 row + 1 index = 2, feature_counts P rows + P index = 2P
-//   => 2 + 2P rows. Typical P ~= 40 -> 82 rows; the allow-list has 117 values,
-//   so a summary can never exceed 2 + 2*117 = 236 rows (MAX_PAIRS caps at 200).
+//   => 2 + 2P rows. Typical P ~= 40 -> 82 rows; the allow-list has 152 values,
+//   so a summary can never exceed 2 + 2*152 = 306 rows (MAX_PAIRS caps at 200).
 //   A duplicate day writes 0 rows (every insert is gated and ignored).
-//   100 opted-in installs/day: ~8,200 rows/day typical, 23,600 at most; after
+//   100 opted-in installs/day: ~8,200 rows/day typical, 30,600 at most; after
 //   400 days pruning deletes about as many rows as are added, so at most ~2x
-//   (16,400 typical, 47,200 worst). Free plan: 100,000 rows written/day.
+//   (16,400 typical, 61,200 worst). Free plan: 100,000 rows written/day.
 //   KV: 1 read (consent check), 0 writes.
 import { cleanSummary, ALLOWED } from './feature-stats.mjs';
 import { usageRevocationHash } from './measurements.mjs';
