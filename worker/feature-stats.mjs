@@ -42,11 +42,13 @@ const BASE_ALLOWED = {
     "shadow", "background", "strip_punctuation", "anim_duration", "anim_out_duration"],
 };
 
-// Sent by version 2.0 and newer only. Never key words, emojis, profile names,
+// Sent by version 2.0 and newer only (Pro tools plus a few free 2.0 tools). Never key words, emojis, profile names,
 // speaker names or license keys: which tool was used, and on/off style values.
 export const PRO_ALLOWED = {
   action: ["word_emphasis_edit", "emoji_edit", "motion_tracking", "speaker_recognition", "speaker_assign", "batch_captions", "profile_saved", "profile_deleted",
-    "every_format", "community_preset_add"],
+    "every_format", "community_preset_add",
+    // Free tools that only version 2.0 sends.
+    "check_words_next", "safe_zones_toggle"],
   "setting:word_emphasis": ["on", "off"],
   "setting:emoji": ["on", "off"],
   "setting:clean_up": ["on", "off"],
