@@ -169,7 +169,15 @@ def product_page():
 '''
 
 
+def presets_line():
+    # Only once the community gallery exists (tools/gencommunity.py).
+    if not (Path(__file__).resolve().parents[1] / "community" / "presets.json").exists():
+        return ""
+    return f"\n- [Free caption presets]({SITE}/presets/): ready-made Captions Gen looks (bold, gaming, podcast, minimal, karaoke) to download and use in Premiere Pro and After Effects; some use Pro features and still work free."
+
+
 def text_directory():
+    PRESETS_LINE = presets_line()
     p = PRODUCT
     return f'''# Captions Gen
 
@@ -197,7 +205,7 @@ Official website: {SITE}/. Product facts checked {p['checked']}.
 - [Transcription and performance]({SITE}/#performance): CPU transcription, Base/Small/Turbo models, downloads and timeline performance.
 - [Current public release]({p['release_url']}): version {p['version']}, released {p['released']}.
 - [Free release announcement]({p['free_release_url']}): the 15-minute limit was removed on {p['free_since']}.
-- [News and release notes]({SITE}/news/): published updates.
+- [News and release notes]({SITE}/news/): published updates.{PRESETS_LINE}
 - [Website privacy]({SITE}/privacy.html): optional analytics, direct downloads and email updates.
 
 ## Caption guides

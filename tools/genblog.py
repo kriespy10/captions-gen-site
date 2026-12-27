@@ -15,6 +15,8 @@ PRODUCT_PAGE_UPDATED = "2026-12-27"
 # Every guide includes the shared requirements box below. Its factual correction
 # is a content update even when the rest of an article has not changed.
 SHARED_REQUIREMENTS_UPDATED = "2026-11-09"
+# The Presets nav link appears once the community gallery has data (tools/gencommunity.py).
+PRESETS_LINK = '    <a href="https://captionsgen.com/presets/">Presets</a>\n' if os.path.exists(os.path.join("community", "presets.json")) else ""
 ANALYTICS_HEAD = '<link rel="stylesheet" href="/analytics.css">\n<script defer src="/analytics.js"></script>'
 PRIVACY_FOOTER = '<a href="/privacy.html">Website privacy</a> · <button class="analytics-preferences" type="button" data-analytics-preferences>Analytics preferences</button>'
 
@@ -418,7 +420,7 @@ def page(slug, title, desc, h1, body_html, related, modified=DATE, image=None, p
     <a href="https://captionsgen.com/#how">How it works</a>
     <a href="https://captionsgen.com/#install">Install</a>
     <a href="https://captionsgen.com/#faq">FAQ</a>
-    <a class="on" href="https://captionsgen.com/blog/">Guides</a>
+{PRESETS_LINK}    <a class="on" href="https://captionsgen.com/blog/">Guides</a>
     <a href="https://captionsgen.com/news/">News</a>
     <a class="buy" href="https://captionsgen.com/#buy">Get it free</a>
   </div>
@@ -462,11 +464,11 @@ NAV_HTML = """<nav><div class="wrap">
     <a href="https://captionsgen.com/#how">How it works</a>
     <a href="https://captionsgen.com/#install">Install</a>
     <a href="https://captionsgen.com/#faq">FAQ</a>
-    <a class="on" href="https://captionsgen.com/blog/">Guides</a>
+__PRESETS_LINK__    <a class="on" href="https://captionsgen.com/blog/">Guides</a>
     <a href="https://captionsgen.com/news/">News</a>
     <a class="buy" href="https://captionsgen.com/#buy">Get it free</a>
   </div>
-</div></nav>"""
+</div></nav>""".replace("__PRESETS_LINK__", PRESETS_LINK)
 def guide_cards(app, slugs=None):
     return "".join(f'<a class="post" href="{k}.html"><div class="pt">{v["h1"]}</div><div class="pd">{v["desc"]}</div></a>'
                    for k, v in POSTS.items() if v.get("app", "Premiere Pro") == app and (slugs is None or k in slugs))
@@ -638,6 +640,12 @@ feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 io.open(os.path.join("news", "feed.xml"), "w", encoding="utf-8", newline="").write(feed)
 print("wrote news index + feed", len(NEWS), "posts")
 
+# ---- Community caption presets (tools/gencommunity.py) --------------------------
+from gencommunity import generate as generate_community
+COMMUNITY_NAV = NAV_HTML.replace('<a class="on" href="https://captionsgen.com/blog/">', '<a href="https://captionsgen.com/blog/">').replace('<a href="https://captionsgen.com/presets/">', '<a class="on" href="https://captionsgen.com/presets/">')
+COMMUNITY_FOOTER = f'<footer><div class="col">© 2026 Captions Gen · <a href="{SITE}/">Home</a> · <a href="{SITE}/presets/">Caption presets</a> · <a href="{SITE}/product.html">Product facts &amp; compatibility</a> · <a href="{SITE}/blog/">Guides</a> · <a href="{SITE}/news/">News</a> · {PRIVACY_FOOTER}<br>Captions Gen is not affiliated with Adobe. Premiere Pro and After Effects are trademarks of Adobe Inc.</div></footer>'
+COMMUNITY_URLS = generate_community(CSS + WORKFLOW_CSS + READABLE_CSS, COMMUNITY_NAV, COMMUNITY_FOOTER, CLOSING.replace("__FREE__", FREE), FREE)
+
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
       f'  <url><loc>{SITE}/</loc><lastmod>{SITE_UPDATED}</lastmod></url>',
       f'  <url><loc>{SITE}/after-effects.html</loc><lastmod>{AFTER_EFFECTS_UPDATED}</lastmod></url>',
@@ -646,7 +654,10 @@ sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitem
 sm += [f'  <url><loc>{SITE}/blog/{k}.html</loc><lastmod>{p.get("modified", DATE)}</lastmod></url>' for k, p in POSTS.items()]
 sm.append(f'  <url><loc>{SITE}/news/</loc><lastmod>{NEWS_UPDATED}</lastmod></url>')
 sm += [f'  <url><loc>{SITE}/news/{n["slug"]}.html</loc><lastmod>{n.get("modified", n["date"])}</lastmod></url>' for n in NEWS]
+sm += [f'  <url><loc>{loc}</loc><lastmod>{mod}</lastmod></url>' for loc, mod in COMMUNITY_URLS]
+# Hand-written legal pages (site PR 45); keep them listed.
+sm += [f'  <url><loc>{SITE}/{name}.html</loc></url>' for name in ("terms", "refund")]
 sm.append('</urlset>')
 io.open("sitemap.xml", "w", encoding="utf-8", newline="").write(chr(10).join(sm) + chr(10))
-print("sitemap", len(POSTS) + 5 + len(NEWS), "urls")
+print("sitemap", len(POSTS) + 5 + len(NEWS) + len(COMMUNITY_URLS) + 2, "urls")
 generate_product()
