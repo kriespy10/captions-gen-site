@@ -280,7 +280,7 @@ def preset_page(p, all_presets, ctx):
     if p["pro"]:
         items = "".join(f"<li><strong>{PRO_FEATURES[f][0]}</strong> {PRO_FEATURES[f][1]}</li>" for f in p["pro"])
         pro_box = (f'<div class="pro-box"><p class="t">Has Pro features · Works free</p><ul>{items}</ul>'
-                   f'<p>Without Pro you still get the rest of this look: font, colours, animation and highlight. The Pro parts switch on with Captions Gen Pro.</p></div>')
+                   f'<p>Without Pro you still get the rest of this look: font, colours and animation. The Pro parts switch on with Captions Gen Pro.</p></div>')
     missing = [f for f in p["fonts"] if not font_ok(f)]
     font_note = ""
     if missing:
@@ -327,7 +327,7 @@ def preset_page(p, all_presets, ctx):
 <h2 id="how-to-use">How to use this preset</h2>
 <ol class="steps">
 <li><strong>Install Captions Gen</strong> if you don't have it yet. It's free, for Premiere Pro and After Effects on Windows. <a href="{ctx['free']}">Download Captions Gen</a>.</li>
-<li><strong>Add the preset.</strong> In the panel, open <strong>Presets</strong>, then <strong>Import</strong> next to Your presets, and pick the file you downloaded. In version 2.0 you can tap it in <strong>Community</strong> instead.</li>
+<li><strong>Add the preset.</strong> In the panel, open <strong>Presets</strong>, then <strong>Import</strong> next to Your presets, and pick the file you downloaded. In version 2.0 you can click it in <strong>Community</strong> instead.</li>
 <li><strong>Make captions.</strong> Select your clip, pick <strong>{escape(name)}</strong> and press <strong>Generate</strong>. Change anything you like in Customize.</li>
 </ol>
 <h2 id="what-it-uses">What this preset uses</h2>
