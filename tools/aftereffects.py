@@ -5,7 +5,7 @@ AE_POSTS = {
     "how-to-add-captions-in-after-effects": dict(
         app="After Effects",
         published="2026-11-08",
-        modified="2026-12-14",
+        modified="2026-12-27",
         title="How to Add Auto Captions in After Effects (Free Plugin)",
         desc="Auto-generate captions and subtitles in After Effects with the free Captions Gen plugin: install, pick the speech layer, generate animated captions, edit and export.",
         h1="How to add animated captions in After Effects",
@@ -47,7 +47,7 @@ AE_POSTS = {
 </ol>
 <p>A Premiere-only installation does not add the AE panel. Run the full Setup with Both selected when you want to add it. The two panels share the speech engine and Models folder.</p>
 <p>The current plugin is free, without a watermark, subscription or transcription time cap. Adobe After Effects is separate and paid. Paid plugin features are planned for the future. Check the <a href="/product.html">current pricing and compatibility facts</a> before downloading.</p>
-<p>If Windows blocks the EXE, contact <a href="mailto:business@captionsgen.com">support</a>. The Windows EXE is Authenticode-unsigned; the signed Adobe panel package does not resolve a Windows Smart App Control block. Development instructions for CEP debug mode are not public installation steps.</p>
+<p>If Windows blocks the EXE, contact <a href="mailto:business@captionsgen.com">support</a>. The Windows setup is signed by Kris Heeren Management since version 1.1.19. Development instructions for CEP debug mode are not public installation steps.</p>
 
 <h2 id="model">2. Choose a model and spoken language</h2>
 <p>Let missing model downloads complete. In <strong>Settings</strong>, choose <strong>Base</strong>, <strong>Small</strong> or <strong>Turbo</strong>. Turbo is the default quality choice; Base is the lightest built-in model. Processing time depends on your CPU, the model and audio length, so start with a short section you can check.</p>
@@ -81,7 +81,7 @@ AE_POSTS = {
 <h2 id="render">6. Render and inspect a short output file</h2>
 <p>Render a short part of the composition before committing to a long export. Adobe documents <strong>Composition &gt; Add to Render Queue</strong>, then choosing render/output settings, an output destination and <strong>Render</strong>. Check whether the render time span is the full composition or Work Area Only. See <a href="https://helpx.adobe.com/after-effects/desktop/render-and-export/basics-of-rendering-and-exporting/basics-rendering-exporting.html">Adobe's rendering and exporting guide</a>.</p>
 <p>Watch the actual file with sound. Check that the caption layers are visible, the text is readable over the footage, and important words do not sit under the destination platform's interface.</p>
-<p>The animation renders into the picture. For a subtitle file, use Export SRT in the Captions pane. It saves the text, line breaks and timing as a standard .srt file, timed from the start of the composition. The After Effects panel can't import an SRT, and it doesn't make native subtitle tracks or broadcast closed captions. If those are part of your delivery, prepare them separately. Premiere users can follow the <a href="import-srt-premiere-pro.html">native SRT workflow</a>.</p>
+<p>The animation renders into the picture. For a subtitle file, use Export SRT in the Captions pane. It saves the text, line breaks and timing as a standard .srt file, timed from the start of the composition. See <a href="srt-to-animated-captions-premiere-pro.html#after-effects">how to export an SRT from After Effects</a>. The After Effects panel can't import an SRT, and it doesn't make native subtitle tracks or broadcast closed captions. If those are part of your delivery, prepare them separately. Premiere users can follow the <a href="import-srt-premiere-pro.html">native SRT workflow</a>.</p>
 
 <h2 id="problems">If setup or the result looks wrong</h2>
 <p>A missing extension, an offline speech engine and an invisible generated layer need different fixes. Use the <a href="after-effects-captions-not-showing.html">After Effects captions troubleshooting guide</a> to identify which stage failed before reinstalling or generating again.</p>

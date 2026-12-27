@@ -10,8 +10,8 @@ SITE = "https://captionsgen.com"
 FREE = PRODUCT["download_url"]
 DATE = "2026-08-26"
 SITE_UPDATED = "2026-12-27"
-GUIDE_INDEX_UPDATED = "2026-11-25"
-PRODUCT_PAGE_UPDATED = "2026-11-25"
+GUIDE_INDEX_UPDATED = "2026-12-27"
+PRODUCT_PAGE_UPDATED = "2026-12-27"
 # Every guide includes the shared requirements box below. Its factual correction
 # is a content update even when the rest of an article has not changed.
 SHARED_REQUIREMENTS_UPDATED = "2026-11-09"
@@ -474,7 +474,7 @@ def guide_cards(app, slugs=None):
 
 GUIDE_GROUPS = [
     ("Create and import captions", "Transcribe speech, bring in an existing subtitle file, or install the animated caption panel.", [
-        "how-to-add-captions-in-premiere-pro", "auto-captions-premiere-pro", "how-to-add-subtitles-in-premiere-pro", "import-srt-premiere-pro", "free-caption-plugin-premiere-pro"]),
+        "how-to-add-captions-in-premiere-pro", "auto-captions-premiere-pro", "how-to-add-subtitles-in-premiere-pro", "import-srt-premiere-pro", "srt-to-animated-captions-premiere-pro", "free-caption-plugin-premiere-pro"]),
     ("Design and animate", "Choose readable fonts, reusable designs, word highlights and graphics workflows.", [
         "animated-captions-premiere-pro", "change-caption-font-premiere-pro", "premiere-pro-caption-presets", "premiere-pro-captions-to-graphics", "highlight-words-in-captions-premiere-pro", "word-by-word-captions-premiere-pro", "how-to-add-text-in-premiere-pro", "captions-for-tiktok-reels-shorts-premiere-pro", "best-fonts-for-captions", "hormozi-style-captions-premiere-pro", "mrbeast-style-captions-premiere-pro", "free-caption-templates-premiere-pro"]),
     ("Fix timing, preview and export", "Locate the stage that failed and check the delivered file.", [
@@ -516,6 +516,7 @@ idx = f"""<!doctype html>
 <li><a href="auto-captions-premiere-pro.html">Generate auto captions with Speech to Text</a></li>
 <li><a href="premiere-pro-captions-not-showing.html">Fix captions missing from the preview or export</a></li>
 <li><a href="animated-captions-premiere-pro.html">Choose an animated or word-by-word workflow</a></li>
+<li><a href="srt-to-animated-captions-premiere-pro.html">Turn an SRT into animated captions, or export one</a></li>
 <li><a href="free-caption-plugin-premiere-pro.html">Check the free plugin, compatibility and setup</a></li>
 </ul></div><h2 id="both-apps">Premiere Pro and After Effects</h2>{guide_cards('Premiere Pro and After Effects')}
 <h2 id="after-effects">After Effects</h2><p>Compare the <a href="/after-effects.html">free After Effects captions plugin, examples and requirements</a>, then choose the guide for your task.</p>{guide_cards('After Effects')}

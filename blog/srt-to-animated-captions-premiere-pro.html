@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="/analytics.css">
+<script defer src="/analytics.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/img/captions-gen-logo.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>SRT to Animated Captions in Premiere Pro: Import and Export</title>
+<meta name="description" content="Import an SRT file into Premiere Pro and turn it into animated captions, or export your animated captions as SRT. Free on Windows. SRT export in After Effects too.">
+<link rel="canonical" href="https://captionsgen.com/blog/srt-to-animated-captions-premiere-pro.html">
+<meta property="og:title" content="SRT to Animated Captions in Premiere Pro: Import and Export">
+<meta property="og:description" content="Import an SRT file into Premiere Pro and turn it into animated captions, or export your animated captions as SRT. Free on Windows. SRT export in After Effects too.">
+<meta property="og:url" content="https://captionsgen.com/blog/srt-to-animated-captions-premiere-pro.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://captionsgen.com/img/guides/srt-to-animated-captions.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Turn an SRT file into animated captions in Premiere Pro, or export one", "description": "Import an SRT file into Premiere Pro and turn it into animated captions, or export your animated captions as SRT. Free on Windows. SRT export in After Effects too.", "inLanguage": "en", "articleSection": "Premiere Pro", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Kris", "url": "https://github.com/Kriespy10"}, "publisher": {"@type": "Organization", "name": "Captions Gen", "url": "https://captionsgen.com", "logo": {"@type": "ImageObject", "url": "https://captionsgen.com/img/captions-gen-logo.svg"}}, "mainEntityOfPage": "https://captionsgen.com/blog/srt-to-animated-captions-premiere-pro.html", "image": "https://captionsgen.com/img/guides/srt-to-animated-captions.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://captionsgen.com/"}, {"@type": "ListItem", "position": 2, "name": "Caption guides", "item": "https://captionsgen.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Turn an SRT file into animated captions in Premiere Pro, or export one", "item": "https://captionsgen.com/blog/srt-to-animated-captions-premiere-pro.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a free Premiere Pro caption plugin with SRT import and export?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Captions Gen 1.1.22 and newer can import an SRT file and turn it into animated captions, and it can export its captions as an SRT file. It's free on Windows for Premiere Pro 25.6 or newer, with no watermark and no time limit."}}, {"@type": "Question", "name": "Can I convert an SRT to animated captions without transcribing again?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Import SRT uses the text and times that are already in the file. Nothing is transcribed."}}, {"@type": "Question", "name": "Can I export animated captions as an SRT file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you made or imported them with Captions Gen. Export SRT saves the text, line breaks and times. The animated look stays in your video, because an SRT file can't hold it."}}, {"@type": "Question", "name": "Can I export an SRT from After Effects?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the Captions Gen panel for After Effects, open the Captions pane, click ⋯ and choose Export SRT. The times start at the beginning of the composition."}}, {"@type": "Question", "name": "Can I import an SRT into After Effects with Captions Gen?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. Import SRT works in the Premiere Pro panel. In After Effects, Captions Gen makes the captions from your audio and can then export them as SRT."}}, {"@type": "Question", "name": "Are the word highlights exact on an imported SRT?", "acceptedAnswer": {"@type": "Answer", "text": "No, they're estimated. An SRT has a start and end time for each subtitle, not for each word, so the highlight is spread over the subtitle. For highlights that follow the voice, use Generate Captions on the audio instead."}}, {"@type": "Question", "name": "Does Captions Gen translate subtitles?", "acceptedAnswer": {"@type": "Answer", "text": "No. But if you have a translated SRT, you can import it and turn it into animated captions in that language."}}]}]</script>
+<style>
+  :root { --bg:#070708; --card:#151517; --hair:rgba(255,255,255,.07); --hair2:rgba(255,255,255,.14);
+    --text:#f4f4f5; --muted:#8e8e93; --muted2:#b5b5ba; --blue:#0a84ff; --blue2:#3395ff; --yellow:#ffeb3b;
+    --green:#30d158; --amber:#ff9f0a; --red:#ff6b6b; --cyan:#64d2ff; --card2:#1b1b1e; --pick:#0d1a2b;
+    --body:"Instrument Sans",-apple-system,"Segoe UI",system-ui,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:var(--body); background:var(--bg); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  .col { max-width:720px; margin:0 auto; padding:0 20px; }
+  nav { position:sticky; top:0; z-index:20; backdrop-filter:saturate(160%) blur(18px); -webkit-backdrop-filter:saturate(160%) blur(18px); background:rgba(7,7,8,.66); border-bottom:1px solid var(--hair); }
+  nav .wrap { display:flex; align-items:center; justify-content:space-between; height:54px; }
+  nav a { text-decoration:none; }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--text); font-weight:600; font-size:15px; letter-spacing:-.01em; }
+  .brand svg { width:26px; height:26px; display:block; }
+  nav .links { display:flex; gap:24px; font-size:13.5px; align-items:center; }
+  nav .links a { color:var(--muted2); }
+  nav .links a:hover { color:var(--text); }
+  nav .links a.on { color:var(--text); }
+  nav .links a.buy { color:#fff; background:var(--blue); padding:7px 15px; border-radius:999px; font-weight:600; }
+  nav .links a.buy:hover { background:var(--blue2); }
+  @media (max-width:800px) { nav .links a:not(.buy):not(.on) { display:none; } }
+  .idx h1 { margin-bottom:6px; } .idx .sub { color:var(--muted); margin-bottom:26px; }
+  .post { display:block; background:var(--card); border:1px solid var(--hair); border-radius:14px; padding:18px 20px; margin-bottom:12px; text-decoration:none; }
+  .post:hover { border-color:var(--hair2); }
+  .post .pt { color:var(--text); font-weight:700; font-size:18px; margin-bottom:4px; }
+  .post .pd { color:var(--muted2); font-size:14px; }
+  article { padding:40px 0 20px; }
+  h1 { font-size:34px; line-height:1.2; letter-spacing:-.02em; margin:0 0 10px; }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:28px; }
+  .app-guide { padding:12px 16px; margin:0 0 24px; border:1px solid var(--hair2); border-radius:10px; font-size:14px; }
+  .breadcrumbs { font-size:13px; color:var(--muted); margin:0 0 16px; }
+  .breadcrumbs a { color:var(--muted2); }
+  .sources { font-size:13px; margin-top:28px; }
+  .caption-example { margin:24px 0; }
+  .caption-example img { display:block; width:100%; height:auto; border-radius:12px; }
+  .caption-example figcaption { color:var(--muted); font-size:13px; margin-top:8px; }
+  .quick-answer { margin-top:20px; }
+  .quick-answer ul { margin-bottom:0; }
+  h2 { font-size:22px; margin:36px 0 10px; letter-spacing:-.01em; }
+  h2[id] { scroll-margin-top:78px; }
+  h3 { font-size:17px; margin:24px 0 8px; }
+  p, li { color:var(--muted2); font-size:16px; }
+  li { margin-bottom:6px; }
+  strong { color:var(--text); }
+  a { color:var(--blue); }
+  a:hover { color:var(--blue2); }
+  ol li::marker { color:var(--yellow); font-weight:700; }
+  .box { background:var(--card); border:1px solid var(--hair); border-radius:14px; padding:18px 20px; margin:32px 0; }
+  .box p { margin:6px 0; }
+  .box .t { color:var(--text); font-weight:700; }
+  kbd { background:var(--card); border:1px solid var(--hair2); border-radius:5px; padding:1px 6px; font-size:13px; color:var(--text); }
+  footer { border-top:1px solid var(--hair); margin-top:48px; padding:24px 0 48px; color:var(--muted); font-size:13px; }
+  footer a { color:var(--muted); }
+  .cta-line { background:rgba(10,132,255,.08); border-left:3px solid var(--blue); padding:10px 14px; border-radius:0 10px 10px 0; margin:18px 0 6px; font-size:15px; }
+  .btn { display:inline-block; background:var(--yellow); color:#111; font-weight:700; text-decoration:none; padding:11px 18px; border-radius:10px; margin:10px 10px 0 0; }
+  .btn:hover { color:#111; background:#fff176; }
+  .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--hair2); }
+  .btn.ghost:hover { color:var(--text); background:rgba(255,255,255,.06); }
+  .ptable-wrap { position:relative; left:50%; transform:translateX(-50%); width:min(1100px, calc(100vw - 40px)); margin:18px 0 6px; border:1px solid var(--hair2); border-radius:16px; overflow-x:auto; background:var(--card); -webkit-overflow-scrolling:touch; }
+  .ptable { width:100%; min-width:1040px; border-collapse:separate; border-spacing:0; font-size:14px; font-variant-numeric:tabular-nums; }
+  .ptable th { background:var(--card2); color:var(--muted); font-size:11.5px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; text-align:left; padding:12px 11px; border-bottom:1px solid var(--hair2); white-space:nowrap; }
+  .ptable td { padding:14px 11px; border-bottom:1px solid var(--hair); color:var(--muted2); vertical-align:middle; line-height:1.4; }
+  .ptable tr:last-child td { border-bottom:0; }
+  .ptable tbody tr:hover td { background:var(--card2); }
+  .ptable td:first-child, .ptable th:first-child { position:sticky; left:0; z-index:1; background:var(--card); border-right:1px solid var(--hair); }
+  .ptable th:first-child { background:var(--card2); }
+  .ptable tbody tr:hover td:first-child { background:var(--card2); }
+  .ptable .tool { color:var(--text); font-weight:700; font-size:15px; white-space:nowrap; }
+  .ptable .sub { color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .ptable .price { color:var(--text); font-weight:600; white-space:nowrap; }
+  .ptable td:nth-child(2) .sub { white-space:nowrap; }
+  .ptable tr.pick td, .ptable tr.pick:hover td { background:var(--pick); }
+  .ptable tr.pick td:first-child { box-shadow:inset 3px 0 0 var(--yellow); }
+  .ptable .tag { display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; border:1px solid var(--yellow); color:var(--yellow); font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; vertical-align:2px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; font-size:12.5px; font-weight:600; white-space:nowrap; border:1px solid currentColor; }
+  .pill::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+  .pill.ok { color:var(--green); } .pill.sub { color:var(--amber); } .pill.mix { color:var(--cyan); } .pill.neutral { color:var(--muted2); }
+  .mark { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+  .mark i { font-style:normal; display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; font-size:12px; font-weight:800; border:1px solid currentColor; }
+  .mark.yes { color:var(--green); } .mark.no { color:var(--red); } .mark.na { color:var(--muted); }
+  .yr { min-width:150px; }
+  .yr .amt { color:var(--text); font-weight:600; white-space:nowrap; }
+  .yr .bar { position:relative; height:6px; margin-top:7px; border-radius:3px; background:var(--hair); overflow:hidden; }
+  .yr .bar span { position:absolute; left:0; top:0; bottom:0; border-radius:3px; background:var(--amber); }
+  .yr .bar span.lo { background:var(--green); }
+  .yr .bar span.range { opacity:.35; }
+  @media (max-width:600px) {
+    .ptable-wrap { left:0; transform:none; width:auto; }
+    .ptable .tool + .sub { display:none; }
+    .ptable td:first-child { max-width:132px; }
+    .ptable .tool { white-space:normal; font-size:14px; }
+    .ptable .tag { display:block; width:max-content; margin:5px 0 0; }
+  }
+  .ver { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.06em; color:var(--blue); background:rgba(10,132,255,.14); border-radius:6px; padding:2px 8px; margin-right:8px; vertical-align:1px; }
+  .post .pm { color:var(--muted); font-size:13px; margin-bottom:6px; }
+  .tldr { background:var(--card); border:1px solid var(--hair); border-left:3px solid var(--yellow); border-radius:0 14px 14px 0; padding:14px 20px 6px; margin:22px 0 26px; }
+  .tldr .t, .toc .t { color:var(--text); font-weight:700; margin:0 0 6px; font-size:15px; }
+  .tldr ul { margin:0; padding-left:20px; }
+  .toc { border:1px solid var(--hair); border-radius:14px; padding:14px 20px; margin:0 0 30px; }
+  .toc ol { margin:0; padding-left:22px; columns:2; column-gap:28px; }
+  .toc li { font-size:14.5px; margin-bottom:4px; break-inside:avoid; }
+  .toc a { color:var(--muted2); text-decoration:none; }
+  .toc a:hover { color:var(--text); }
+  @media (max-width:600px) { .toc ol { columns:1; } }
+  article .col { position:relative; }
+  .toc-rail { display:none; }
+  @media (min-width:1040px) {
+    article .col.has-toc { margin-left:max(0px, calc(50% - 480px)); }
+    .has-toc .ptable-wrap { left:0; transform:none; width:auto; }
+    .has-toc .ptable { min-width:0; }
+    .toc-inline { display:none; }
+    .toc-rail { display:block; position:absolute; top:0; bottom:0; left:calc(100% + 28px); width:212px; }
+    .toc-side { position:sticky; top:84px; margin:0; border:0; border-left:1px solid var(--hair2); border-radius:0; padding:2px 0 2px 18px; }
+    .toc-side ol { columns:1; list-style:none; padding:0; }
+    .toc-side li { font-size:14px; line-height:1.45; margin-bottom:9px; }
+    .toc-side a.on { color:var(--text); }
+    .toc-side a.on::before { content:""; position:absolute; left:-1px; width:2px; height:1.4em; background:var(--yellow); }
+  }
+  .tip, .note { border-radius:0 12px 12px 0; padding:10px 16px; margin:18px 0; font-size:15px; color:var(--muted2); }
+  .tip { background:rgba(48,209,88,.07); border-left:3px solid var(--green); }
+  .note { background:rgba(255,159,10,.07); border-left:3px solid var(--amber); }
+  .tip b, .note b { color:var(--text); }
+  .spec { width:100%; border-collapse:collapse; margin:14px 0 8px; font-size:15px; border:1px solid var(--hair); border-radius:12px; overflow:hidden; }
+  .spec th, .spec td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--hair); vertical-align:top; }
+  .spec th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; background:var(--card2); }
+  .spec td { color:var(--muted2); }
+  .spec td:first-child { color:var(--text); font-weight:600; white-space:nowrap; }
+  .spec tr:last-child td { border-bottom:0; }
+  .swatch { display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:6px; border:1px solid rgba(255,255,255,.35); }
+  .ptable-legend { display:flex; flex-wrap:wrap; gap:6px 18px; color:var(--muted); font-size:12.5px; margin:10px 2px 0; }
+
+  .caption-example { margin:30px 0; }
+  .caption-example img { border:1px solid var(--hair2); background:#101013; }
+  .caption-example figcaption { line-height:1.5; color:var(--muted2); padding:0 2px; }
+  .caption-example figcaption a { white-space:nowrap; }
+  .ptable-wrap { left:0; transform:none; width:100%; }
+  .ptable { min-width:620px; }
+  .ptable:has(th:nth-child(6)) { min-width:1000px; }
+  .ptable th { white-space:normal; }
+  .ptable td:first-child { width:27%; }
+  .spec { table-layout:fixed; }
+  .spec th, .spec td { overflow-wrap:anywhere; }
+  .spec td:first-child { white-space:normal; }
+  article ol > li { padding-left:4px; margin-bottom:12px; }
+  article .tip, article .note { line-height:1.6; }
+  article a:focus-visible { outline:2px solid var(--yellow); outline-offset:4px; border-radius:2px; }
+  .toc-side { max-height:calc(100vh - 108px); overflow-y:auto; scrollbar-width:thin; }
+  .skip-link { position:absolute; z-index:40; top:8px; left:16px; transform:translateY(-180%); padding:8px 14px; background:var(--yellow); color:#111; border-radius:8px; }
+  .skip-link:focus { transform:none; }
+  #guide-content { scroll-margin-top:70px; }
+  @media (max-width:600px) {
+    h1 { font-size:30px; }
+    .spec th, .spec td { padding:10px 9px; font-size:14px; }
+    .caption-example { margin:24px 0; }
+  }
+
+  body.guide { --bg:#ffffff; --card:#f6f6f8; --card2:#eeeef1; --hair:rgba(0,0,0,.08); --hair2:rgba(0,0,0,.14);
+    --text:#111114; --ink:#2b2b31; --muted:#6e6e76; --muted2:#45454c; --blue:#0a66d8; --blue2:#0050b3;
+    --green:#16924a; --amber:#b86e00; --pick:#fff8d6; background:#fff; color:var(--text); }
+  body.guide nav { background:rgba(255,255,255,.86); border-bottom-color:var(--hair); }
+  body.guide nav .links a { color:var(--muted2); }
+  body.guide nav .links a.on, body.guide nav .links a:hover { color:var(--text); }
+  body.guide nav .links a.buy { color:#fff; }
+  body.guide .brand svg rect:first-child { fill:#111; }
+  body.guide ol li::marker { color:var(--text); }
+  body.guide .caption-example img { border-color:var(--hair2); background:#f2f2f4; }
+  body.guide .tip { background:#eefaf1; } body.guide .note { background:#fff6e8; }
+  body.guide .btn { background:var(--blue); color:#fff; font-size:17px; padding:13px 22px; }
+  body.guide .btn:hover { background:var(--blue2); color:#fff; }
+  body.guide .box { background:var(--card); border-color:var(--hair); }
+  body.guide .skip-link { background:var(--blue); color:#fff; }
+  body.guide footer { border-top-color:var(--hair); }
+  body.guide .toc-side a.on::before { background:var(--text); }
+  body.guide .swatch { border-color:rgba(0,0,0,.3); }
+  body.guide .ptable .tag { color:#7a5d00; border-color:#d9b400; background:#fff3b0; }
+  .closing { padding:26px 26px 18px; margin-top:56px; }
+  .closing .t { font-size:24px; letter-spacing:-.015em; margin:0 0 6px; }
+  .closing .lead { color:var(--ink); font-size:17px; margin:0 0 16px; }
+  .closing .btn { margin:0 0 18px; }
+  .closing .small { font-size:13px !important; line-height:1.55 !important; color:var(--muted) !important; margin:0 0 8px; }
+  article p, article li { color:var(--ink); font-size:17px; line-height:1.72; }
+  article .col { max-width:680px; }
+  article p, article li { max-width:65ch; }
+  article h1 { font-size:40px; line-height:1.12; letter-spacing:-.025em; margin-bottom:12px; }
+  article .breadcrumbs { font-size:12.5px; margin-bottom:14px; }
+  article .breadcrumbs a { color:var(--muted); }
+  article .meta { margin-bottom:18px; }
+  article .app-guide { border:0; padding:0; margin:0 0 22px; font-size:13.5px; color:var(--muted); }
+  article .app-guide strong { color:var(--muted2); }
+  article h2 { font-size:27px; line-height:1.25; margin:56px 0 14px; padding-top:28px; border-top:1px solid var(--hair); }
+  article h3 { font-size:19px; margin:30px 0 8px; }
+  article ul, article ol { padding-left:22px; }
+  article ul li::marker { color:var(--muted); }
+  .lede { font-size:19px !important; line-height:1.6 !important; color:var(--text) !important; }
+  .quick { background:#fffbe3; border:1px solid #f1df70; border-radius:18px; padding:20px 22px 10px; margin:6px 0 30px; }
+  .quick .t { display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#111; background:var(--yellow); border-radius:6px; padding:3px 8px; margin:0 0 12px; }
+  .quick .a { color:var(--text) !important; font-size:19px !important; line-height:1.55 !important; font-weight:600; margin:0 0 12px; }
+  .quick ul { margin:0 0 8px; padding-left:20px; }
+  .quick li { font-size:16px; margin-bottom:8px; }
+  .stats { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:24px 0 30px; }
+  .stat { background:var(--card); border:1px solid var(--hair2); border-radius:16px; padding:16px 16px 14px; }
+  .stat b { display:block; font-size:32px; line-height:1.1; letter-spacing:-.02em; color:var(--text); font-variant-numeric:tabular-nums; }
+  .stat b em { font-style:normal; color:var(--green); }
+  .stat span { display:block; color:var(--muted2); font-size:14px; line-height:1.4; margin-top:6px; }
+  .steps { list-style:none; counter-reset:step; padding:0 !important; margin:22px 0 28px; }
+  .steps > li { counter-increment:step; position:relative; background:var(--card); border:1px solid var(--hair); border-radius:14px; padding:14px 16px 14px 58px; margin-bottom:10px !important; }
+  .steps > li::before { content:counter(step); position:absolute; left:16px; top:14px; width:28px; height:28px; border-radius:50%; background:var(--text); color:#fff; font-weight:800; font-size:14px; display:grid; place-items:center; }
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:20px 0 26px; border:1px solid var(--hair2); border-radius:14px; background:var(--card); }
+  .table-wrap table { width:100%; border-collapse:collapse; font-size:15.5px; font-variant-numeric:tabular-nums; }
+  .table-wrap caption { caption-side:top; text-align:left; padding:14px 16px 4px; color:var(--text); font-weight:700; font-size:15px; }
+  .table-wrap th, .table-wrap td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--hair); vertical-align:top; line-height:1.45; }
+  .table-wrap thead th { color:var(--muted); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; background:var(--card2); }
+  .table-wrap tbody th { color:var(--text); font-weight:600; }
+  .table-wrap td { color:var(--ink); }
+  .table-wrap tr:last-child th, .table-wrap tr:last-child td { border-bottom:0; }
+  .table-wrap td.good { color:var(--green); font-weight:700; }
+  .more { border:1px solid var(--hair2); border-radius:14px; margin:22px 0; background:var(--card); }
+  .more > summary { cursor:pointer; padding:14px 18px; font-weight:700; color:var(--text); list-style:none; }
+  .more > summary::-webkit-details-marker { display:none; }
+  .more > summary::after { content:"+"; float:right; color:var(--muted); font-weight:800; }
+  .more[open] > summary::after { content:"2"; }
+  .more > div { padding:0 18px 8px; }
+  .more p, .more li { font-size:15.5px; }
+  details.toc-inline { padding:0; }
+  details.toc-inline > summary { cursor:pointer; padding:14px 20px; font-weight:700; color:var(--text); list-style:none; font-size:15px; }
+  details.toc-inline > summary::-webkit-details-marker { display:none; }
+  details.toc-inline > summary::after { content:"+"; float:right; color:var(--muted); font-weight:800; }
+  details.toc-inline[open] > summary::after { content:"2"; }
+  details.toc-inline ol { padding:0 20px 14px 42px; }
+  .faq .qa { background:var(--card); border:1px solid var(--hair); border-radius:14px; padding:4px 18px 6px; margin-bottom:10px; }
+  .faq .qa h3 { margin:14px 0 4px; font-size:17px; }
+  .faq .qa p { margin:0 0 10px; font-size:16px; }
+  article .caption-example figcaption { font-size:14px; }
+  @media (max-width:600px) {
+    article h1 { font-size:31px; }
+    article h2 { font-size:23px; margin-top:44px; padding-top:22px; }
+    article p, article li { font-size:17px; }
+    .stats { grid-template-columns:1fr; gap:8px; }
+    .stat { display:flex; align-items:baseline; gap:14px; padding:12px 14px; }
+    .stat b { font-size:26px; min-width:78px; }
+    article .breadcrumbs .here { display:none; }
+    article .app-guide { font-size:13px; }
+    .stat span { margin-top:0; }
+    .quick { padding:16px 16px 6px; }
+    .quick .a { font-size:18px !important; }
+    .table-wrap th, .table-wrap td { padding:10px 12px; font-size:15px; }
+  }
+</style>
+</head>
+<body class="guide">
+<a class="skip-link" href="#guide-content">Skip to guide</a>
+<nav><div class="wrap">
+  <a class="brand" href="https://captionsgen.com/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#000"/><rect x="11" y="27" width="13" height="10" rx="3" fill="#fff"/><rect x="27" y="25" width="14" height="14" rx="4" fill="#ffeb3b"/><rect x="44" y="27" width="9" height="10" rx="3" fill="#fff"/></svg>Captions Gen</a>
+  <div class="links">
+    <a href="https://captionsgen.com/#styles">Styles</a>
+    <a href="https://captionsgen.com/#custom">Build your own</a>
+    <a href="https://captionsgen.com/#how">How it works</a>
+    <a href="https://captionsgen.com/#install">Install</a>
+    <a href="https://captionsgen.com/#faq">FAQ</a>
+    <a class="on" href="https://captionsgen.com/blog/">Guides</a>
+    <a href="https://captionsgen.com/news/">News</a>
+    <a class="buy" href="https://captionsgen.com/#buy">Get it free</a>
+  </div>
+</div></nav>
+<main id="guide-content" tabindex="-1"><article><div class="col has-toc">
+<div class="toc-rail"><aside class="toc toc-side" aria-label="On this page"><p class="t">On this page</p><ol><li><a href="#which">Which way do you need?</a></li><li><a href="#import">How to turn an SRT into animated captions</a></li><li><a href="#highlights">How word highlights work on an imported SRT</a></li><li><a href="#export">How to export animated captions as an SRT</a></li><li><a href="#after-effects">How to export an SRT from After Effects</a></li><li><a href="#youtube">Upload the SRT to YouTube</a></li><li><a href="#problems">Fix common SRT problems</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></aside></div>
+<script>(function(){function f(){var l=[].slice.call(document.querySelectorAll('.toc-side a')),i=0;
+l.forEach(function(a,k){var e=document.getElementById(a.hash.slice(1));if(e&&e.getBoundingClientRect().top<140)i=k});
+l.forEach(function(a,k){a.classList.toggle('on',k===i)})}
+addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',f)})();</script>
+<p class="breadcrumbs"><a href="https://captionsgen.com/">Home</a> / <a href="https://captionsgen.com/blog/">Caption guides</a><span class="here"> / Turn an SRT file into animated captions in Premiere Pro, or export one</span></p>
+<h1>Turn an SRT file into animated captions in Premiere Pro, or export one</h1>
+<div class="meta">Published <time datetime="2026-12-27">27 December 2026</time> · by <a href="https://github.com/Kriespy10">Kris</a>, maker of Captions Gen</div>
+<p class="app-guide"><strong>Premiere Pro guide.</strong> Using After Effects? <a href="how-to-add-captions-in-after-effects.html">Install its panel and create your first captions</a>.</p>
+<div class="quick"><p class="t">Quick answer</p><p class="a">To turn an SRT file into animated captions in Premiere Pro, open the free <a href="/product.html">Captions Gen</a> panel, click <strong>⋯</strong> next to Generate Captions and choose <strong>Import SRT</strong>. Check the text, pick a style and click <strong>Add to timeline</strong>.</p><ul><li>To export your captions as an SRT file, open the <strong>Captions</strong> tab, click <strong>⋯</strong> and choose <strong>Export SRT</strong>.</li><li>Export works in Premiere Pro and After Effects. Import works in Premiere Pro.</li><li>You need Captions Gen 1.1.22 or newer, on Windows.</li></ul></div><p class="lede">An SRT file is plain text: the words, and when each line starts and ends. It has no font, no color and no animation. That's why an imported SRT looks so plain, and why animated captions usually leave you without a subtitle file.</p>
+<p>I make Captions Gen, and version 1.1.22 fixes both. You can bring an SRT in and animate it, or make animated captions and take an SRT out.</p>
+<figure class="caption-example"><img src="/img/guides/srt-to-animated-captions.png" width="1280" height="720" loading="lazy" alt="An SRT file with numbered lines, times and plain text on the left. On the right, the same words as animated captions in two styles: a yellow word highlight and a purple pill highlight."><figcaption>The SRT brings the words and times. The style comes from Captions Gen.</figcaption></figure>
+
+<details class="toc toc-inline" aria-label="On this page"><summary>On this page</summary><ol><li><a href="#which">Which way do you need?</a></li><li><a href="#import">How to turn an SRT into animated captions</a></li><li><a href="#highlights">How word highlights work on an imported SRT</a></li><li><a href="#export">How to export animated captions as an SRT</a></li><li><a href="#after-effects">How to export an SRT from After Effects</a></li><li><a href="#youtube">Upload the SRT to YouTube</a></li><li><a href="#problems">Fix common SRT problems</a></li><li><a href="#questions-people-ask">Questions people ask</a></li></ol></details>
+<h2 id="which">Which way do you need?</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">You have</th><th scope="col">You want</th><th scope="col">Use</th></tr></thead>
+<tbody>
+<tr><th scope="row">An SRT file</th><td>Animated captions</td><td>Import SRT in Captions Gen (Premiere Pro)</td></tr>
+<tr><th scope="row">An SRT file</th><td>Normal subtitles</td><td>Premiere's own <a href="import-srt-premiere-pro.html">File &gt; Import</a></td></tr>
+<tr><th scope="row">A video with speech</th><td>Animated captions and an SRT</td><td>Generate Captions, then Export SRT</td></tr>
+<tr><th scope="row">A Premiere caption track</th><td>An SRT file</td><td>Premiere's <a href="import-srt-premiere-pro.html#export-srt">Create Sidecar File</a></td></tr>
+<tr><th scope="row">A broadcast job</th><td>Closed captions (608/708)</td><td>Premiere's <a href="closed-captions-premiere-pro.html">closed captions</a></td></tr>
+</tbody></table></div>
+
+<h2 id="import">How to turn an SRT into animated captions</h2>
+<p>This is handy when a translator, a client or another caption tool already gave you the subtitles.</p>
+<ol class="steps"><li>Open your sequence in Premiere Pro, and the Captions Gen panel.</li><li>Click <strong>⋯</strong> next to <strong>Generate Captions</strong> and choose <strong>Import SRT</strong>. You'll also find it in the ⋯ menu of the Captions tab. Pick your <code>.srt</code> file.</li><li>The subtitles appear in the <strong>Captions</strong> tab. Nothing is on your timeline yet. Fix words, split or merge lines, or change their times.</li><li>Pick a style on the <strong>Presets</strong> tab. There are 18, and you can change the font, colors and animation.</li><li>Click <strong>Add to timeline</strong>. Captions Gen draws the subtitles as animated captions, at the times in the file.</li></ol>
+<p>Is a subtitle too long for the style? It's split into shorter captions when you add it. If there are already captions at the same time, Captions Gen asks before it replaces them. Changed your mind? <strong>Discard</strong> drops the import.</p>
+<p class="tip"><b>Tip:</b> Import the SRT after your cut is final. If you move clips later, <strong>Fix timing</strong> can follow the edit for captions made from your audio, but not for imported ones.</p>
+
+<h2 id="highlights">How word highlights work on an imported SRT</h2>
+<p>An SRT says when a whole line starts and ends. It doesn't say when each word is spoken. So Captions Gen spreads the highlight over the line. That looks fine on short lines, but it's an estimate.</p>
+<p>Want the highlight to follow the voice? Select the clip and use <strong>Generate Captions</strong> instead. It listens to the audio on your own computer and finds the time of each word. See <a href="highlight-words-in-captions-premiere-pro.html">how to highlight words in captions</a>.</p>
+
+<h2 id="export">How to export animated captions as an SRT</h2>
+<p>Captions that are turned into Premiere graphics <a href="premiere-pro-captions-to-graphics.html">can't be exported as a subtitle file</a>. Captions Gen keeps its own list of your captions, so it can still write the SRT.</p>
+<ol class="steps"><li>Make your captions with <strong>Generate Captions</strong>, and fix any wrong words in the <strong>Captions</strong> tab.</li><li>In the Captions tab, click <strong>⋯</strong> and choose <strong>Export SRT</strong>.</li><li>Choose where to save the file. You get a normal <code>.srt</code> with your corrections, line breaks and times.</li></ol><figure class="caption-example"><img src="/img/guides/srt-import-export-captions-gen.png" width="1280" height="590" loading="lazy" alt="Two routes. Import in Premiere Pro: an SRT file goes to the Captions tab, then to the timeline as animated captions. Export in Premiere Pro and After Effects: audio becomes captions, you fix them in the Captions tab, then save an SRT file."><figcaption>Both ways go through the Captions tab, so you fix a word once.</figcaption></figure>
+<p>The times start at the beginning of your sequence, so export the whole sequence as your video. If you only export a part between In and Out points, the SRT won't line up with it.</p>
+
+<h2 id="after-effects">How to export an SRT from After Effects</h2>
+<p>The After Effects panel can export too. Generate your captions, open the <strong>Captions</strong> pane, click <strong>⋯</strong> and choose <strong>Export SRT</strong>. Times start at the beginning of the composition.</p>
+<p>Import SRT isn't in the After Effects panel yet. There you make captions from the audio. New to it? Start with <a href="how-to-add-captions-in-after-effects.html">how to add captions in After Effects</a>.</p>
+
+<h2 id="youtube">Upload the SRT to YouTube</h2>
+<p>Viewers can then turn subtitles on and off. If your video already has animated captions in the picture, both show at once. So use the SRT with a version of the video without captions.</p>
+<ol class="steps"><li>Open YouTube Studio and click <strong>Subtitles</strong> in the left menu. Pick your video.</li><li>Click <strong>Add language</strong> and choose the language. Under Subtitles, click <strong>Add</strong>.</li><li>Click <strong>Upload file</strong>, choose <strong>With timing</strong> and click <strong>Continue</strong>.</li><li>Pick your <code>.srt</code> file and click <strong>Save</strong>. Play the video and check a few lines.</li></ol>
+
+<h2 id="problems">Fix common SRT problems</h2>
+<ul>
+<li><strong>Everything starts an hour late.</strong> Some files start at 01:00:00. Captions Gen can move those back to the start of your sequence.</li>
+<li><strong>The timing gets worse over time.</strong> The SRT was made for another version of the video. Ask for a new one, or <a href="fix-caption-timing-premiere-pro.html">fix the timing</a> per part.</li>
+<li><strong>Strange characters instead of é or ü.</strong> Open the file in a text editor and save it as UTF-8. Then import it again.</li>
+<li><strong>Boxes instead of letters.</strong> The font doesn't have those letters. Pick a font that supports the language.</li>
+<li><strong>No Import SRT in the menu.</strong> Open <strong>Settings &gt; Check for updates</strong>. You need version 1.1.22 or newer.</li>
+</ul>
+<details class="more"><summary>Exact details: versions, formats and limits</summary><div><ul><li>Import SRT: Premiere Pro panel, Captions Gen 1.1.22 or newer, Premiere Pro 25.6 or newer, 64-bit Windows 10 or 11.</li><li>Export SRT: Premiere Pro and After Effects panels. After Effects has been tested with After Effects 2026 on Windows 11.</li><li>The exported file holds text, line breaks, and start and end times. It holds no fonts, colors, highlights or animation.</li><li>Captions Gen doesn't convert Premiere's native caption tracks, translate text, or write CEA-608/708 closed captions.</li><li>There is no Mac version in this public release.</li></ul></div></details>
+<p><a href="https://api.captionsgen.com/api/download/windows">Download Captions Gen free for Windows</a>. You don't need an email address or a card. Already have it? Use <strong>Settings &gt; Check for updates</strong> in the panel.</p>
+<p class="sources">Checked 27 December 2026: <a href="/news/captions-gen-1-1-22.html">Captions Gen 1.1.22 release notes</a> and YouTube's <a href="https://support.google.com/youtube/answer/2734796?hl=en">subtitle upload steps</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+<div class="faq"><div class="qa"><h3>Is there a free Premiere Pro caption plugin with SRT import and export?</h3>
+<p>Yes. Captions Gen 1.1.22 and newer can import an SRT file and turn it into animated captions, and it can export its captions as an SRT file. It's free on Windows for Premiere Pro 25.6 or newer, with no watermark and no time limit.</p></div>
+<div class="qa"><h3>Can I convert an SRT to animated captions without transcribing again?</h3>
+<p>Yes. Import SRT uses the text and times that are already in the file. Nothing is transcribed.</p></div>
+<div class="qa"><h3>Can I export animated captions as an SRT file?</h3>
+<p>Yes, if you made or imported them with Captions Gen. Export SRT saves the text, line breaks and times. The animated look stays in your video, because an SRT file can't hold it.</p></div>
+<div class="qa"><h3>Can I export an SRT from After Effects?</h3>
+<p>Yes. In the Captions Gen panel for After Effects, open the Captions pane, click ⋯ and choose Export SRT. The times start at the beginning of the composition.</p></div>
+<div class="qa"><h3>Can I import an SRT into After Effects with Captions Gen?</h3>
+<p>Not yet. Import SRT works in the Premiere Pro panel. In After Effects, Captions Gen makes the captions from your audio and can then export them as SRT.</p></div>
+<div class="qa"><h3>Are the word highlights exact on an imported SRT?</h3>
+<p>No, they're estimated. An SRT has a start and end time for each subtitle, not for each word, so the highlight is spread over the subtitle. For highlights that follow the voice, use Generate Captions on the audio instead.</p></div>
+<div class="qa"><h3>Does Captions Gen translate subtitles?</h3>
+<p>No. But if you have a translated SRT, you can import it and turn it into animated captions in that language.</p></div></div>
+
+<div class="box closing">
+<p class="t">Try it on your own video</p>
+<p class="lead">Word-by-word animated captions inside Premiere Pro and After Effects. Free for Windows.</p>
+<a class="btn" href="https://api.captionsgen.com/api/download/windows">Download Captions Gen free</a>
+<p class="small">Captions Gen is a free animated captions plugin for Adobe Premiere Pro and After Effects on Windows. It transcribes audio locally on the CPU with Faster Whisper, then places animated captions on the Premiere timeline or native caption layers in After Effects. It exports captions as SRT files from both apps and turns SRT files into animated captions in Premiere Pro. Free, with no watermark, no time limit and no subscription. Paid features are planned for the future. Adobe Premiere Pro and After Effects are separate paid applications.</p>
+<p class="small">Current release: <a href="https://captionsgen.com/news/captions-gen-1-1-22.html">1.1.22</a>. Check <a href="https://captionsgen.com/product.html">supported Adobe versions, installation requirements and limitations</a>. Captions Gen can export your captions as an SRT file. Use Premiere Pro's native caption tracks when you need embedded subtitles or broadcast closed captions.</p>
+</div>
+
+<div class="box"><p class="t">Related guides</p><ul><li><a href="import-srt-premiere-pro.html">Import and export SRT files in Premiere Pro</a></li>
+<li><a href="free-caption-plugin-premiere-pro.html">Free caption plugins for Premiere Pro</a></li>
+<li><a href="animated-captions-premiere-pro.html">How to make animated captions in Premiere Pro: 3 ways</a></li>
+<li><a href="how-to-add-captions-in-after-effects.html">How to add animated captions in After Effects</a></li></ul></div>
+</div></article></main>
+<footer><div class="col">© 2026 Captions Gen · <a href="https://captionsgen.com/">Home</a> · <a href="https://captionsgen.com/product.html">Product facts &amp; compatibility</a> · <a href="https://captionsgen.com/#faq">FAQ</a> · <a href="https://captionsgen.com/blog/">Guides</a> · <a href="https://captionsgen.com/news/">News</a> · <a href="/privacy.html">Website privacy</a> · <button class="analytics-preferences" type="button" data-analytics-preferences>Analytics preferences</button></div></footer>
+</body>
+</html>

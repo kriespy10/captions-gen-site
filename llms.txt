@@ -1,6 +1,6 @@
 # Captions Gen
 
-> Captions Gen is a free animated captions plugin for Adobe Premiere Pro and After Effects on Windows. It transcribes audio locally on the CPU with Faster Whisper, then places editable Motion Graphics clips in Premiere or native caption layers in After Effects.
+> Captions Gen is a free animated captions plugin for Adobe Premiere Pro and After Effects on Windows. It transcribes audio locally on the CPU with Faster Whisper, then places animated captions on the Premiere timeline or native caption layers in After Effects. It exports captions as SRT files from both apps and turns SRT files into animated captions in Premiere Pro.
 
 Official website: https://captionsgen.com/. Product facts checked 2026-12-27.
 
@@ -11,8 +11,8 @@ Official website: https://captionsgen.com/. Product facts checked 2026-12-27.
 - Processing: Audio and video are not uploaded for transcription. The engine downloads missing speech models and caches them for later use. Model downloads, update checks and legacy license checks use the internet.
 - Hardware: Meet Adobe's processor, RAM and GPU requirements for the Adobe application you use, with memory available for the speech model. Transcription uses the CPU, without GPU acceleration; a dedicated GPU is not required for transcription itself.
 - Storage: Allow at least 3 GB free for the built-in speech models, in addition to the plugin, Adobe applications and project files. Both panels use the same engine and Models folder. Model sizes can change, and custom models need additional space.
-- Output: Premiere receives editable Motion Graphics clips; After Effects receives native editable caption layers in your composition. Word highlights, pill backgrounds and animations render into the video image. Export SRT, in Premiere Pro and After Effects, saves the captions' text and timing as a standard .srt file; the file doesn't carry the animated look. Import SRT, in Premiere Pro only, turns an .srt file into animated captions. Use Premiere's native caption tracks when you need embedded subtitles or broadcast closed captions.
-- Features: 18 built-in caption presets, customizable fonts, colors, highlights and animations, a live style preview, saved presets, Apply style for placed captions, searchable spoken languages, compatible custom speech models and animation updates after caption edits.
+- Output: Premiere receives light video clips (Smooth playback) or editable Motion Graphics clips; After Effects receives native editable caption layers in your composition. Word highlights, pill backgrounds and animations render into the video image. Export SRT, in Premiere Pro and After Effects, saves the captions' text and timing as a standard .srt file; the file doesn't carry the animated look. Import SRT, in Premiere Pro only, turns an .srt file into animated captions, with its text and timing ready to edit first. Word highlights on imported subtitles are estimated. Use Premiere's native caption tracks when you need embedded subtitles or broadcast closed captions.
+- Features: SRT export in Premiere Pro and After Effects, SRT import in Premiere Pro, 18 built-in caption presets, customizable fonts, colors, highlights and animations, a live style preview, saved presets, Apply style for placed captions, searchable spoken languages, compatible custom speech models, split and merge captions, find and replace, motion blur and animation updates after caption edits.
 - Public version: 1.1.22 (2026-12-27).
 - Support: business@captionsgen.com. Made by Kris, a video editor.
 
@@ -36,5 +36,6 @@ Official website: https://captionsgen.com/. Product facts checked 2026-12-27.
 - [Animated captions workflows](https://captionsgen.com/blog/animated-captions-premiere-pro.html): native single-word captions, manual graphics and the plugin workflow.
 - [Word-by-word captions](https://captionsgen.com/blog/word-by-word-captions-premiere-pro.html): one word at a time versus highlights within a phrase.
 - [Add captions in Premiere Pro](https://captionsgen.com/blog/how-to-add-captions-in-premiere-pro.html): native captions, styling and export.
-- [Import and export SRT](https://captionsgen.com/blog/import-srt-premiere-pro.html): subtitle files and native caption tracks.
+- [SRT to animated captions, and export to SRT](https://captionsgen.com/blog/srt-to-animated-captions-premiere-pro.html): import an SRT file in Premiere Pro as animated captions, or export animated captions as SRT from Premiere Pro and After Effects, with the free Captions Gen plugin.
+- [Import and export SRT in Premiere Pro](https://captionsgen.com/blog/import-srt-premiere-pro.html): subtitle files and Premiere's own caption tracks.
 - [All caption guides](https://captionsgen.com/blog/): tutorials and troubleshooting.

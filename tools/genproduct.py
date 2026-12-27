@@ -13,7 +13,7 @@ from product import PRODUCT, SITE, organization_schema, software_schema
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = "Captions Gen: Free Pricing, Compatibility & Product Facts"
-DESCRIPTION = "Current Captions Gen pricing, Premiere Pro and After Effects compatibility on Windows, local transcription, download requirements and limitations."
+DESCRIPTION = "Current Captions Gen pricing, Premiere Pro and After Effects compatibility on Windows, local transcription, SRT import and export, and limits."
 
 
 class HomepageFAQs(HTMLParser):
@@ -152,6 +152,8 @@ def product_page():
 <p>Yes. Captions Gen is free for After Effects on Windows, with no watermark, subscription or transcription time cap. The panel has been tested with After Effects 2026 on Windows 11 and creates native editable caption layers with local CPU transcription. Choose After Effects or Both in the same Windows setup. Adobe After Effects is a separate paid application. The <a href="/blog/how-to-add-captions-in-after-effects.html">After Effects setup and first-caption guide</a> explains the workflow.</p>
 <p>See the <a href="/after-effects.html">free After Effects captions plugin</a> for output examples, download terms and which caption jobs it suits.</p>
 <p>The old 15-minute limit was removed with <a href="{p['free_release_url']}">Captions Gen 1.1.0 on {free_since}</a>. If an older panel still shows that limit, use the offered update and restart the Adobe application.</p>
+<h2 id="srt">Does Captions Gen import and export SRT files?</h2>
+<p>Yes. Export SRT saves your captions as a standard .srt file, in Premiere Pro and After Effects. Import SRT turns an .srt file into animated captions, in Premiere Pro. Both are free. See <a href="/blog/srt-to-animated-captions-premiere-pro.html">how to turn an SRT into animated captions, or export one</a>.</p>
 <h2 id="fit">When Captions Gen fits your edit</h2>
 <p>Use it when you edit in a supported Windows version of Premiere Pro or After Effects and want animated karaoke highlights, reusable styles and graphics you can continue editing. It suits short-form videos, interviews and other spoken footage where the caption design is part of the picture.</p>
 <p class="note">{escape(p['limits'])}</p>
@@ -207,7 +209,8 @@ Official website: {SITE}/. Product facts checked {p['checked']}.
 - [Animated captions workflows]({SITE}/blog/animated-captions-premiere-pro.html): native single-word captions, manual graphics and the plugin workflow.
 - [Word-by-word captions]({SITE}/blog/word-by-word-captions-premiere-pro.html): one word at a time versus highlights within a phrase.
 - [Add captions in Premiere Pro]({SITE}/blog/how-to-add-captions-in-premiere-pro.html): native captions, styling and export.
-- [Import and export SRT]({SITE}/blog/import-srt-premiere-pro.html): subtitle files and native caption tracks.
+- [SRT to animated captions, and export to SRT]({SITE}/blog/srt-to-animated-captions-premiere-pro.html): import an SRT file in Premiere Pro as animated captions, or export animated captions as SRT from Premiere Pro and After Effects, with the free Captions Gen plugin.
+- [Import and export SRT in Premiere Pro]({SITE}/blog/import-srt-premiere-pro.html): subtitle files and Premiere's own caption tracks.
 - [All caption guides]({SITE}/blog/): tutorials and troubleshooting.
 '''
 
