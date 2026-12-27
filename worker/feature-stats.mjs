@@ -45,7 +45,8 @@ const BASE_ALLOWED = {
 // Sent by version 2.0 and newer only. Never key words, emojis, profile names,
 // speaker names or license keys: which tool was used, and on/off style values.
 export const PRO_ALLOWED = {
-  action: ["word_emphasis_edit", "emoji_edit", "motion_tracking", "speaker_recognition", "speaker_assign", "batch_captions", "profile_saved", "profile_deleted"],
+  action: ["word_emphasis_edit", "emoji_edit", "motion_tracking", "speaker_recognition", "speaker_assign", "batch_captions", "profile_saved", "profile_deleted",
+    "every_format", "community_preset_add"],
   "setting:word_emphasis": ["on", "off"],
   "setting:emoji": ["on", "off"],
   "setting:clean_up": ["on", "off"],
