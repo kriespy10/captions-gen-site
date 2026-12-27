@@ -46,7 +46,7 @@ const BASE_ALLOWED = {
 // speaker names or license keys: which tool was used, and on/off style values.
 export const PRO_ALLOWED = {
   action: ["word_emphasis_edit", "emoji_edit", "motion_tracking", "speaker_recognition", "speaker_assign", "batch_captions", "profile_saved", "profile_deleted",
-    "every_format", "auto_zoom", "community_preset_add",
+    "every_format", "auto_zoom", "use_my_script", "community_preset_add",
     // Free tools that only version 2.0 sends.
     "check_words_next", "safe_zones_toggle"],
   "setting:word_emphasis": ["on", "off"],
