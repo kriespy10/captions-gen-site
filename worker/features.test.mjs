@@ -31,7 +31,8 @@ test('the Worker copy of the allow-list is the engine module unchanged', t => {
   const engine = new URL('../../Captions Easy/out/v1-1.1.22-2026-12-26/source/src/feature-stats.mjs', import.meta.url);
   let source;
   try { source = readFileSync(engine, 'utf8'); } catch { t.skip('engine source not on this machine'); return; }
-  assert.equal(readFileSync(new URL('./feature-stats.mjs', import.meta.url), 'utf8'), source);
+  const lf = (text) => text.replace(/\r\n/g, '\n'); // checkouts may use CRLF
+  assert.equal(lf(readFileSync(new URL('./feature-stats.mjs', import.meta.url), 'utf8')), lf(source));
 });
 
 test('an opted-in summary is stored by hashed id with day, host, uses and test flag', async () => {
