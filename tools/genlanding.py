@@ -18,7 +18,7 @@ UPDATED = "2026-12-27"
 TITLE = "Free Auto Caption Plugin for After Effects | Captions Gen"
 DESCRIPTION = (
     "Auto-generate animated captions in After Effects for free. Local speech to text, "
-    "editable caption layers and word highlights, with no watermark and no time cap. Windows."
+    "editable caption layers, word highlights and SRT export, with no watermark. Windows."
 )
 
 
@@ -58,10 +58,16 @@ def faq_entries():
             "can require transcription again.",
         ),
         (
+            "Can I export an SRT file from After Effects?",
+            "Yes. Open the Captions pane in the Captions Gen panel, click ⋯ and choose Export SRT. "
+            "You get a standard .srt file with your corrected text, line breaks and timing, starting "
+            "at the beginning of the composition. It is free.",
+        ),
+        (
             "Can Captions Gen import SRT or translate subtitles?",
             "Not in After Effects. The After Effects panel creates animated caption layers "
-            "from speech. It can export them as an SRT file with Export SRT in the Captions "
-            "pane, but it can't import one. Import SRT is only in the Premiere Pro panel. "
+            "from speech and can export them as SRT, but it can't import one. "
+            "Import SRT is only in the Premiere Pro panel. "
             "Captions Gen doesn't convert native subtitle tracks or translate speech. The "
             "animation renders into the picture, and an SRT file carries only text and timing. "
             "Use a separate subtitle workflow when delivery requires embedded subtitles or "
@@ -200,7 +206,7 @@ def after_effects_page():
       <div class="section-intro"><p class="eyebrow">Choose the output</p><h2 id="fit-heading">Does it fit your delivery?</h2></div>
       <div class="fit-content">
         <div class="fit-row"><h3>Animated caption layers</h3><p>Use Captions Gen when you want editable words, highlights and graphic animation in a supported After Effects project. Review the transcript, then render a short sample with sound.</p></div>
-        <div class="fit-row"><h3>An existing SRT or selectable subtitles</h3><p>The After Effects panel can't import an SRT, but it can export your captions as one (text and timing only). Import SRT is only in the Premiere Pro panel. Captions Gen doesn't convert native subtitle tracks or translate speech. Keep a separate subtitle workflow when your client needs embedded subtitles or broadcast captions. <a href="/blog/import-srt-premiere-pro.html">Premiere's native SRT workflow</a> serves that separate delivery.</p></div>
+        <div class="fit-row"><h3>SRT files and selectable subtitles</h3><p>Export SRT saves your After Effects captions as an SRT file (text and timing only), for YouTube or a client. See <a href="/blog/srt-to-animated-captions-premiere-pro.html#after-effects">how to export an SRT</a>. The After Effects panel can't import one yet. Import SRT is only in the Premiere Pro panel. Captions Gen doesn't convert native subtitle tracks or translate speech. Keep a separate subtitle workflow when your client needs embedded subtitles or broadcast captions. <a href="/blog/import-srt-premiere-pro.html">Premiere's native SRT workflow</a> serves that separate delivery.</p></div>
         <div class="fit-row"><h3>What the free download covers</h3><p>{escape(p['pricing'])} When comparing another tool's free tier or trial, check its export limits, watermark, usage allowance and supported operating system before moving the edit.</p></div>
       </div>
     </div>
@@ -215,7 +221,7 @@ def after_effects_page():
       <div><dt>Internet and footage</dt><dd>{escape(p['network'])}</dd></div>
       <div><dt>One Windows setup</dt><dd>Choose After Effects or Both. Both panels share the engine and Models folder. Installing the Premiere Pro panel is optional.</dd></div>
     </dl>
-    <p class="support-note">The Windows setup remains Authenticode-unsigned. The Adobe CEP package signature is separate and does not resolve a Windows Smart App Control block. If setup is blocked, <a href="mailto:{escape(p['support'], quote=True)}">contact support</a>. See <a href="/product.html">all current product facts and limits</a>.</p>
+    <p class="support-note">The Windows setup is signed by Kris Heeren Management since version 1.1.19. If Windows still blocks it, <a href="mailto:{escape(p['support'], quote=True)}">contact support</a>. See <a href="/product.html">all current product facts and limits</a>.</p>
   </section>
 
   <section class="section section-bordered" id="help" aria-labelledby="help-heading">

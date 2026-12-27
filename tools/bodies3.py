@@ -9,6 +9,7 @@ def fig(name, alt, cap):
             f'loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>')
 
 GUIDE_SIZES = {
+    "srt-import-export-captions-gen.png": (1280, 590),
     "panel-steps.jpg": (1200, 399), "preset-looks.jpg": (1200, 837),
     "style-motion-layers.svg": (960, 760),
     "style-preset-contents.svg": (960, 820),
@@ -716,7 +717,7 @@ GUIDE_SIZES.update({
 
 P3["smooth-caption-playback-premiere-pro"] = dict(
 published="2026-12-08",
-modified="2026-12-08",
+modified="2026-12-27",
 image="/img/guides/smooth-playback-dropped-frames.png",
 title="Premiere Pro Dropping Frames With Captions? Smooth Playback",
 h1="Smooth playback with hundreds of captions in Premiere Pro",
@@ -822,8 +823,8 @@ body=quick(
 <p>Premiere's Undo works too. If you undo an update, the Captions tab follows along.</p>
 
 <h2 id="disk">Disk space</h2>
-<p>The caption clips are video files, so they take up space on your computer. Bold styles with outlines and shadows use the most, about 200 MB for every minute of video. A 30-minute video with a bold style came to about 6.7 GB. Simpler styles use less.</p>
-<p>To clean up, open the <strong>⋯</strong> menu and choose <strong>Free up disk space</strong>. It removes clips from videos you deleted or haven't opened in 30 days. Removed files wait in a holding folder for 30 days and come back by themselves if you open that project again.</p>
+<p>The caption clips are video files, so they take up space on your computer. Bold styles with outlines and shadows use the most, about 40 MB for every minute of video. A 30-minute video with a bold style came to about 1.2 GB. (Before version 1.1.18 that was about 6.7 GB. Older captions shrink when they are drawn again.)</p>
+<p>To clean up, open the <strong>⋯</strong> menu and choose <strong>Free up disk space</strong>. It removes clips from videos you deleted or haven't opened in 30 days. Since version 1.1.18, clips you no longer use are also cleaned up for you when you change captions. Removed clips wait in a holding folder for up to 7 days.</p>
 """ + tip("Keep your projects on a fast drive (an SSD) with some free space. Premiere can then read your footage and the caption clips at the same time.") + """
 
 <h2 id="choose">Smooth playback or Editable in Premiere?</h2>
@@ -849,5 +850,116 @@ body=quick(
 <li><strong>Check your drive.</strong> A nearly full or slow drive can make playback stutter.</li>
 </ul>
 <p><a href="https://api.captionsgen.com/api/download/windows">Download Captions Gen free for Windows</a>, or update it from <strong>Settings &gt; Check for updates</strong> in the panel. The <a href="/news/captions-gen-1-1-17.html">1.1.17 release notes</a> list everything else in the update.</p>
+""",
+)
+
+
+P3["srt-to-animated-captions-premiere-pro"] = dict(
+published="2026-12-27",
+modified="2026-12-27",
+image="/img/guides/srt-to-animated-captions.png",
+title="SRT to Animated Captions in Premiere Pro: Import and Export",
+h1="Turn an SRT file into animated captions in Premiere Pro, or export one",
+desc="Import an SRT file into Premiere Pro and turn it into animated captions, or export your animated captions as SRT. Free on Windows. SRT export in After Effects too.",
+rel=["import-srt-premiere-pro", "free-caption-plugin-premiere-pro", "animated-captions-premiere-pro", "how-to-add-captions-in-after-effects"],
+faq=[
+("Is there a free Premiere Pro caption plugin with SRT import and export?",
+ "Yes. Captions Gen 1.1.22 and newer can import an SRT file and turn it into animated captions, and it can export its captions as an SRT file. It's free on Windows for Premiere Pro 25.6 or newer, with no watermark and no time limit."),
+("Can I convert an SRT to animated captions without transcribing again?",
+ "Yes. Import SRT uses the text and times that are already in the file. Nothing is transcribed."),
+("Can I export animated captions as an SRT file?",
+ "Yes, if you made or imported them with Captions Gen. Export SRT saves the text, line breaks and times. The animated look stays in your video, because an SRT file can't hold it."),
+("Can I export an SRT from After Effects?",
+ "Yes. In the Captions Gen panel for After Effects, open the Captions pane, click ⋯ and choose Export SRT. The times start at the beginning of the composition."),
+("Can I import an SRT into After Effects with Captions Gen?",
+ "Not yet. Import SRT works in the Premiere Pro panel. In After Effects, Captions Gen makes the captions from your audio and can then export them as SRT."),
+("Are the word highlights exact on an imported SRT?",
+ "No, they're estimated. An SRT has a start and end time for each subtitle, not for each word, so the highlight is spread over the subtitle. For highlights that follow the voice, use Generate Captions on the audio instead."),
+("Does Captions Gen translate subtitles?",
+ "No. But if you have a translated SRT, you can import it and turn it into animated captions in that language."),
+],
+body=quick(
+    "To turn an SRT file into animated captions in Premiere Pro, open the free <a href=\"/product.html\">Captions Gen</a> panel, click <strong>⋯</strong> next to Generate Captions and choose <strong>Import SRT</strong>. Check the text, pick a style and click <strong>Add to timeline</strong>.",
+    "To export your captions as an SRT file, open the <strong>Captions</strong> tab, click <strong>⋯</strong> and choose <strong>Export SRT</strong>.",
+    "Export works in Premiere Pro and After Effects. Import works in Premiere Pro.",
+    "You need Captions Gen 1.1.22 or newer, on Windows.",
+) + toc(
+    ("which", "Which way do you need?"),
+    ("import", "Turn an SRT into animated captions"),
+    ("highlights", "How word highlights work"),
+    ("export", "Export your captions as SRT"),
+    ("after-effects", "Export an SRT from After Effects"),
+    ("youtube", "Upload the SRT to YouTube"),
+    ("problems", "Fix common SRT problems"),
+) + """
+<p class="lede">An SRT file is plain text: the words, and when each line starts and ends. It has no font, no color and no animation. That's why an imported SRT looks so plain, and why animated captions usually leave you without a subtitle file.</p>
+<p>I make Captions Gen, and version 1.1.22 fixes both. You can bring an SRT in and animate it, or make animated captions and take an SRT out.</p>
+""" + gfig("srt-to-animated-captions",
+    "An SRT file with numbered lines, times and plain text on the left. On the right, the same words as animated captions in two styles: a yellow word highlight and a purple pill highlight.",
+    "The SRT brings the words and times. The style comes from Captions Gen.") + """
+
+<h2 id="which">Which way do you need?</h2>
+<table>
+<thead><tr><th scope="col">You have</th><th scope="col">You want</th><th scope="col">Use</th></tr></thead>
+<tbody>
+<tr><th scope="row">An SRT file</th><td>Animated captions</td><td>Import SRT in Captions Gen (Premiere Pro)</td></tr>
+<tr><th scope="row">An SRT file</th><td>Normal subtitles</td><td>Premiere's own <a href="import-srt-premiere-pro.html">File &gt; Import</a></td></tr>
+<tr><th scope="row">A video with speech</th><td>Animated captions and an SRT</td><td>Generate Captions, then Export SRT</td></tr>
+<tr><th scope="row">A Premiere caption track</th><td>An SRT file</td><td>Premiere's <a href="import-srt-premiere-pro.html#export-srt">Create Sidecar File</a></td></tr>
+<tr><th scope="row">A broadcast job</th><td>Closed captions (608/708)</td><td>Premiere's <a href="closed-captions-premiere-pro.html">closed captions</a></td></tr>
+</tbody></table>
+
+<h2 id="import">How to turn an SRT into animated captions</h2>
+<p>This is handy when a translator, a client or another caption tool already gave you the subtitles.</p>
+""" + steps(
+    "Open your sequence in Premiere Pro, and the Captions Gen panel.",
+    "Click <strong>⋯</strong> next to <strong>Generate Captions</strong> and choose <strong>Import SRT</strong>. You'll also find it in the ⋯ menu of the Captions tab. Pick your <code>.srt</code> file.",
+    "The subtitles appear in the <strong>Captions</strong> tab. Nothing is on your timeline yet. Fix words, split or merge lines, or change their times.",
+    "Pick a style on the <strong>Presets</strong> tab. There are 18, and you can change the font, colors and animation.",
+    "Click <strong>Add to timeline</strong>. Captions Gen draws the subtitles as animated captions, at the times in the file.",
+) + """
+<p>Is a subtitle too long for the style? It's split into shorter captions when you add it. If there are already captions at the same time, Captions Gen asks before it replaces them. Changed your mind? <strong>Discard</strong> drops the import.</p>
+""" + tip("Import the SRT after your cut is final. If you move clips later, <strong>Fix timing</strong> can follow the edit for captions made from your audio, but not for imported ones.") + """
+
+<h2 id="highlights">How word highlights work on an imported SRT</h2>
+<p>An SRT says when a whole line starts and ends. It doesn't say when each word is spoken. So Captions Gen spreads the highlight over the line. That looks fine on short lines, but it's an estimate.</p>
+<p>Want the highlight to follow the voice? Select the clip and use <strong>Generate Captions</strong> instead. It listens to the audio on your own computer and finds the time of each word. See <a href="highlight-words-in-captions-premiere-pro.html">how to highlight words in captions</a>.</p>
+
+<h2 id="export">How to export animated captions as an SRT</h2>
+<p>Captions that are turned into Premiere graphics <a href="premiere-pro-captions-to-graphics.html">can't be exported as a subtitle file</a>. Captions Gen keeps its own list of your captions, so it can still write the SRT.</p>
+""" + steps(
+    "Make your captions with <strong>Generate Captions</strong>, and fix any wrong words in the <strong>Captions</strong> tab.",
+    "In the Captions tab, click <strong>⋯</strong> and choose <strong>Export SRT</strong>.",
+    "Choose where to save the file. You get a normal <code>.srt</code> with your corrections, line breaks and times.",
+) + gfig("srt-import-export-captions-gen",
+    "Two routes. Import in Premiere Pro: an SRT file goes to the Captions tab, then to the timeline as animated captions. Export in Premiere Pro and After Effects: audio becomes captions, you fix them in the Captions tab, then save an SRT file.",
+    "Both ways go through the Captions tab, so you fix a word once.") + """
+<p>The times start at the beginning of your sequence, so export the whole sequence as your video. If you only export a part between In and Out points, the SRT won't line up with it.</p>
+
+<h2 id="after-effects">How to export an SRT from After Effects</h2>
+<p>The After Effects panel can export too. Generate your captions, open the <strong>Captions</strong> pane, click <strong>⋯</strong> and choose <strong>Export SRT</strong>. Times start at the beginning of the composition.</p>
+<p>Import SRT isn't in the After Effects panel yet. There you make captions from the audio. New to it? Start with <a href="how-to-add-captions-in-after-effects.html">how to add captions in After Effects</a>.</p>
+
+<h2 id="youtube">Upload the SRT to YouTube</h2>
+<p>Viewers can then turn subtitles on and off. If your video already has animated captions in the picture, both show at once. So use the SRT with a version of the video without captions.</p>
+""" + steps(
+    "Open YouTube Studio and click <strong>Subtitles</strong> in the left menu. Pick your video.",
+    "Click <strong>Add language</strong> and choose the language. Under Subtitles, click <strong>Add</strong>.",
+    "Click <strong>Upload file</strong>, choose <strong>With timing</strong> and click <strong>Continue</strong>.",
+    "Pick your <code>.srt</code> file and click <strong>Save</strong>. Play the video and check a few lines.",
+) + """
+
+<h2 id="problems">Fix common SRT problems</h2>
+<ul>
+<li><strong>Everything starts an hour late.</strong> Some files start at 01:00:00. Captions Gen can move those back to the start of your sequence.</li>
+<li><strong>The timing gets worse over time.</strong> The SRT was made for another version of the video. Ask for a new one, or <a href="fix-caption-timing-premiere-pro.html">fix the timing</a> per part.</li>
+<li><strong>Strange characters instead of é or ü.</strong> Open the file in a text editor and save it as UTF-8. Then import it again.</li>
+<li><strong>Boxes instead of letters.</strong> The font doesn't have those letters. Pick a font that supports the language.</li>
+<li><strong>No Import SRT in the menu.</strong> Open <strong>Settings &gt; Check for updates</strong>. You need version 1.1.22 or newer.</li>
+</ul>
+""" + more("Exact details: versions, formats and limits",
+"""<ul><li>Import SRT: Premiere Pro panel, Captions Gen 1.1.22 or newer, Premiere Pro 25.6 or newer, 64-bit Windows 10 or 11.</li><li>Export SRT: Premiere Pro and After Effects panels. After Effects has been tested with After Effects 2026 on Windows 11.</li><li>The exported file holds text, line breaks, and start and end times. It holds no fonts, colors, highlights or animation.</li><li>Captions Gen doesn't convert Premiere's native caption tracks, translate text, or write CEA-608/708 closed captions.</li><li>There is no Mac version in this public release.</li></ul>""") + """
+<p><a href="https://api.captionsgen.com/api/download/windows">Download Captions Gen free for Windows</a>. You don't need an email address or a card. Already have it? Use <strong>Settings &gt; Check for updates</strong> in the panel.</p>
+<p class="sources">Checked 27 December 2026: <a href="/news/captions-gen-1-1-22.html">Captions Gen 1.1.22 release notes</a> and YouTube's <a href="https://support.google.com/youtube/answer/2734796?hl=en">subtitle upload steps</a>.</p>
 """,
 )
