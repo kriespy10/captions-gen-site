@@ -55,6 +55,8 @@ export const PRO_ALLOWED = {
   "setting:translate_to": ["none", "en", "ar", "zh", "nl", "fr", "de", "hi", "id", "it", "pl", "pt", "ru", "es", "tr"],
   "setting:profile": ["on", "off"],
   "setting:pro_status": ["free_period", "trial", "paid", "none"],
+  // Which captionsgen.com/presets look was added (its id with underscores). New ids must be added here.
+  community_preset: ["yellow_punch", "challenge_energy", "red_box_hook", "tall_reveal", "podcast_clean", "two_voices", "lower_third_box", "arcade_bounce", "hype_emoji", "facecam_follow", "soft_vlog", "quiet_white", "serif_diary", "pink_pill", "sunset_karaoke", "lyric_rise", "explainer_navy", "cinematic_caps", "tutorial_focus", "walk_and_talk"],
 };
 
 export const ALLOWED = { ...BASE_ALLOWED, ...PRO_ALLOWED, action: [...BASE_ALLOWED.action, ...PRO_ALLOWED.action] };

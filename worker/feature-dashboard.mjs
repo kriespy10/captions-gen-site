@@ -54,7 +54,7 @@ export function featuresMarkup(features, { test = false } = {}) {
     'setting:highlight': 'Highlight', 'setting:anim_in': 'Animation in', 'setting:anim_out': 'Animation out',
     'setting:case': 'Letter case', 'setting:font': 'Font', 'setting:track': 'Track', 'setting:check_transcript': 'Check transcript',
     'setting:source': 'Source', 'setting:word_emphasis': 'Word Emphasis (Pro)', 'setting:emoji': 'Emojis (Pro)',
-    'setting:clean_up': 'Clean up (Pro)', 'setting:translate_to': 'Translate to (Pro)', 'setting:profile': 'Profile (Pro)', 'setting:pro_status': 'Pro status',
+    'setting:clean_up': 'Clean up (Pro)', 'setting:translate_to': 'Translate to (Pro)', 'setting:profile': 'Profile (Pro)', 'setting:pro_status': 'Pro status', community_preset: 'Community preset',
   };
   const w7 = features.windows[7] || { installs: 0 }, w30 = features.windows[30] || { installs: 0 };
   // One line per cell: share, then how many people it is out of how many reported.
