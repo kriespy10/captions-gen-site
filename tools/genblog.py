@@ -403,6 +403,7 @@ def page(slug, title, desc, h1, body_html, related, modified=DATE, image=None, p
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}/blog/{slug}.html">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Captions Gen">
 {image_meta}
 <meta name="twitter:card" content="{'summary_large_image' if social_image else 'summary'}">
 <script type="application/ld+json">{schema}</script>
@@ -588,6 +589,7 @@ for i, n in enumerate(NEWS):
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="article">
+<meta property="og:site_name" content="Captions Gen">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{schema}</script>
 <style>{CSS}</style>

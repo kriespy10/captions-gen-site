@@ -142,6 +142,7 @@ def after_effects_page():
 <meta property="og:description" content="{escape(DESCRIPTION, quote=True)}">
 <meta property="og:url" content="{URL}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Captions Gen">
 <meta property="og:image" content="{SITE}/img/captions-gen-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
