@@ -33,6 +33,23 @@ PRODUCT = {
     "free_answer": "Yes. Captions Gen is free for Premiere Pro 25.6 or newer on 64-bit Windows, with no time limit, watermark or subscription. It creates animated, word-by-word captions as editable graphics using local transcription. Download the installer directly. No email address or payment card is required. Adobe Premiere Pro is a separate paid application. Paid features are planned for the future.",
 }
 
+# Pages elsewhere that are about Captions Gen itself.
+PROFILES = [
+    "https://www.g2.com/products/captions-gen/reviews",
+    "https://www.youtube.com/channel/UC8Ld99fKDUuUxAj_NsO4Vhg",
+    "https://github.com/Kriespy10",
+]
+
+
+def website_schema():
+    """Homepage only: the name Google should show for the whole site."""
+    return {
+        "@context": "https://schema.org", "@type": "WebSite",
+        "@id": f"{SITE}/#website", "name": PRODUCT["name"],
+        "alternateName": ["CaptionsGen", "captionsgen.com"], "url": f"{SITE}/",
+        "publisher": {"@id": f"{SITE}/#organization"},
+    }
+
 
 def organization_schema():
     return {
@@ -44,7 +61,8 @@ def organization_schema():
             "jobTitle": "Video editor", "url": f"{SITE}/#about-kris",
             "sameAs": ["https://github.com/Kriespy10"],
         },
-        "sameAs": ["https://github.com/Kriespy10"],
+        "alternateName": ["CaptionsGen", "captionsgen.com"],
+        "sameAs": PROFILES,
         "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": PRODUCT["support"]},
     }
 
@@ -52,7 +70,7 @@ def organization_schema():
 def software_schema():
     return {
         "@context": "https://schema.org", "@type": "SoftwareApplication",
-        "@id": f"{SITE}/#software", "name": PRODUCT["name"], "url": f"{SITE}/",
+        "@id": f"{SITE}/#software", "name": PRODUCT["name"], "alternateName": "CaptionsGen", "url": f"{SITE}/",
         "description": PRODUCT["description"], "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows 10/11, 64-bit; must meet the installed Adobe application requirements",
         "softwareRequirements": PRODUCT["compatibility"] + " " + PRODUCT["hardware"],

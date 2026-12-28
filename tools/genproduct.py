@@ -9,7 +9,7 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
-from product import PRODUCT, SITE, organization_schema, software_schema
+from product import PRODUCT, SITE, organization_schema, software_schema, website_schema
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = "Captions Gen: Free Pricing, Compatibility & Product Facts"
@@ -97,6 +97,7 @@ def product_page():
 <meta property="og:description" content="{escape(DESCRIPTION)}">
 <meta property="og:url" content="{p['url']}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Captions Gen">
 <meta property="og:image" content="{SITE}/img/captions-gen-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -175,7 +176,7 @@ def text_directory():
 
 > {p['description']}
 
-Official website: {SITE}/. Product facts checked {p['checked']}.
+Official website: {SITE}/. The name is Captions Gen, also written CaptionsGen. It is not related to CaptionGen (captiongen.com), which writes social media captions, or to the Captions app (captions.ai). Product facts checked {p['checked']}.
 
 ## Current facts
 - Pricing: {p['pricing']}
@@ -225,6 +226,8 @@ def sync_homepage(path):
             data = software_schema()
         elif data.get("@type") == "Organization":
             data = organization_schema()
+        elif data.get("@type") == "WebSite":
+            data = website_schema()
         elif data.get("@type") == "FAQPage":
             data["mainEntity"] = faq_entries
         return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
