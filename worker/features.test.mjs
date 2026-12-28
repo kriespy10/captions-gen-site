@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { features, featureSummary, dayAccepted, MIN_INSTALLS } from './features.mjs';
-import { cleanSummary, ALLOWED, MAX_COUNT, MAX_PAIRS } from './feature-stats.mjs';
+import { cleanSummary, ALLOWED, PRO_ALLOWED, MAX_COUNT, MAX_PAIRS } from './feature-stats.mjs';
 import { usageRevocationHash } from './measurements.mjs';
 import { featuresMarkup, usersHeroMarkup } from './feature-dashboard.mjs';
 import { fakeEnv, allStoredText } from './d1-fake.mjs';
@@ -26,13 +26,24 @@ function setup() {
   return { ...fake, optIn, post, rows };
 }
 
-test('the Worker copy of the allow-list is the engine module unchanged', t => {
+test('the Worker allow-list is the V1 engine list plus the Pro values', async t => {
   // Kris's engine checkout sits next to this repository; elsewhere this is skipped.
   const engine = new URL('../../Captions Easy/out/v1-1.1.22-2026-12-26/source/src/feature-stats.mjs', import.meta.url);
-  let source;
-  try { source = readFileSync(engine, 'utf8'); } catch { t.skip('engine source not on this machine'); return; }
-  const lf = (text) => text.replace(/\r\n/g, '\n'); // checkouts may use CRLF
-  assert.equal(lf(readFileSync(new URL('./feature-stats.mjs', import.meta.url), 'utf8')), lf(source));
+  try { readFileSync(engine); } catch { t.skip('engine source not on this machine'); return; }
+  const v1 = await import(engine);
+  assert.deepEqual(ALLOWED, { ...v1.ALLOWED, ...PRO_ALLOWED, action: [...v1.ALLOWED.action, ...PRO_ALLOWED.action] });
+  assert.deepEqual([MAX_COUNT, MAX_PAIRS], [v1.MAX_COUNT, v1.MAX_PAIRS]);
+});
+
+test('version 2.0 Pro values are stored; words, names and unknown values are dropped', async () => {
+  const { post, optIn, rows, sqlite } = setup();
+  optIn(ID);
+  const pro = Object.entries(PRO_ALLOWED).flatMap(([key, values]) => values.map(value => [key, value, 1]));
+  const bad = [['action', 'emoji_edit: party', 1], ['setting:translate_to', 'xx', 1], ['setting:profile', 'Client Acme', 1], ['setting:pro_status', 'KEY-1234', 1]];
+  assert.equal((await post({ id: ID, test: false, summary: summary({ counts: [...pro, ...bad] }) })).status, 200);
+  const sorted = list => list.map(pair => pair.join('=')).sort();
+  assert.deepEqual(sorted(rows('feature_counts').map(row => [row.key, row.value])), sorted(pro.map(([key, value]) => [key, value])));
+  for (const secret of ['party', 'Client Acme', 'KEY-1234']) assert.equal(allStoredText(sqlite).includes(secret), false, secret);
 });
 
 test('an opted-in summary is stored by hashed id with day, host, uses and test flag', async () => {
